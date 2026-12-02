@@ -2,13 +2,13 @@
 
 # 论文阅读导航
 
-共 **62 篇论文**，对应 62 个论文目录；分类与优先级统计由统一 YAML 自动生成。最近核验：2026-12-03。
+共 **63 篇论文**，对应 63 个论文目录；分类与优先级统计由统一 YAML 自动生成。最近核验：2026-12-03。
 
 | 统计项 | 分布 |
 |---|---|
-| 主类别 | A：9；B：16；C：11；D：6；E：9；F：5；G：6 |
-| 阅读优先级 | P0：21；P1：17；P2：16；P3：8 |
-| 实证可行性（与阅读优先级独立） | R0：0；R1：3；R2：1；RU：35；N/A：23 |
+| 主类别 | A：9；B：17；C：11；D：6；E：9；F：5；G：6 |
+| 阅读优先级 | P0：21；P1：18；P2：16；P3：8 |
+| 实证可行性（与阅读优先级独立） | R0：0；R1：3；R2：1；RU：35；N/A：24 |
 
 原文核验指面向分类的摘要、方法、评价、实验及局限定向核验；不等于全部附录或源码已审计。中文入口注明译稿范围；文件名中的“全文”不作为全文覆盖证明。
 
@@ -50,6 +50,7 @@
 | [BetterBench](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/BetterBench.md) | P1 | [摘要与章节译述（非逐句全文）](BetterBench/%E4%B8%AD%E6%96%87%E8%AF%91%E6%96%87.md) | [本地原文](BetterBench/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87_%E9%80%90%E9%A1%B5.md) · [官方](https://arxiv.org/abs/2411.12990) | [PDF](BetterBench/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) | [图表/原页](BetterBench/%E5%9B%BE%E8%A1%A8%E7%B4%A2%E5%BC%95_%E5%8E%9F%E5%9B%BE.md) | [核查1](BetterBench/QA_%E6%9C%BA%E5%99%A8%E6%A0%B8%E6%9F%A5.json) · [核查2](BetterBench/QA_%E9%80%90%E9%A1%B5%E6%A0%B8%E6%9F%A5.md) | [阅读说明](BetterBench/README_%E9%98%85%E8%AF%BB%E8%AF%B4%E6%98%8E.md) |
 | [Fantastic Bugs](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Fantastic%20Bugs.md) | P1 | [摘要与章节译述（非逐句全文）](Fantastic%20Bugs/%E4%B8%AD%E6%96%87%E8%AF%91%E6%96%87.md) | [本地原文](Fantastic%20Bugs/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87_%E9%80%90%E9%A1%B5%E5%AE%8C%E6%95%B4%E6%8F%90%E5%8F%96.md) · [官方](https://arxiv.org/abs/2511.16842) | [PDF](Fantastic%20Bugs/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) | [图表/原页1](Fantastic%20Bugs/images) · [图表/原页2](Fantastic%20Bugs/source_pages) | [核查](Fantastic%20Bugs/QA_%E9%80%90%E9%A1%B5%E6%A0%B8%E6%9F%A5.md) | [阅读说明](Fantastic%20Bugs/README_%E7%9B%AE%E5%BD%95%E8%AF%B4%E6%98%8E.md) |
 | [Gale Framework Method](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Gale%20Framework%20Method.md) | P1 | [原始 PDF 全文译稿](Gale%20Framework%20Method/%E4%B8%AD%E6%96%87%E8%AF%91%E6%96%87.md) | [本地原文](Gale%20Framework%20Method/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87.md) · [官方](https://doi.org/10.1186/1471-2288-13-117) | [PDF](Gale%20Framework%20Method/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) | 未归档独立入口 | 未归档独立入口 | 未归档独立入口 |
+| [Building a Conceptual Framework](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Building%20a%20Conceptual%20Framework.md) | P1 | [原始 PDF 全文译稿](Building%20a%20Conceptual%20Framework/%E4%B8%AD%E6%96%87%E8%AF%91%E6%96%87.md) | [本地原文](Building%20a%20Conceptual%20Framework/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87.md) · [官方](https://doi.org/10.1177/160940690900800406) | [PDF](Building%20a%20Conceptual%20Framework/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) | [图表/原页1](Building%20a%20Conceptual%20Framework/images/table-1.png) · [图表/原页2](Building%20a%20Conceptual%20Framework/images/figure-1.png) | 未归档独立入口 | 未归档独立入口 |
 
 ## C｜地学专项 Agent Benchmark
 

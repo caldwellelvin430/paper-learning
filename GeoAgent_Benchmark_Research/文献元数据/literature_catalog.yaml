@@ -6665,6 +6665,91 @@ papers:
   - Sabi Redwood
   zotero_collections:
   - 文献归纳与指标验证
+- paper_id: Jabareen_Conceptual_Framework
+  paper_title: 'Building a Conceptual Framework: Philosophy, Definitions, and Procedure'
+  paper_short_name: Building a Conceptual Framework
+  benchmark_name: N/A
+  year: 2009
+  publication: International Journal of Qualitative Methods 8(4):49–62
+  source_url: https://doi.org/10.1177/160940690900800406
+  primary_category: B
+  reading_priority: P1
+  priority_reason: 为从多学科论文识别、整合及验证评价概念提供可借鉴的八阶段流程。
+  classification_reason: 提出多学科概念框架的定性建构与同行验证方法，适用于评价指标分类体系的方法借鉴。
+  research_value: 在编码和整合评价概念时同时记录来源、属性与概念作用，并通过学科同行反馈迭代框架。
+  research_role:
+  - 方法借鉴
+  secondary_tags:
+  - 概念框架
+  - 扎根理论
+  - 分类体系
+  - 同行验证
+  measurement_target: 多学科文献中表征现象的概念、属性及相互关系。
+  evaluation_mechanism: 资料梳理、识别与归类、概念整合、迭代综合及学者和实践者的验证。
+  ground_truth_type: N/A（概念框架依文献和外部专业反馈进行验证）。
+  reproducibility: N/A
+  feasibility_reason: 通用定性分析方法，未提出独立可运行的 Agent Benchmark。
+  open_source_status: 出版社原 PDF 标明 CC BY 2.0。
+  resource_stages:
+    author_claim: N/A（方法论文）
+    link_provided: N/A（方法论文）
+    accessible: N/A（方法论文）
+    downloaded: N/A（方法论文）
+    verified_run: N/A（方法论文）
+  evidence_location: PDF 第 4–7 页为方法与八阶段流程，第 7–10 页为案例和讨论。
+  verification_status: 原文核验
+  reading_focus: 关注阶段 4–8 如何区分概念作用、整合概念并获得外部反馈。
+  limitations_note: 框架可能随研究者对现象的理解而异，也受可获得资料所限。原论文表 1 与图 1 的分类文字存在差异。
+  local_path: 论文翻译/Building a Conceptual Framework/
+  relevance_order: 111
+  checked_on: '2026-12-03'
+  chinese_materials:
+  - path: 论文翻译/Building a Conceptual Framework/中文译文.md
+    scope: 原始 PDF 14 页全文译稿
+  chinese_primary: 论文翻译/Building a Conceptual Framework/中文译文.md
+  translation_scope: 原始 PDF 全文译稿
+  translation_scope_evidence: 14 页全文译稿，参考文献附题名译文并保留原引文，图表照原文。
+  english_materials:
+  - 论文翻译/Building a Conceptual Framework/英文原文.md
+  english_primary: 论文翻译/Building a Conceptual Framework/英文原文.md
+  english_scope: 原始 PDF 14 页英文转写及图表。
+  pdf_paths:
+  - 论文翻译/Building a Conceptual Framework/原始论文.pdf
+  pdf_status: 本地原始PDF存在
+  figure_paths:
+  - 论文翻译/Building a Conceptual Framework/images/table-1.png
+  - 论文翻译/Building a Conceptual Framework/images/figure-1.png
+  qa_paths: []
+  reading_notes: []
+  legacy_links: []
+  original_source_file: 论文翻译/Building a Conceptual Framework/原始论文.pdf
+  verification_source: 论文翻译/Building a Conceptual Framework/原始论文.pdf
+  english_document_pages: 14
+  review_scope:
+  - 摘要
+  - 概念界定
+  - 八阶段分析程序
+  - 可持续发展案例
+  - 结语
+  - 参考文献
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/Building a Conceptual Framework.md
+  baseline_category: B
+  resource_check_items:
+    任务集: N/A（方法论文）
+    GT: N/A（方法论文）
+    参考轨迹: N/A（方法论文）
+    输出产物: N/A（方法论文）
+    评价器源码: N/A（方法论文）
+    执行环境: N/A（方法论文）
+    API依赖: N/A（方法论文）
+    固定轨迹重复评分: N/A（方法论文）
+    对照样本构造: N/A（方法论文）
+    独立人工核验: N/A（方法论文）
+  edition_note: Zotero 分类：分类体系构建与验证。原出版许可 CC BY 2.0。
+  authors:
+  - Yosef Jabareen
+  zotero_collections:
+  - 分类体系构建与验证
 baseline_collection_size: 52
 ingestion_batches:
 - batch_id: 2026-11-24_九篇Agent评测
