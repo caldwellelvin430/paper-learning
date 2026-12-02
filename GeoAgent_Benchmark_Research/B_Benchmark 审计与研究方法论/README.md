@@ -2,7 +2,7 @@
 
 # B｜Benchmark 审计与方法论
 
-共 15 篇。借鉴构念效度、评价器审计、独立真值、故障注入与质量检查方法。分类依据为 v1.0；兼有多项贡献的论文以研究用途确定唯一主类别，次要作用写入标签。
+共 16 篇。借鉴构念效度、评价器审计、独立真值、故障注入与质量检查方法。分类依据为 v1.0；兼有多项贡献的论文以研究用途确定唯一主类别，次要作用写入标签。
 
 | 论文名称 | 年份 | 阅读优先级 | 研究价值 | 中文译稿 | 英文原文 | PDF |
 |---|---|---|---|---|---|---|
@@ -21,6 +21,7 @@
 | [AgentJudgeBench](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/AgentJudgeBench.md) | 2026 | P1 | 借鉴固定GT、难度/拓扑分层、with/without-GT及programmatic与人工标签的多级校准。 | [中文精读/核心译述（非全文）](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/AgentJudgeBench/AgentJudgeBench_%E4%B8%AD%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E6%A0%B8%E5%BF%83%E5%86%85%E5%AE%B9%E8%AF%91%E8%BF%B0.md) | [本地原文](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/AgentJudgeBench/AgentJudgeBench_%E8%8B%B1%E6%96%87%E5%85%A8%E6%96%87%E9%80%90%E9%A1%B5%E6%8F%90%E5%8F%96.md) · [官方](https://arxiv.org/abs/2608.26623v1) | 本地原始 PDF 缺失（见官方原文） |
 | [BetterBench](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/BetterBench.md) | 2024 | P1 | 支持Benchmark选择指南与资源/文档检查；质量分不自动代表评价器语义正确。 | [摘要与章节译述（非逐句全文）](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/BetterBench/%E4%B8%AD%E6%96%87%E8%AF%91%E6%96%87.md) | [本地原文](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/BetterBench/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87_%E9%80%90%E9%A1%B5.md) · [官方](https://arxiv.org/abs/2411.12990) | [PDF](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/BetterBench/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
 | [Fantastic Bugs](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Fantastic%20Bugs.md) | 2025 | P1 | 在已有多模型结果充分时探索低成本抽样审计；先核单维潜构念假设，避免异常即错题。 | [摘要与章节译述（非逐句全文）](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Fantastic%20Bugs/%E4%B8%AD%E6%96%87%E8%AF%91%E6%96%87.md) | [本地原文](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Fantastic%20Bugs/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87_%E9%80%90%E9%A1%B5%E5%AE%8C%E6%95%B4%E6%8F%90%E5%8F%96.md) · [官方](https://arxiv.org/abs/2511.16842) | [PDF](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Fantastic%20Bugs/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
+| [Gale Framework Method](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Gale%20Framework%20Method.md) | 2013 | P1 | 将案例与编码交叉制表，保留引文出处并检查矛盾案例和证据空缺。 | [原始 PDF 全文译稿](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Gale%20Framework%20Method/%E4%B8%AD%E6%96%87%E8%AF%91%E6%96%87.md) | [本地原文](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Gale%20Framework%20Method/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87.md) · [官方](https://doi.org/10.1186/1471-2288-13-117) | [PDF](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Gale%20Framework%20Method/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
 
 ## 分类理由与重点章节
 
@@ -41,5 +42,6 @@
 | [AgentJudgeBench](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/AgentJudgeBench.md) | 直接评价LLM裁判在工作流DAG上的可靠性，虽是Benchmark，主要测量对象是Judge而非Agent能力。 | §3.1 GT验证与难度改写；§3.2四指标/空序列；§4 paired协议；Limitations及附录G。 | P1 / RU | 摘要p1；§3 pp4–6；§4 pp6–9；Limitations/附录A/G；格式附录W |
 | [BetterBench](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/BetterBench.md) | 用46项最佳实践评估24个Benchmark的设计、实现、文档与维护，属于基准质量而非Agent能力测量。 | §3–4准则形成与评分；§5–8评估范围/局限；附录K中metric、可用性与维护rubric。 | P1 / N/A | 摘要p1；框架/方法pp3–5；评估与限制pp6–9；附录K pp34–51 |
 | [Fantastic Bugs](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Fantastic%20Bugs.md) | 以跨模型响应矩阵的统计异常筛查题目并引导专家复核，主要贡献是Benchmark修订方法。 | §3三统计信号假设；§4 Sensitivity/Precision@k；§5与附录B的多维性/低相关不等于错误限制。 | P1 / N/A | 摘要p1；§3 pp2–4；§4 pp5–10；§5 p10；附录B p14 |
+| [Gale Framework Method](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Gale%20Framework%20Method.md) | 提出面向定性资料的可追溯编码与主题归纳流程，可迁移到评价有效性审计的证据整理。 | 关注阶段 3–7 的工作框架构建、原引文定位及跨案例比较。 | P1 / N/A | PDF 第 3–5 页分析流程，第 5–6 页讨论。 |
 
 [返回科研导航](../README.md)

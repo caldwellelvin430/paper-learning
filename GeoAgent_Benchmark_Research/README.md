@@ -6,20 +6,20 @@
 
 ## 文献统计与分类
 
-共 **61 篇论文**，对应 61 个论文目录；分类与优先级统计由统一 YAML 自动生成。最近核验：2026-11-24。
+共 **62 篇论文**，对应 62 个论文目录；分类与优先级统计由统一 YAML 自动生成。最近核验：2026-12-03。
 
 | 统计项 | 分布 |
 |---|---|
-| 主类别 | A：9；B：15；C：11；D：6；E：9；F：5；G：6 |
-| 阅读优先级 | P0：21；P1：16；P2：16；P3：8 |
-| 实证可行性（与阅读优先级独立） | R0：0；R1：3；R2：1；RU：35；N/A：22 |
+| 主类别 | A：9；B：16；C：11；D：6；E：9；F：5；G：6 |
+| 阅读优先级 | P0：21；P1：17；P2：16；P3：8 |
+| 实证可行性（与阅读优先级独立） | R0：0；R1：3；R2：1；RU：35；N/A：23 |
 
 原文核验指面向分类的摘要、方法、评价、实验及局限定向核验；不等于全部附录或源码已审计。中文入口注明译稿范围；文件名中的“全文”不作为全文覆盖证明。
 
 | 类别 | 论文数量 | 研究用途 | 分类入口 |
 |---|---|---|---|
 | A｜核心地学 Benchmark | 9 | 直接提取工具、参数、工作流、执行及空间结果指标，建立核心审计对象池 | [分类与精读记录](A_%E6%A0%B8%E5%BF%83%E5%9C%B0%E5%AD%A6%20Benchmark/README.md) |
-| B｜Benchmark 审计与方法论 | 15 | 借鉴构念效度、评价器审计、独立真值、故障注入与质量检查方法 | [分类与精读记录](B_Benchmark%20%E5%AE%A1%E8%AE%A1%E4%B8%8E%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95%E8%AE%BA/README.md) |
+| B｜Benchmark 审计与方法论 | 16 | 借鉴构念效度、评价器审计、独立真值、故障注入与质量检查方法 | [分类与精读记录](B_Benchmark%20%E5%AE%A1%E8%AE%A1%E4%B8%8E%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95%E8%AE%BA/README.md) |
 | C｜地学专项 Agent Benchmark | 11 | 补充灾害、地球观测、气候和天气任务，验证方法的领域适用范围 | [分类与精读记录](C_%E5%9C%B0%E5%AD%A6%E4%B8%93%E9%A1%B9%20Agent%20Benchmark/README.md) |
 | D｜地学知识、感知与代码评测 | 6 | 区分静态知识、感知和代码生成能力与动态Agent工作流能力 | [分类与精读记录](D_%E5%9C%B0%E5%AD%A6%E7%9F%A5%E8%AF%86%E3%80%81%E6%84%9F%E7%9F%A5%E4%B8%8E%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90%20Benchmark/README.md) |
 | E｜通用 Agent Benchmark 与评分机制 | 9 | 借鉴状态、里程碑、部分得分、功能测试与重复试验评分机制 | [分类与精读记录](E_%E9%80%9A%E7%94%A8%20Agent%20Benchmark%20%E4%B8%8E%E8%AF%84%E4%BB%B7%E6%9C%BA%E5%88%B6/README.md) |
@@ -61,13 +61,14 @@
 | [AgentJudgeBench](%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/AgentJudgeBench.md) | 2026 | P1 | 借鉴固定GT、难度/拓扑分层、with/without-GT及programmatic与人工标签的多级校准。 | [中文精读/核心译述（非全文）](../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/AgentJudgeBench/AgentJudgeBench_%E4%B8%AD%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E6%A0%B8%E5%BF%83%E5%86%85%E5%AE%B9%E8%AF%91%E8%BF%B0.md) | [本地原文](../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/AgentJudgeBench/AgentJudgeBench_%E8%8B%B1%E6%96%87%E5%85%A8%E6%96%87%E9%80%90%E9%A1%B5%E6%8F%90%E5%8F%96.md) · [官方](https://arxiv.org/abs/2608.26623v1) | 本地原始 PDF 缺失（见官方原文） |
 | [BetterBench](%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/BetterBench.md) | 2024 | P1 | 支持Benchmark选择指南与资源/文档检查；质量分不自动代表评价器语义正确。 | [摘要与章节译述（非逐句全文）](../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/BetterBench/%E4%B8%AD%E6%96%87%E8%AF%91%E6%96%87.md) | [本地原文](../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/BetterBench/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87_%E9%80%90%E9%A1%B5.md) · [官方](https://arxiv.org/abs/2411.12990) | [PDF](../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/BetterBench/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
 | [Fantastic Bugs](%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Fantastic%20Bugs.md) | 2025 | P1 | 在已有多模型结果充分时探索低成本抽样审计；先核单维潜构念假设，避免异常即错题。 | [摘要与章节译述（非逐句全文）](../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Fantastic%20Bugs/%E4%B8%AD%E6%96%87%E8%AF%91%E6%96%87.md) | [本地原文](../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Fantastic%20Bugs/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87_%E9%80%90%E9%A1%B5%E5%AE%8C%E6%95%B4%E6%8F%90%E5%8F%96.md) · [官方](https://arxiv.org/abs/2511.16842) | [PDF](../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Fantastic%20Bugs/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
+| [Gale Framework Method](%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Gale%20Framework%20Method.md) | 2013 | P1 | 将案例与编码交叉制表，保留引文出处并检查矛盾案例和证据空缺。 | [原始 PDF 全文译稿](../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Gale%20Framework%20Method/%E4%B8%AD%E6%96%87%E8%AF%91%E6%96%87.md) | [本地原文](../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Gale%20Framework%20Method/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87.md) · [官方](https://doi.org/10.1186/1471-2288-13-117) | [PDF](../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Gale%20Framework%20Method/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
 
 ## 阅读优先级
 
 | 优先级 | 数量 | 阅读要求 | 清单 |
 |---|---|---|---|
 | P0 | 21 | 直接影响核心研究问题/审计对象/方法/创新性边界，精读 | [P0 阅读清单](%E9%98%85%E8%AF%BB%E4%BC%98%E5%85%88%E7%BA%A7/P0.md) |
-| P1 | 16 | 补充评价机制、方法、对象或跨基准验证，针对性精读 | [P1 阅读清单](%E9%98%85%E8%AF%BB%E4%BC%98%E5%85%88%E7%BA%A7/P1.md) |
+| P1 | 17 | 补充评价机制、方法、对象或跨基准验证，针对性精读 | [P1 阅读清单](%E9%98%85%E8%AF%BB%E4%BC%98%E5%85%88%E7%BA%A7/P1.md) |
 | P2 | 16 | 相关工作/边界/补充指标或专项背景，按需深读 | [P2 阅读清单](%E9%98%85%E8%AF%BB%E4%BC%98%E5%85%88%E7%BA%A7/P2.md) |
 | P3 | 8 | 基础背景或关联较弱，归档按需查阅 | [P3 阅读清单](%E9%98%85%E8%AF%BB%E4%BC%98%E5%85%88%E7%BA%A7/P3.md) |
 
