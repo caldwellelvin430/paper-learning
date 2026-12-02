@@ -2,7 +2,7 @@
 
 # B｜Benchmark 审计与方法论
 
-共 17 篇。借鉴构念效度、评价器审计、独立真值、故障注入与质量检查方法。分类依据为 v1.0；兼有多项贡献的论文以研究用途确定唯一主类别，次要作用写入标签。
+共 18 篇。借鉴构念效度、评价器审计、独立真值、故障注入与质量检查方法。分类依据为 v1.0；兼有多项贡献的论文以研究用途确定唯一主类别，次要作用写入标签。
 
 | 论文名称 | 年份 | 阅读优先级 | 研究价值 | 中文译稿 | 英文原文 | PDF |
 |---|---|---|---|---|---|---|
@@ -23,6 +23,7 @@
 | [Fantastic Bugs](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Fantastic%20Bugs.md) | 2025 | P1 | 在已有多模型结果充分时探索低成本抽样审计；先核单维潜构念假设，避免异常即错题。 | [摘要与章节译述（非逐句全文）](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Fantastic%20Bugs/%E4%B8%AD%E6%96%87%E8%AF%91%E6%96%87.md) | [本地原文](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Fantastic%20Bugs/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87_%E9%80%90%E9%A1%B5%E5%AE%8C%E6%95%B4%E6%8F%90%E5%8F%96.md) · [官方](https://arxiv.org/abs/2511.16842) | [PDF](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Fantastic%20Bugs/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
 | [Gale Framework Method](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Gale%20Framework%20Method.md) | 2013 | P1 | 将案例与编码交叉制表，保留引文出处并检查矛盾案例和证据空缺。 | [原始 PDF 全文译稿](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Gale%20Framework%20Method/%E4%B8%AD%E6%96%87%E8%AF%91%E6%96%87.md) | [本地原文](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Gale%20Framework%20Method/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87.md) · [官方](https://doi.org/10.1186/1471-2288-13-117) | [PDF](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Gale%20Framework%20Method/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
 | [Building a Conceptual Framework](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Building%20a%20Conceptual%20Framework.md) | 2009 | P1 | 在编码和整合评价概念时同时记录来源、属性与概念作用，并通过学科同行反馈迭代框架。 | [原始 PDF 全文译稿](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Building%20a%20Conceptual%20Framework/%E4%B8%AD%E6%96%87%E8%AF%91%E6%96%87.md) | [本地原文](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Building%20a%20Conceptual%20Framework/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87.md) · [官方](https://doi.org/10.1177/160940690900800406) | [PDF](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Building%20a%20Conceptual%20Framework/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
+| [Intercoder Reliability in Qualitative Research](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Intercoder%20Reliability%20in%20Qualitative%20Research.md) | 2020 | P1 | 帮助区分资料切分差异与编码解释差异，避免用一个汇总系数掩盖低信度类别。 | [原始 PDF 全文译稿](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Intercoder%20Reliability%20in%20Qualitative%20Research/%E4%B8%AD%E6%96%87%E8%AF%91%E6%96%87.md) | [本地原文](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Intercoder%20Reliability%20in%20Qualitative%20Research/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87.md) · [官方](https://doi.org/10.1177/1609406919899220) | [PDF](../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Intercoder%20Reliability%20in%20Qualitative%20Research/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
 
 ## 分类理由与重点章节
 
@@ -45,5 +46,6 @@
 | [Fantastic Bugs](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Fantastic%20Bugs.md) | 以跨模型响应矩阵的统计异常筛查题目并引导专家复核，主要贡献是Benchmark修订方法。 | §3三统计信号假设；§4 Sensitivity/Precision@k；§5与附录B的多维性/低相关不等于错误限制。 | P1 / N/A | 摘要p1；§3 pp2–4；§4 pp5–10；§5 p10；附录B p14 |
 | [Gale Framework Method](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Gale%20Framework%20Method.md) | 提出面向定性资料的可追溯编码与主题归纳流程，可迁移到评价有效性审计的证据整理。 | 关注阶段 3–7 的工作框架构建、原引文定位及跨案例比较。 | P1 / N/A | PDF 第 3–5 页分析流程，第 5–6 页讨论。 |
 | [Building a Conceptual Framework](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Building%20a%20Conceptual%20Framework.md) | 提出多学科概念框架的定性建构与同行验证方法，适用于评价指标分类体系的方法借鉴。 | 关注阶段 4–8 如何区分概念作用、整合概念并获得外部反馈。 | P1 / N/A | PDF 第 4–7 页为方法与八阶段流程，第 7–10 页为案例和讨论。 |
+| [Intercoder Reliability in Qualitative Research](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Intercoder%20Reliability%20in%20Qualitative%20Research.md) | 比较编码者间信度的适用条件、计算方法及分歧处置流程，可用于验证文献归纳和评价指标分类的一致性。 | 关注预先设定阈值、划分资料单元及按编码分别报告系数。 | P1 / N/A | PDF 第 5–10 页为编码与信度评估指南，第 10 页图 3 为操作流程。 |
 
 [返回科研导航](../README.md)
