@@ -2,13 +2,13 @@
 
 # 论文阅读导航
 
-共 **66 篇论文**，对应 66 个论文目录；分类与优先级统计由统一 YAML 自动生成。最近核验：2026-12-03。
+共 **67 篇论文**，对应 67 个论文目录；分类与优先级统计由统一 YAML 自动生成。最近核验：2026-12-03。
 
 | 统计项 | 分布 |
 |---|---|
-| 主类别 | A：9；B：20；C：11；D：6；E：9；F：5；G：6 |
-| 阅读优先级 | P0：21；P1：21；P2：16；P3：8 |
-| 实证可行性（与阅读优先级独立） | R0：0；R1：3；R2：1；RU：35；N/A：27 |
+| 主类别 | A：9；B：21；C：11；D：6；E：9；F：5；G：6 |
+| 阅读优先级 | P0：21；P1：22；P2：16；P3：8 |
+| 实证可行性（与阅读优先级独立） | R0：0；R1：3；R2：1；RU：35；N/A：28 |
 
 原文核验指面向分类的摘要、方法、评价、实验及局限定向核验；不等于全部附录或源码已审计。中文入口注明译稿范围；文件名中的“全文”不作为全文覆盖证明。
 
@@ -54,6 +54,7 @@
 | [Intercoder Reliability in Qualitative Research](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Intercoder%20Reliability%20in%20Qualitative%20Research.md) | P1 | [原始 PDF 全文译稿](Intercoder%20Reliability%20in%20Qualitative%20Research/%E4%B8%AD%E6%96%87%E8%AF%91%E6%96%87.md) | [本地原文](Intercoder%20Reliability%20in%20Qualitative%20Research/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87.md) · [官方](https://doi.org/10.1177/1609406919899220) | [PDF](Intercoder%20Reliability%20in%20Qualitative%20Research/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) | [图表/原页1](Intercoder%20Reliability%20in%20Qualitative%20Research/images/figure-1.png) · [图表/原页2](Intercoder%20Reliability%20in%20Qualitative%20Research/images/figure-2.png) · [图表/原页3](Intercoder%20Reliability%20in%20Qualitative%20Research/images/figure-3.png) | 未归档独立入口 | 未归档独立入口 |
 | [Best Practices for Developing and Validating Scales](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Best%20Practices%20for%20Developing%20and%20Validating%20Scales.md) | P1 | [原始 PDF 全文译稿](Best%20Practices%20for%20Developing%20and%20Validating%20Scales/%E4%B8%AD%E6%96%87%E8%AF%91%E6%96%87.md) | [本地原文](Best%20Practices%20for%20Developing%20and%20Validating%20Scales/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87.md) · [官方](https://doi.org/10.3389/fpubh.2018.00149) | [PDF](Best%20Practices%20for%20Developing%20and%20Validating%20Scales/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) | [图表/原页1](Best%20Practices%20for%20Developing%20and%20Validating%20Scales/images/figure-1.png) · [图表/原页2](Best%20Practices%20for%20Developing%20and%20Validating%20Scales/images/table-1a.png) · [图表/原页3](Best%20Practices%20for%20Developing%20and%20Validating%20Scales/images/table-1b.png) · [图表/原页4](Best%20Practices%20for%20Developing%20and%20Validating%20Scales/images/table-1c.png) · [图表/原页5](Best%20Practices%20for%20Developing%20and%20Validating%20Scales/images/table-2.png) | 未归档独立入口 | 未归档独立入口 |
 | [FEDS](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/FEDS.md) | P1 | [原始 PDF 全文译稿](FEDS/%E4%B8%AD%E6%96%87%E8%AF%91%E6%96%87.md) | [本地原文](FEDS/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87.md) · [官方](https://doi.org/10.1057/ejis.2014.36) | [PDF](FEDS/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) | [图表/原页1](FEDS/images/figure-1.png) · [图表/原页2](FEDS/images/figure-2.png) · [图表/原页3](FEDS/images/table-1.png) · [图表/原页4](FEDS/images/table-2.png) | 未归档独立入口 | 未归档独立入口 |
+| [An Update for Taxonomy Designers](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/An%20Update%20for%20Taxonomy%20Designers.md) | P1 | [原始 PDF 全文译稿](An%20Update%20for%20Taxonomy%20Designers/%E4%B8%AD%E6%96%87%E8%AF%91%E6%96%87.md) | [本地原文](An%20Update%20for%20Taxonomy%20Designers/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87.md) · [官方](https://doi.org/10.1007/s12599-021-00723-x) | [PDF](An%20Update%20for%20Taxonomy%20Designers/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) | [图表/原页1](An%20Update%20for%20Taxonomy%20Designers/images/table-1.png) · [图表/原页2](An%20Update%20for%20Taxonomy%20Designers/images/table-2.png) · [图表/原页3](An%20Update%20for%20Taxonomy%20Designers/images/figure-1.png) · [图表/原页4](An%20Update%20for%20Taxonomy%20Designers/images/table-3a.png) · [图表/原页5](An%20Update%20for%20Taxonomy%20Designers/images/table-3b.png) · [图表/原页6](An%20Update%20for%20Taxonomy%20Designers/images/table-4.png) · [图表/原页7](An%20Update%20for%20Taxonomy%20Designers/images/figure-2.png) · [图表/原页8](An%20Update%20for%20Taxonomy%20Designers/images/table-5.png) · [图表/原页9](An%20Update%20for%20Taxonomy%20Designers/images/table-6.png) | 未归档独立入口 | 未归档独立入口 |
 
 ## C｜地学专项 Agent Benchmark
 
