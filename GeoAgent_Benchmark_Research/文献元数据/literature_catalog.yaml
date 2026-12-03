@@ -64,6 +64,9 @@ methodology:
   - AgentProcessBench
   - Agent-as-a-Judge
   文献归纳与指标验证:
+  - T12
+  - T14
+  - T16
   - Gale_Framework_Method
   - Jabareen_Conceptual_Framework
   - Intercoder_Reliability_Qualitative_Research
@@ -7367,6 +7370,230 @@ papers:
     独立人工核验: N/A（方法论参考）
   publication_scope: metadata_only
   publication_license: 随包版本标注 Taylor & Francis 版权，未确认可公开转载，PDF、英文提取稿、图表和中文节译仅本地归档。
+- paper_id: T12
+  paper_title: 'Construct Measurement and Validation Procedures in MIS and Behavioral Research: Integrating New and Existing
+    Techniques'
+  paper_short_name: T12_MacKenzie_Construct_Measurement
+  authors: Scott B. MacKenzie、Philip M. Podsakoff、Nathan P. Podsakoff
+  benchmark_name: N/A（科研方法参考）
+  year: 2011
+  publication: MIS Quarterly, 35(2), 293–334
+  source_url: https://doi.org/10.2307/23044045
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 构念界定、内容充分性检验，以及形成性与反映性指标的测量模型验证。
+  classification_reason: 量表开发流程、内容充分性检验、测量模型设定及构念效度评估，可作为地学 Benchmark 评价指标研究的方法依据。
+  research_value: 构念界定、内容充分性检验，以及形成性与反映性指标的测量模型验证。
+  research_role:
+  - 方法论参考
+  secondary_tags:
+  - 科研方法论
+  - 文献归纳与指标验证
+  measurement_target: 构念与测量指标之间的对应关系
+  evaluation_mechanism: 量表开发流程、内容充分性检验、测量模型设定及构念效度评估
+  ground_truth_type: N/A（非 Benchmark）
+  reproducibility: N/A
+  feasibility_reason: 方法论参考文献，未纳入独立实证审计对象。
+  open_source_status: 未核实随包版本的公开转载许可。PDF、英文提取稿、图表及中文节译仅本地归档。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://doi.org/10.2307/23044045
+    accessible: 见 DOI 原文入口
+    downloaded: 本地保存随包 PDF
+    verified_run: N/A
+  evidence_location: 图 1、表 1–3、步骤 3 与 5、附录 A 与 B
+  verification_status: 核对书目信息、原文方法及随包译稿范围
+  reading_focus: 对照图 1 和附录 A、B，重点阅读条目内容充分性检验、测量模型设定和效度评价步骤。
+  limitations_note: 评价指标的构念和测量场景发生变化时，需收集针对新用途的效度证据。
+  local_path: 论文翻译/T12_MacKenzie_Construct_Measurement
+  relevance_order: 116
+  checked_on: '2026-12-03'
+  chinese_materials: []
+  chinese_primary: ''
+  translation_scope: 节译与译述（未完）
+  translation_scope_evidence: 随包译稿覆盖摘要、引言、现有程序局限、步骤2/3的主要段落、步骤5/10与结论选段、表1及流程图译释；其余步骤为译述。其余内容尚未完成。
+  english_materials: []
+  english_primary: ''
+  english_scope: 随包逐页英文提取稿仅本地归档
+  pdf_paths: []
+  pdf_status: 原始 PDF 仅本地归档
+  figure_paths: []
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T12_MacKenzie_Construct_Measurement/README.md
+  legacy_links: []
+  original_source_file: https://doi.org/10.2307/23044045
+  verification_source: https://doi.org/10.2307/23044045
+  english_document_pages: 47
+  review_scope:
+  - 书目信息
+  - 研究方法
+  - 译稿范围
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T12_MacKenzie_Construct_Measurement.md
+  baseline_category: B
+  ingestion_batch: literature_synthesis_t12_t14_t16
+  publication_scope: metadata_only
+  publication_license: 未核实随包版本的公开转载许可。PDF、英文提取稿、图表及中文节译仅本地归档。
+  resource_check_items:
+    任务集: N/A（方法论参考）
+    GT: N/A（方法论参考）
+    参考轨迹: N/A（方法论参考）
+    输出产物: N/A（方法论参考）
+    评价器源码: N/A（方法论参考）
+    执行环境: N/A（方法论参考）
+    API依赖: N/A（方法论参考）
+    固定轨迹重复评分: N/A（方法论参考）
+    对照样本构造: N/A（方法论参考）
+    独立人工核验: N/A（方法论参考）
+- paper_id: T14
+  paper_title: 'Construct Development and Validation in Three Practical Steps: Recommendations for Reviewers, Editors, and
+    Authors'
+  paper_short_name: T14_Lambert_Construct_Validation
+  authors: Lisa Schurer Lambert、Daniel A. Newman
+  benchmark_name: N/A（科研方法参考）
+  year: 2023
+  publication: Organizational Research Methods, 26(4), 574–607
+  source_url: https://doi.org/10.1177/10944281221115374
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 以定义、操作化和确认三个步骤检查指标设计与构念效度证据。
+  classification_reason: 三步构念开发流程、审查清单、独立样本验证及跨群体测量等值性，可作为地学 Benchmark 评价指标研究的方法依据。
+  research_value: 以定义、操作化和确认三个步骤检查指标设计与构念效度证据。
+  research_role:
+  - 方法论参考
+  secondary_tags:
+  - 科研方法论
+  - 文献归纳与指标验证
+  measurement_target: 构念定义、操作化方式及其效度证据
+  evaluation_mechanism: 三步构念开发流程、审查清单、独立样本验证及跨群体测量等值性
+  ground_truth_type: N/A（非 Benchmark）
+  reproducibility: N/A
+  feasibility_reason: 方法论参考文献，未纳入独立实证审计对象。
+  open_source_status: 随包出版版标注作者版权，SAGE 卷期页列为受限访问，未核实公开转载许可。PDF、英文提取稿、图表及中文节译仅本地归档。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://doi.org/10.1177/10944281221115374
+    accessible: 见 DOI 原文入口
+    downloaded: 本地保存随包 PDF
+    verified_run: N/A
+  evidence_location: 图 1、表 1、步骤 1–3 及附录 A 术语表
+  verification_status: 核对书目信息、原文方法及随包译稿范围
+  reading_focus: 参照表 1，检查构念定义、操作化与证据是否对应，以及独立样本和测量等值性要求。
+  limitations_note: 评价指标的构念和测量场景发生变化时，需收集针对新用途的效度证据。
+  local_path: 论文翻译/T14_Lambert_Construct_Validation
+  relevance_order: 117
+  checked_on: '2026-12-03'
+  chinese_materials: []
+  chinese_primary: ''
+  translation_scope: 节译与检查清单（未完）
+  translation_scope_evidence: 随包译稿覆盖摘要、引言、步骤1主要论述、步骤2/3选段、表1检查问题及附录A术语、结论选段。其余内容尚未完成。
+  english_materials: []
+  english_primary: ''
+  english_scope: 随包逐页英文提取稿仅本地归档
+  pdf_paths: []
+  pdf_status: 原始 PDF 仅本地归档
+  figure_paths: []
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T14_Lambert_Construct_Validation/README.md
+  legacy_links: []
+  original_source_file: https://doi.org/10.1177/10944281221115374
+  verification_source: https://doi.org/10.1177/10944281221115374
+  english_document_pages: 34
+  review_scope:
+  - 书目信息
+  - 研究方法
+  - 译稿范围
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T14_Lambert_Construct_Validation.md
+  baseline_category: B
+  ingestion_batch: literature_synthesis_t12_t14_t16
+  publication_scope: metadata_only
+  publication_license: 随包出版版标注作者版权，SAGE 卷期页列为受限访问，未核实公开转载许可。PDF、英文提取稿、图表及中文节译仅本地归档。
+  resource_check_items:
+    任务集: N/A（方法论参考）
+    GT: N/A（方法论参考）
+    参考轨迹: N/A（方法论参考）
+    输出产物: N/A（方法论参考）
+    评价器源码: N/A（方法论参考）
+    执行环境: N/A（方法论参考）
+    API依赖: N/A（方法论参考）
+    固定轨迹重复评分: N/A（方法论参考）
+    对照样本构造: N/A（方法论参考）
+    独立人工核验: N/A（方法论参考）
+- paper_id: T16
+  paper_title: 'PRISMA Extension for Scoping Reviews (PRISMA-ScR): Checklist and Explanation'
+  paper_short_name: T16_Tricco_PRISMA_ScR
+  authors: Andrea C. Tricco 等
+  benchmark_name: N/A（科研方法参考）
+  year: 2018
+  publication: Annals of Internal Medicine, 169(7), 467–473
+  source_url: https://doi.org/10.7326/M18-0850
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 规范范围综述的检索、筛选、数据提取和证据综合报告。
+  classification_reason: PRISMA-ScR 报告检查清单及研究筛选、数据提取和证据综合示例，可作为地学 Benchmark 评价指标研究的方法依据。
+  research_value: 规范范围综述的检索、筛选、数据提取和证据综合报告。
+  research_role:
+  - 方法论参考
+  secondary_tags:
+  - 科研方法论
+  - 文献归纳与指标验证
+  measurement_target: 范围综述的报告完整性与透明度
+  evaluation_mechanism: PRISMA-ScR 报告检查清单及研究筛选、数据提取和证据综合示例
+  ground_truth_type: N/A（非 Benchmark）
+  reproducibility: N/A
+  feasibility_reason: 方法论参考文献，未纳入独立实证审计对象。
+  open_source_status: 随包版本标注 American College of Physicians 版权，未核实公开转载许可。PDF、英文提取稿、图表及中文节译仅本地归档。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://doi.org/10.7326/M18-0850
+    accessible: 见 DOI 原文入口
+    downloaded: 本地保存随包 PDF
+    verified_run: N/A
+  evidence_location: PDF 第 3 页流程图、第 5 页报告清单、第 13 页校准练习及附录示例
+  verification_status: 核对书目信息、原文方法及随包译稿范围
+  reading_focus: 核对检索和纳入标准、证据筛选、数据提取与综合的报告条目，单列校准过程。
+  limitations_note: 检查清单用于规范范围综述报告，指标效度需要独立的验证证据。
+  local_path: 论文翻译/T16_Tricco_PRISMA_ScR
+  relevance_order: 118
+  checked_on: '2026-12-03'
+  chinese_materials: []
+  chinese_primary: ''
+  translation_scope: 主文与清单节译（未完）
+  translation_scope_evidence: 随包译稿覆盖摘要、PDF第1–4页主文研究内容、PDF第5页全部27编号清单及脚注、第13页校准练习框。其余内容尚未完成。
+  english_materials: []
+  english_primary: ''
+  english_scope: 随包逐页英文提取稿仅本地归档
+  pdf_paths: []
+  pdf_status: 原始 PDF 仅本地归档
+  figure_paths: []
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T16_Tricco_PRISMA_ScR/README.md
+  legacy_links: []
+  original_source_file: https://doi.org/10.7326/M18-0850
+  verification_source: https://doi.org/10.7326/M18-0850
+  english_document_pages: 19
+  review_scope:
+  - 书目信息
+  - 研究方法
+  - 译稿范围
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T16_Tricco_PRISMA_ScR.md
+  baseline_category: B
+  ingestion_batch: literature_synthesis_t12_t14_t16
+  publication_scope: metadata_only
+  publication_license: 随包版本标注 American College of Physicians 版权，未核实公开转载许可。PDF、英文提取稿、图表及中文节译仅本地归档。
+  resource_check_items:
+    任务集: N/A（方法论参考）
+    GT: N/A（方法论参考）
+    参考轨迹: N/A（方法论参考）
+    输出产物: N/A（方法论参考）
+    评价器源码: N/A（方法论参考）
+    执行环境: N/A（方法论参考）
+    API依赖: N/A（方法论参考）
+    固定轨迹重复评分: N/A（方法论参考）
+    对照样本构造: N/A（方法论参考）
+    独立人工核验: N/A（方法论参考）
 baseline_collection_size: 52
 ingestion_batches:
 - batch_id: 2026-11-24_九篇Agent评测

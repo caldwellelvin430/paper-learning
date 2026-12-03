@@ -2,13 +2,13 @@
 
 # 论文阅读导航
 
-共 **70 篇论文**，对应 70 个论文目录；分类与优先级统计由统一 YAML 自动生成。最近核验：2026-12-03。
+共 **73 篇论文**，对应 73 个论文目录；分类与优先级统计由统一 YAML 自动生成。最近核验：2026-12-03。
 
 | 统计项 | 分布 |
 |---|---|
-| 主类别 | A：9；B：24；C：11；D：6；E：9；F：5；G：6 |
-| 阅读优先级 | P0：24；P1：22；P2：16；P3：8 |
-| 实证可行性（与阅读优先级独立） | R0：0；R1：3；R2：1；RU：35；N/A：31 |
+| 主类别 | A：9；B：27；C：11；D：6；E：9；F：5；G：6 |
+| 阅读优先级 | P0：27；P1：22；P2：16；P3：8 |
+| 实证可行性（与阅读优先级独立） | R0：0；R1：3；R2：1；RU：35；N/A：34 |
 
 原文核验指面向分类的摘要、方法、评价、实验及局限定向核验；不等于全部附录或源码已审计。中文入口注明译稿范围；文件名中的“全文”不作为全文覆盖证明。
 
@@ -39,6 +39,12 @@
 [Benchmarking the Benchmarks（B 类）](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Benchmarking%20the%20Benchmarks.md) · [FEDS（B 类）](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/FEDS.md) · [AgentProcessBench（B 类）](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/AgentProcessBench.md) · [Agent-as-a-Judge（B 类）](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Agent-as-a-Judge.md)
 
 ### 文献归纳与指标验证
+
+| 编号 | 论文名称 | 年份 | 阅读优先级 | 研究价值 | 中文译稿 | 英文原文 | PDF |
+|---|---|---|---|---|---|---|---|
+| T12 | [Construct Measurement and Validation Procedures in MIS and Behavioral Research: Integrating New and Existing Techniques](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T12_MacKenzie_Construct_Measurement.md) | 2011 | P0 | 构念界定、内容充分性检验，以及形成性与反映性指标的测量模型验证。 | 节译与译述（未完）（仅本地） | [出版商原文](https://doi.org/10.2307/23044045) | 仅本地（见出版商原文） |
+| T14 | [Construct Development and Validation in Three Practical Steps: Recommendations for Reviewers, Editors, and Authors](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T14_Lambert_Construct_Validation.md) | 2023 | P0 | 以定义、操作化和确认三个步骤检查指标设计与构念效度证据。 | 节译与检查清单（未完）（仅本地） | [出版商原文](https://doi.org/10.1177/10944281221115374) | 仅本地（见出版商原文） |
+| T16 | [PRISMA Extension for Scoping Reviews (PRISMA-ScR): Checklist and Explanation](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T16_Tricco_PRISMA_ScR.md) | 2018 | P0 | 规范范围综述的检索、筛选、数据提取和证据综合报告。 | 主文与清单节译（未完）（仅本地） | [出版商原文](https://doi.org/10.7326/M18-0850) | 仅本地（见出版商原文） |
 
 [Gale Framework Method（B 类）](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Gale%20Framework%20Method.md) · [Building a Conceptual Framework（B 类）](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Building%20a%20Conceptual%20Framework.md) · [Intercoder Reliability in Qualitative Research（B 类）](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Intercoder%20Reliability%20in%20Qualitative%20Research.md) · [Best Practices for Developing and Validating Scales（B 类）](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Best%20Practices%20for%20Developing%20and%20Validating%20Scales.md)
 

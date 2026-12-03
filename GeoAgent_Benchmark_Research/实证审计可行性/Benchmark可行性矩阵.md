@@ -2,7 +2,7 @@
 
 # Benchmark 实证审计可行性矩阵
 
-核验日期：2026-12-03。包括全部 70 篇，N/A 明确表示当前非独立审计对象。作者的公开声明、链接可访问、文件已下载及实际运行分别记录。论文/PDF在本地不计实验资产下载。
+核验日期：2026-12-03。包括全部 73 篇，N/A 明确表示当前非独立审计对象。作者的公开声明、链接可访问、文件已下载及实际运行分别记录。论文/PDF在本地不计实验资产下载。
 
 | 等级 | 数量 | 判定条件 |
 |---|---|---|
@@ -10,7 +10,7 @@
 | R1 | 3 | 主要材料可获取，环境/依赖/轨迹或独立核验条件待补齐/实测 |
 | R2 | 1 | 部分核心材料不可获取，目前仅文献或有限实验 |
 | RU | 35 | 未核查或完整可用链不足以判断 |
-| N/A | 31 | 非本研究当前独立实证审计对象 |
+| N/A | 34 | 非本研究当前独立实证审计对象 |
 
 ## 逐篇判定
 
@@ -49,6 +49,9 @@
 | [Best Practices for Developing and Validating Scales](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Best%20Practices%20for%20Developing%20and%20Validating%20Scales.md) | B / P1 | N/A | 通用定性分析方法，未提出独立可运行的 Agent Benchmark。 | 出版方标明 CC BY 开放许可。 |
 | [FEDS](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/FEDS.md) | B / P1 | N/A | 通用定性分析方法，未提出独立可运行的 Agent Benchmark。 | 出版方标示 CC BY 3.0 通用许可。 |
 | [An Update for Taxonomy Designers](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/An%20Update%20for%20Taxonomy%20Designers.md) | B / P1 | N/A | 通用定性分析方法，未提出独立可运行的 Agent Benchmark。 | 原刊 CC BY 4.0。 |
+| [T12_MacKenzie_Construct_Measurement](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T12_MacKenzie_Construct_Measurement.md) | B / P0 | N/A | 方法论参考文献，未纳入独立实证审计对象。 | 未核实随包版本的公开转载许可。PDF、英文提取稿、图表及中文节译仅本地归档。 |
+| [T14_Lambert_Construct_Validation](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T14_Lambert_Construct_Validation.md) | B / P0 | N/A | 方法论参考文献，未纳入独立实证审计对象。 | 随包出版版标注作者版权，SAGE 卷期页列为受限访问，未核实公开转载许可。PDF、英文提取稿、图表及中文节译仅本地归档。 |
+| [T16_Tricco_PRISMA_ScR](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T16_Tricco_PRISMA_ScR.md) | B / P0 | N/A | 方法论参考文献，未纳入独立实证审计对象。 | 随包版本标注 American College of Physicians 版权，未核实公开转载许可。PDF、英文提取稿、图表及中文节译仅本地归档。 |
 | [DORA](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/DORA.md) | C / P1 | RU | 尚未核查任务、GT、评价器与必要环境的完整可用链，不凭论文公开声明评级 | 代码、任务/数据、GT、评分器和环境的当前完整可用链尚未核查；RU或N/A不由论文链接自动升级；未运行。 |
 | [EarthVerse](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/EarthVerse.md) | C / P1 | RU | 尚未核查任务、GT、评价器与必要环境的完整可用链，不凭论文公开声明评级 | 代码、任务/数据、GT、评分器和环境的当前完整可用链尚未核查；RU或N/A不由论文链接自动升级；未运行。 |
 | [Earth-Agent](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Earth-Agent.md) | C / P1 | RU | 尚未核查任务、GT、评价器与必要环境的完整可用链，不凭论文公开声明评级 | 代码、任务/数据、GT、评分器和环境的当前完整可用链尚未核查；RU或N/A不由论文链接自动升级；未运行。 |
