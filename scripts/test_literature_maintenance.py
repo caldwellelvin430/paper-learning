@@ -19,7 +19,9 @@ from urllib.parse import unquote, urlsplit
 import yaml
 
 sys.dont_write_bytecode = True
-from generate_literature_navigation import CATALOG, RESEARCH, build
+from generate_literature_navigation import (
+    CATALOG, FOCUS, METHODOLOGY, READING_CENTER, RESEARCH, RESEARCH_CONFIG, RESEARCH_HOME, build,
+)
 
 
 def main():
@@ -31,7 +33,14 @@ def main():
     source = yaml.safe_load((root / CATALOG).read_text(encoding="utf-8"))
     data = {k: copy.deepcopy(v) for k, v in source.items() if k not in ("papers", "methodology")}
     data["papers"] = []
-    data["core_reference"] = "Synthetic1"
+    data["methodology"] = {"合成方法专题": ["Synthetic1"]}
+    research = {
+        "summary": "Synthetic direction for planning and execution.",
+        "questions": ["How is a plan scored?"],
+        "stages": [{"status": "Planned", "description": "Synthetic stage"}],
+        "history": [{"label": "Synthetic archive", "path": "archive/literature-batches/README.md"}],
+        "focus": [{"paper_id": "Synthetic1", "purpose": "Read the method", "extract": "Extract the scoring rule"}],
+    }
     assertions = []
     temp_base = Path(tempfile.gettempdir()).resolve()
     with tempfile.TemporaryDirectory(prefix="paper-navigation-qa-", dir=temp_base) as directory:
@@ -57,16 +66,21 @@ def main():
             p["chinese_materials"] = [dict(path=p["chinese_primary"], scope="Synthetic")]
             p["english_materials"] = [p["english_primary"]]
             for key in ["pdf_paths", "figure_paths", "qa_paths", "reading_notes", "legacy_links"]: p[key] = []
+            p["legacy_links"] = [{"path": p["local_path"] + "/旧入口.md", "label": "原阅读资料"}]
             d = fixture / p["local_path"]
             d.mkdir(parents=True)
             (fixture / p["chinese_primary"]).write_text("Synthetic fixture", encoding="utf-8")
             (fixture / p["english_primary"]).write_text("Synthetic fixture", encoding="utf-8")
             return p
 
+        def write_research():
+            (fixture / RESEARCH_CONFIG).write_text(yaml.safe_dump(research, allow_unicode=True, sort_keys=False), encoding="utf-8")
+
         def prepare():
             (fixture / CATALOG).parent.mkdir(parents=True, exist_ok=True)
             (fixture / CATALOG).write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
-            expected = build(data)
+            write_research()
+            expected = build(data, research)
             # Create only synthetic support documents for non-generated navigation targets.
             for rel, payload in expected.items():
                 if not rel.endswith(".md"): continue
@@ -96,14 +110,43 @@ def main():
         prepare()
         result = run()
         assert result["papers"] == 2 and result["categories"] == {"G": 2}
+        assert result["priorities"] == {"P3": 2}
         home = (fixture / "README.md").read_text(encoding="utf-8")
-        assert "2 篇论文" in home and "P3：2" in home and "Synthetic2" in home
-        assertions.append("新增1篇合成文献：1→2条，三层导航、G类与P3统计同步；无52篇硬编码")
-        before = {f: hashlib.sha256((fixture / f).read_bytes()).hexdigest() for f in build(data)}
+        research_home = (fixture / RESEARCH_HOME).read_text(encoding="utf-8")
+        reading = (fixture / READING_CENTER).read_text(encoding="utf-8")
+        methodology = (fixture / METHODOLOGY).read_text(encoding="utf-8")
+        assert "**2 篇**" in home and "| 2 |" in home and "Synthetic2" not in home
+        assert research["questions"][0] in research_home and "Synthetic test paper" not in research_home
+        assert reading.count("<details>") == len(data["categories"])
+        assert all(reading.count(f"Synthetic test paper {n}") == 1 for n in (1, 2))
+        assert "Synthetic test paper 1" in methodology and "Synthetic test paper 2" not in methodology
+        record = (fixture / data["papers"][0]["record_path"]).read_text(encoding="utf-8")
+        assert "原阅读资料" in record and "原阅读资料" not in reading
+        assertions.append("新增合成文献后，首页与分类统计同步，科研导航、方法专题与阅读中心按各自用途更新")
+        research["focus"][0]["extract"] = "Extract the tool order"
+        write_research()
+        assert "未同步" in run(ok=False, check=True)
+        assert run()["changed_files"] == 1
+        focus = (fixture / FOCUS).read_text(encoding="utf-8")
+        assert "Synthetic1" in focus and "Synthetic2" not in focus and "Extract the tool order" in focus
+        assert (fixture / RESEARCH_CONFIG).is_file()
+        assertions.append("单独维护阅读任务可重新生成重点页，阶段配置不会被生成覆盖")
+        before = {f: hashlib.sha256((fixture / f).read_bytes()).hexdigest() for f in build(data, research)}
+        research_before = (fixture / RESEARCH_CONFIG).read_bytes()
         assert run()["changed_files"] == 0
-        after = {f: hashlib.sha256((fixture / f).read_bytes()).hexdigest() for f in build(data)}
+        after = {f: hashlib.sha256((fixture / f).read_bytes()).hexdigest() for f in build(data, research)}
         assert before == after and run(check=True)["changed_files"] == 0
+        assert (fixture / RESEARCH_CONFIG).read_bytes() == research_before
         assertions.append("重复生成：0文件改变，全部生成文件SHA-256一致，--check通过")
+        research["focus"].append(copy.deepcopy(research["focus"][0]))
+        write_research()
+        assert "重复的 paper_id" in run(ok=False)
+        research["focus"][-1]["paper_id"] = "Unknown"
+        write_research()
+        assert "不存在的 paper_id" in run(ok=False)
+        research["focus"].pop()
+        write_research()
+        assertions.append("重点阅读中的重复和失效 paper_id 均被拒绝")
         data["papers"].append(copy.deepcopy(data["papers"][0]))
         prepare()
         assert "重复唯一键" in run(ok=False)

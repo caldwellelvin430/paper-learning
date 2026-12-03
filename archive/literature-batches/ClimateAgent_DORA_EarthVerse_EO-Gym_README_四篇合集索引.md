@@ -4,10 +4,10 @@
 
 | 论文 | 原 PDF 页数 | 图/表标题 | 独立裁图 | 中文译稿 |
 |---|---:|---:|---:|---|
-| [DORA](./论文翻译/DORA/README_阅读说明.md) | 13 | 9+6 | 15 | [查看](./论文翻译/DORA/中文学术译稿_重点章节.md) |
-| [ClimateAgent](./论文翻译/ClimateAgent/README_阅读说明.md) | 53 | 10+10 | 20 | [查看](./论文翻译/ClimateAgent/中文学术译稿_重点章节.md) |
-| [EarthVerse](./论文翻译/EarthVerse/README_阅读说明.md) | 46 | 10+14 | 24 | [查看](./论文翻译/EarthVerse/中文学术译稿_重点章节.md) |
-| [EO-Gym](./论文翻译/EO-Gym/README_阅读说明.md) | 34 | 4+32 | 36 | [查看](./论文翻译/EO-Gym/中文学术译稿_重点章节.md) |
+| [DORA](../../论文翻译/DORA/README_阅读说明.md) | 13 | 9+6 | 15 | [查看](../../论文翻译/DORA/中文学术译稿_重点章节.md) |
+| [ClimateAgent](../../论文翻译/ClimateAgent/README_阅读说明.md) | 53 | 10+10 | 20 | [查看](../../论文翻译/ClimateAgent/中文学术译稿_重点章节.md) |
+| [EarthVerse](../../论文翻译/EarthVerse/README_阅读说明.md) | 46 | 10+14 | 24 | [查看](../../论文翻译/EarthVerse/中文学术译稿_重点章节.md) |
+| [EO-Gym](../../论文翻译/EO-Gym/README_阅读说明.md) | 34 | 4+32 | 36 | [查看](../../论文翻译/EO-Gym/中文学术译稿_重点章节.md) |
 
 合计 **146 页**，**95 张图表区域截图**及同量原始页面记录。
 

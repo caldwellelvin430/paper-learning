@@ -44,6 +44,8 @@
 | 阅读说明 | [阅读说明](../../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Protocol_Validity_HackDetect/README_%E9%98%85%E8%AF%BB%E8%AF%B4%E6%98%8E.md) |
 | 用于核验的本地原文 | [归档原文](../../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Protocol_Validity_HackDetect/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
 
+其他阅读材料 · [参考文献及后续原文](../../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Protocol_Validity_HackDetect/%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E5%8F%8A%E5%90%8E%E7%BB%AD%E5%8E%9F%E6%96%87.md) · [随包初始分类（历史记录）](../../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/Protocol_Validity_HackDetect/%E6%96%87%E7%8C%AE%E5%88%86%E7%B1%BB%E8%AE%B0%E5%BD%95.yaml)
+
 ## 原文核验与研究判断
 
 论文事实：标题、任务/Benchmark定位、测量对象、评价机制及 GT 摘要来自上列英文原文位置；测量对象字段概括评价操作，不把局部得分外推为完整地学能力。

@@ -11,13 +11,13 @@
 
 | 论文 | 类型 | 原文页数 | 有标题图表裁图 | 中文译稿 |
 |---|---|---:|---:|---|
-| [AgenticAI_Survey](./论文翻译/AgenticAI_Survey/README_阅读说明.md) | 遥感智能体领域综述 | 14 | 3 | 摘要完整 + 核心章节节译 |
-| [EarthSE](./论文翻译/EarthSE/README_阅读说明.md) | 地学科学知识与探索能力 Benchmark | 25 | 26 | 摘要完整 + 核心章节节译 |
-| [GEOBench-VLM](./论文翻译/GEOBench-VLM/README_阅读说明.md) | 地学视觉语言模型静态感知 Benchmark | 11 | 14 | 摘要完整 + 核心章节节译 |
-| [GeoLLM-Engine](./论文翻译/GeoLLM-Engine/README_阅读说明.md) | 工具增强地理空间任务/环境 Benchmark | 10 | 11 | 摘要完整 + 核心章节节译 |
-| [GeoMMBench_GeoMMAgent](./论文翻译/GeoMMBench_GeoMMAgent/README_阅读说明.md) | 地学多模态 Benchmark + Agent 架构 | 11 | 6 | 摘要完整 + 核心章节节译 |
-| [MapAgent](./论文翻译/MapAgent/README_阅读说明.md) | 地图服务工具增强 Agent | 27 | 22 | 摘要完整 + 核心章节节译 |
-| [MSEarth](./论文翻译/MSEarth/README_阅读说明.md) | 科学论文图文推理 Benchmark | 32 | 42 | 摘要完整 + 核心章节节译 |
+| [AgenticAI_Survey](../../论文翻译/AgenticAI_Survey/README_阅读说明.md) | 遥感智能体领域综述 | 14 | 3 | 摘要完整 + 核心章节节译 |
+| [EarthSE](../../论文翻译/EarthSE/README_阅读说明.md) | 地学科学知识与探索能力 Benchmark | 25 | 26 | 摘要完整 + 核心章节节译 |
+| [GEOBench-VLM](../../论文翻译/GEOBench-VLM/README_阅读说明.md) | 地学视觉语言模型静态感知 Benchmark | 11 | 14 | 摘要完整 + 核心章节节译 |
+| [GeoLLM-Engine](../../论文翻译/GeoLLM-Engine/README_阅读说明.md) | 工具增强地理空间任务/环境 Benchmark | 10 | 11 | 摘要完整 + 核心章节节译 |
+| [GeoMMBench_GeoMMAgent](../../论文翻译/GeoMMBench_GeoMMAgent/README_阅读说明.md) | 地学多模态 Benchmark + Agent 架构 | 11 | 6 | 摘要完整 + 核心章节节译 |
+| [MapAgent](../../论文翻译/MapAgent/README_阅读说明.md) | 地图服务工具增强 Agent | 27 | 22 | 摘要完整 + 核心章节节译 |
+| [MSEarth](../../论文翻译/MSEarth/README_阅读说明.md) | 科学论文图文推理 Benchmark | 32 | 42 | 摘要完整 + 核心章节节译 |
 
 合计 **130 页**、**124 处有标题的图表裁图**；全部页面另有原版截图。
 

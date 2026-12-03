@@ -1,0 +1,67 @@
+summary: >-
+  以 GeoBenchmark 为研究对象，梳理现有地学基准的任务设计、能力测评维度、评价指标与机制。
+  研究拟探索地学 Agent 能力分类体系，重点关注规划与执行，并比较各基准的能力覆盖、适用范围及选用条件。
+
+questions:
+  - 现有 GeoBenchmark 覆盖哪些地学任务、数据与工具环境？交互方式和评测对象有什么差异？
+  - 哪些证据可用于界定规划与执行能力？任务分解、计划调整、工具与参数选择、空间产物正确性分别如何观测？
+  - 各指标与评价机制能支持哪些能力判断？如何记录覆盖、间接证据、未覆盖与信息不足？
+  - 面向规划质量、空间执行或端到端表现，哪些 Benchmark 适用？选择时需要满足哪些先决条件？
+
+stages:
+  - status: 已有研究积累
+    label: Task01 验收与资料溯源
+    path: GeoAgent_Benchmark_Research/Task01_核心对标论文拆解/QA_Task01_验收报告.md
+    description: 对标论文、评价有效性、Ground Truth 与评分器审计方法拆解。
+  - status: 已完成文献盘点
+    label: Task02 指标台账与覆盖矩阵
+    path: GeoAgent_Benchmark_Research/Task02_地学Benchmark评价指标体系/README.md
+    description: 既有基准的指标定义、覆盖矩阵与来源记录，可用于后续编码；评价器复现仍待验证。
+  - status: 当前计划
+    label: 本阶段重点阅读
+    path: GeoAgent_Benchmark_Research/当前重点阅读.md
+    description: 从代表性基准和方法论文提取证据，试拟规划与执行的候选编码维度。
+  - status: 后续计划
+    description: 用更多基准检验候选维度，整理覆盖与适用范围，形成有条件的选用建议。
+
+focus:
+  - paper_id: HTAM_EarthAgent
+    label: HTAM / GeoPlan-bench
+    purpose: 建立规划能力的观测口径。
+    extract: 计划表示、任务分解、关键工具与路径相似度的判分、mock 环境下的适用边界。
+  - paper_id: GeoBenchX
+    purpose: 对照多步空间计划及其等价方案的判定。
+    extract: 任务与工具方案形态、多参考及等价规则、多个 Judge 的聚合方式、评测所用证据。
+  - paper_id: GeoAgentBench
+    purpose: 区分参考计划与动态执行表现。
+    extract: 工具集合、顺序、末次参数、产物和地图的评分口径，以及重试如何进入记录。
+  - paper_id: GISAgentBench
+    purpose: 提取真实 GIS 产物的执行验收口径。
+    extract: 交付类型、成功门与容差、结构和数值判据，以及工具覆盖的诊断用途。
+  - paper_id: AgentProcessBench
+    purpose: 借鉴步骤级过程诊断的标注方式。
+    extract: 轨迹步骤的标签、首错定位规则、过程裁判的指标与可用于地学任务的证据类型。
+  - paper_id: T22
+    label: Agent Evaluation Meta-taxonomy
+    purpose: 对照通用 Agent 评测维度与基准覆盖的编码方式。
+    extract: 元分类的分析单位、维度定义、证据映射方式，以及可以迁移到地学任务的条目。
+  - paper_id: T26
+    label: Geospatial Technology Competency Model
+    purpose: 为规划与执行编码补充地学职业任务语境。
+    extract: 第 4、5 层中 GIS 分析、数据操作与质量控制相关职能及可观测任务表述。
+  - paper_id: T01
+    label: Nickerson 分类法构建方法
+    purpose: 设计能力分类体系的迭代和停止条件。
+    extract: 元特征的选择、概念驱动和经验驱动路径，以及客观与主观停止条件。
+
+history:
+  - label: 早期研究背景与目标
+    path: GeoAgent_Benchmark_Research/00_研究背景与目标.md
+  - label: 研究分析矩阵
+    path: GeoAgent_Benchmark_Research/研究分析矩阵
+  - label: Task02 验收报告
+    path: GeoAgent_Benchmark_Research/Task02_地学Benchmark评价指标体系/QA_Task02_验收报告.md
+  - label: Benchmark 实证审计可行性矩阵
+    path: GeoAgent_Benchmark_Research/实证审计可行性/Benchmark可行性矩阵.md
+  - label: 历史批次索引与 QA
+    path: archive/literature-batches/README.md

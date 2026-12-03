@@ -3,8 +3,6 @@ norm_version: v1.0
 norm_path: GeoAgent_Benchmark_Research/文献分类与优先级规范.md
 norm_sha256: be46e03be99c0e78cd8fb2d93ce74e0435eb001f2888d4f68c6eab735e897bab
 checked_on: '2026-12-03'
-research_direction: 以系统性综述为基础的地学Agent Benchmark评价有效性审计与评价方法研究
-core_reference: Benchmarking the Benchmarks
 remote_baseline:
   branch: main
   commit: f3d63ea74d30b88cc400ef064434061b59899e76
@@ -15,11 +13,11 @@ categories:
 - code: A
   name: 核心地学 Benchmark
   directory: A_核心地学 Benchmark
-  research_use: 直接提取工具、参数、工作流、执行及空间结果指标，建立核心审计对象池
+  research_use: 梳理地学任务设计、规划和执行证据及空间结果指标
 - code: B
   name: Benchmark 审计与方法论
   directory: B_Benchmark 审计与研究方法论
-  research_use: 借鉴构念效度、评价器审计、独立真值、故障注入与质量检查方法
+  research_use: 借鉴分类体系构建、指标验证、综合评价与评价有效性审计方法
 - code: C
   name: 地学专项 Agent Benchmark
   directory: C_地学专项 Agent Benchmark
@@ -41,7 +39,7 @@ categories:
   directory: G_AI 与 Agent 基础文献
   research_use: 理解基础模型、推理行动循环、规划、记忆与感知工具
 priority_definitions:
-  P0: 直接影响核心研究问题/审计对象/方法/创新性边界，精读
+  P0: 直接支撑核心研究问题或方法设计，适合精读
   P1: 补充评价机制、方法、对象或跨基准验证，针对性精读
   P2: 相关工作/边界/补充指标或专项背景，按需深读
   P3: 基础背景或关联较弱，归档按需查阅

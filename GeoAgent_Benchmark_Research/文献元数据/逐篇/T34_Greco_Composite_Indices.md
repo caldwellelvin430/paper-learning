@@ -44,6 +44,8 @@
 | 阅读说明 | [阅读说明](../../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/T34_Greco_Composite_Indices/README.md) |
 | 原文核验来源 | [原文入口](../../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/T34_Greco_Composite_Indices/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87_%E9%80%90%E9%A1%B5%E5%85%A8%E6%96%87.md) |
 
+其他阅读材料 · [参考文献及后续原文](../../../%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/T34_Greco_Composite_Indices/%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E5%8F%8A%E5%90%8E%E7%BB%AD%E5%8E%9F%E6%96%87_%E9%A1%B5%E7%A0%81%E5%AE%9A%E4%BD%8D.md)
+
 ## 原文核验与研究判断
 
 论文事实：标题、任务/Benchmark定位、测量对象、评价机制及 GT 摘要来自上列英文原文位置；测量对象字段概括评价操作，不把局部得分外推为完整地学能力。

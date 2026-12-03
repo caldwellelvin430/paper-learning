@@ -4,11 +4,11 @@
 
 | 论文 | 原文页数 | 图表截图 | 原版页面截图 |
 |---|---:|---:|---:|
-| [GeoDisaster](./论文翻译/GeoDisaster/README_阅读说明.md) | 28 | 23 | 28 |
-| [OpenEarthAgent](./论文翻译/OpenEarthAgent/README_阅读说明.md) | 39 | 27 | 39 |
-| [TerraLogic](./论文翻译/TerraLogic/README_阅读说明.md) | 8 | 10 | 8 |
-| [UnivEARTH](./论文翻译/UnivEARTH/README_阅读说明.md) | 15 | 11 | 15 |
-| [Zephyrus](./论文翻译/Zephyrus/README_阅读说明.md) | 51 | 74 | 51 |
+| [GeoDisaster](../../论文翻译/GeoDisaster/README_阅读说明.md) | 28 | 23 | 28 |
+| [OpenEarthAgent](../../论文翻译/OpenEarthAgent/README_阅读说明.md) | 39 | 27 | 39 |
+| [TerraLogic](../../论文翻译/TerraLogic/README_阅读说明.md) | 8 | 10 | 8 |
+| [UnivEARTH](../../论文翻译/UnivEARTH/README_阅读说明.md) | 15 | 11 | 15 |
+| [Zephyrus](../../论文翻译/Zephyrus/README_阅读说明.md) | 51 | 74 | 51 |
 
 **合计：141 页，145 张图表截取区域，141 张原始页面图像。**
 

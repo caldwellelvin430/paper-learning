@@ -21,8 +21,15 @@ import yaml
 RESEARCH = "GeoAgent_Benchmark_Research"
 CATALOG = f"{RESEARCH}/文献元数据/literature_catalog.yaml"
 CSV_PATH = f"{RESEARCH}/文献元数据/literature_catalog.csv"
+RESEARCH_CONFIG = f"{RESEARCH}/研究导航.yaml"
+RESEARCH_HOME = f"{RESEARCH}/README.md"
+READING_CENTER = "论文翻译/README.md"
+FOCUS = f"{RESEARCH}/当前重点阅读.md"
+METHODOLOGY = f"{RESEARCH}/科研方法论.md"
+LITERATURE_INDEX = f"{RESEARCH}/文献总索引.md"
 NORM = f"{RESEARCH}/文献分类与优先级规范.md"
 HEADER = "<!-- 自动生成：仅修改 literature_catalog.yaml，再运行 scripts/generate_literature_navigation.py。 -->\n\n"
+NAV_HEADER = "<!-- 自动生成。请在文献目录 literature_catalog.yaml 或研究导航.yaml 中维护内容。 -->\n\n"
 REQUIRED = (
     "paper_id paper_title paper_short_name benchmark_name year publication source_url "
     "primary_category reading_priority priority_reason classification_reason research_value "
@@ -46,8 +53,9 @@ def table(headers, rows):
 def link(label, target, current):
     if urlsplit(str(target)).scheme in ("https", "http"):
         return f"[{cell(label)}]({target})"
-    relative = os.path.relpath(target, str(Path(current).parent)).replace("\\", "/")
-    return f"[{cell(label)}]({quote(relative, safe='/._-')})"
+    path, marker, fragment = target.partition("#")
+    relative = os.path.relpath(path, str(Path(current).parent)).replace("\\", "/") if path else ""
+    return f"[{cell(label)}]({quote(relative, safe='/._-')}{marker}{quote(fragment)})"
 
 
 def sorted_papers(papers):
@@ -83,40 +91,39 @@ def pdf(p, current):
 
 
 def reading_table(papers, current):
-    return table(["论文名称", "年份", "阅读优先级", "研究价值", "中文译稿", "英文原文", "PDF"], [
-        [link(p["paper_short_name"], p["record_path"], current), p["year"], p["reading_priority"],
-         p["research_value"], chinese(p, current), english(p, current), pdf(p, current)]
+    return table(["论文", "年份", "中文译稿", "英文原文", "PDF", "精读笔记与阅读说明"], [
+        [link(p["paper_title"], p["record_path"], current), p["year"], chinese(p, current),
+         english(p, current), pdf(p, current), asset_links(p["reading_notes"], "阅读记录", current)]
         for p in sorted_papers(papers)
     ])
 
 
-def has_methodology_number(paper):
-    return bool(re.fullmatch(r"T\d+", paper["paper_id"]))
-
-
 def methodology_nav(data, current):
-    groups = data.get("methodology", {})
-    if not groups:
-        return ""
     by_id = {p["paper_id"]: p for p in data["papers"]}
-    text = "## 科研方法论\n\n专题沿用各论文的 A–G 主类别，文献总数按唯一记录统计。\n\n"
-    for name, ids in groups.items():
-        text += f"### {name}\n\n"
-        selected = [by_id[p] for p in ids]
-        numbered = [p for p in selected if has_methodology_number(p)]
-        if numbered:
-            text += table(["编号", "论文名称", "年份", "阅读优先级", "研究价值", "中文译稿", "英文原文", "PDF"], [
-                [p["paper_id"], link(p["paper_title"], p["record_path"], current), p["year"], p["reading_priority"],
-                 p["research_value"], chinese(p, current), english(p, current), pdf(p, current)]
-                for p in numbered
-            ])
-        related = [p for p in selected if p not in numbered]
-        if related:
-            text += " · ".join(link(f"{p['paper_short_name']}（{p['primary_category']} 类）", p["record_path"], current)
-                               for p in related) + "\n\n"
-        if not selected:
-            text += "待补充。\n\n"
-    return text
+    text = ("# 科研方法论\n\n"
+            "按研究方法检索文献。每篇的主类别、长期阅读优先级与资料入口见逐篇记录。\n\n")
+    for name, ids in data.get("methodology", {}).items():
+        text += f"## {name}\n\n"
+        text += table(["论文", "研究用途"], [
+            [link(p["paper_title"], p["record_path"], current), p["research_value"]]
+            for p in (by_id[paper_id] for paper_id in ids)
+        ])
+    return text + link("返回科研导航", RESEARCH_HOME, current) + "\n"
+
+
+def current_reading(papers, tasks):
+    by_id = {p["paper_id"]: p for p in papers}
+    rows = []
+    for task in tasks:
+        paper = by_id[task["paper_id"]]
+        label = task.get("label", paper["paper_short_name"])
+        rows.append([link(label, paper["record_path"], FOCUS), task["purpose"], task["extract"]])
+    return ("# 当前重点阅读\n\n"
+            "本阶段按规划、执行与能力编码的研究需要安排阅读。每篇记录可追溯到原文及归档资料。\n\n"
+            + table(["论文", "阅读目的", "需要提取的信息"], rows)
+            + "建议每条提取记录标明论文版本、章节或页码、任务证据和适用限制。\n\n"
+            + link("返回科研导航", RESEARCH_HOME, FOCUS) + " · "
+            + link("长期阅读优先级", f"{RESEARCH}/阅读优先级/README.md", FOCUS) + "\n")
 
 
 def priority_nav(data, current):
@@ -127,138 +134,124 @@ def priority_nav(data, current):
     ])
 
 
-def research_entries(current):
-    return "\n".join("- " + link(label, path, current) for label, path in [
-        ("文献总索引", f"{RESEARCH}/文献总索引.md"),
-        ("Benchmark 实证审计可行性矩阵", f"{RESEARCH}/实证审计可行性/Benchmark可行性矩阵.md"),
-        ("分类规范 v1.0（原始规范）", NORM),
-        ("YAML 元数据（唯一数据源）", CATALOG), ("CSV 元数据（自动导出）", CSV_PATH),
-        ("分类维护说明", f"{RESEARCH}/分类维护说明.md"),
-        ("本次分类整改验收报告", f"{RESEARCH}/QA_文献分类整改验收报告.md"),
-    ]) + "\n\n"
-
-
-def build(data):
+def build(data, research):
     papers, categories = data["papers"], data["categories"]
     cc = collections.Counter(p["primary_category"] for p in papers)
     pc = collections.Counter(p["reading_priority"] for p in papers)
     rc = collections.Counter(p["reproducibility"] for p in papers)
-    bycat = lambda c: [p for p in papers if p["primary_category"] == c]
-    methodology_ids = {paper_id for group in data.get("methodology", {}).values() for paper_id in group}
-    def overview_papers(category):
-        return [p for p in bycat(category) if p["paper_id"] not in methodology_ids or not has_methodology_number(p)]
+    by_category = collections.defaultdict(list)
+    for paper in papers:
+        by_category[paper["primary_category"]].append(paper)
 
     result = {}
 
-    def emit(path, text):
-        result[path] = (HEADER + text.rstrip() + "\n").encode("utf-8")
-
-    def categories_nav(current):
-        return table(["类别", "论文数量", "研究用途", "分类入口"], [
-            [c["code"] + "｜" + c["name"], cc[c["code"]], c["research_use"],
-             link("分类与精读记录", f"{RESEARCH}/{c['directory']}/README.md", current)] for c in categories
-        ])
+    def emit(path, text, header=HEADER):
+        result[path] = (header + text.rstrip() + "\n").encode("utf-8")
 
     def stats():
         return (f"共 **{len(papers)} 篇论文**，对应 {len(papers)} 个论文目录；分类与优先级统计由统一 YAML 自动生成。"
                 f"最近核验：{data['checked_on']}。\n\n"
                 + table(["统计项", "分布"], [["主类别", "；".join(f"{c['code']}：{cc[c['code']]}" for c in categories)],
                     ["阅读优先级", "；".join(f"{k}：{pc[k]}" for k in data["priority_definitions"])],
-                    ["实证可行性（与阅读优先级独立）", "；".join(f"{k}：{rc[k]}" for k in data["feasibility_definitions"])]])
-                + "原文核验指面向分类的摘要、方法、评价、实验及局限定向核验；不等于全部附录或源码已审计。"
-                  "中文入口注明译稿范围；文件名中的“全文”不作为全文覆盖证明。\n\n")
+                    ["实证可行性（与阅读优先级独立）", "；".join(f"{k}：{rc[k]}" for k in data["feasibility_definitions"])]]))
 
     current = "README.md"
-    text = ("# paper-learning\n\n## 研究方向\n\n" + data["research_direction"] + "。"
-            "核心对标为《Benchmarking the Benchmarks: A Validity Audit of Tool-Calling Evaluation》。"
-            "先识别指标实际测量对象与评价器判据，再用独立证据验证评分风险，依据实证结果讨论改进。\n\n"
-            "## 文献库统计\n\n" + stats() + "## 快速分类导航\n\n" + categories_nav(current)
-            + methodology_nav(data, current)
-            + "A–G 类别内按 P0 → P1 → P2 → P3 排列；同一优先级内按当前研究相关性排序。论文名称进入逐篇研究记录。\n\n")
-    for c in categories:
-        text += f"## {c['code']}｜{c['name']}\n\n" + reading_table(overview_papers(c["code"]), current)
-    text += "## 阅读优先级导航\n\n" + priority_nav(data, current)
-    text += "## 专题研究入口\n\n" + research_entries(current)
-    text += "## 其他资源\n\n" + "\n".join("- " + link(label, path, current) for label, path in [
-        ("论文阅读导航（含图表与核查报告）", "论文翻译/README.md"),
-        ("科研研究导航", f"{RESEARCH}/README.md"),
-        ("GitHub 上传与克隆教程", "教学/GitHub上传与克隆教程.md"),
-    ]) + "\n"
-    emit(current, text)
-
-    current = "论文翻译/README.md"
-    text = ("# 论文阅读导航\n\n" + stats() + "此处服务于原文和中文稿阅读。研究理由、测量对象和核验状态见逐篇分类记录；"
-            "图表与核查报告入口沿用原目录，不改动原稿及图片路径。\n\n"
-            + link("科研分类首页", f"{RESEARCH}/README.md", current) + " · " + link("仓库首页", "README.md", current) + "\n\n"
-            + methodology_nav(data, current))
-    for c in categories:
-        text += f"## {c['code']}｜{c['name']}\n\n"
-        rows = []
-        for p in sorted_papers(overview_papers(c["code"])):
-            used = {p["chinese_primary"], p["english_primary"], *p["pdf_paths"], *p["figure_paths"], *p["qa_paths"], *p["reading_notes"]}
-            extras = [link(a["label"], a["path"], current) for a in p["legacy_links"] if a["path"] not in used]
-            notes = asset_links(p["reading_notes"], "阅读说明", current) + (" · " + " · ".join(extras) if extras else "")
-            rows.append([link(p["paper_short_name"], p["record_path"], current), p["reading_priority"], chinese(p, current),
-                         english(p, current), pdf(p, current), asset_links(p["figure_paths"], "图表/原页", current),
-                         asset_links(p["qa_paths"], "核查", current), notes])
-        text += table(["论文", "优先级", "中文稿及范围", "英文原文", "PDF", "图表", "核查报告", "阅读说明与已有材料"], rows)
-    text += "## 其他已有资源\n\n" + "\n".join("- " + link(label, path, current) for label, path in [
-        ("Kim / Bhat 资料说明", "论文翻译/Kim_Bhat资料说明.md"),
-        ("GitHub 上传与克隆教程", "教学/GitHub上传与克隆教程.md"),
-    ]) + "\n"
-    emit(current, text)
-
-    current = f"{RESEARCH}/README.md"
-    core = next(p for p in papers if p["paper_short_name"] == data["core_reference"])
-    text = ("# GeoAgent Benchmark 科研文献导航\n\n" + data["research_direction"] + "。"
-            "分类记录服务于研究设计、精读顺序与审计对象筛选；不将文献相关性视为可复现证据。\n\n"
-            "## 文献统计与分类\n\n" + stats() + categories_nav(current) + methodology_nav(data, current)
-            + "## 核心研究文献\n\n" + reading_table(bycat("A"), current)
-            + "## Benchmark 审计方法\n\n核心对标：" + link(core["paper_title"], core["record_path"], current) + "。\n\n"
-            + reading_table(overview_papers("B"), current)
-            + "## 阅读优先级\n\n" + priority_nav(data, current)
-            + "## 实证审计与评价指标 / Ground Truth\n\n"
-            + "实证可行性单独记录任务、GT、轨迹、产物、评价器、环境/API及独立核验条件。R1 不表示已运行；RU 不表示资源不存在。\n\n")
-    research_paths = [
-        ("Benchmark 可行性矩阵", f"{RESEARCH}/实证审计可行性/Benchmark可行性矩阵.md"),
-        ("Task01：核心对标论文拆解与审计方法", f"{RESEARCH}/Task01_核心对标论文拆解/QA_Task01_验收报告.md"),
-        ("Task02：评价指标、测量对象与 GT 研究", f"{RESEARCH}/Task02_地学Benchmark评价指标体系/README.md"),
-        ("Task02：指标完整汇总", f"{RESEARCH}/Task02_地学Benchmark评价指标体系/02_完整评价指标汇总.csv"),
+    navigation = [
+        ("科研导航", RESEARCH_HOME, "研究问题、阶段成果与历史研究积累"),
+        ("文献总索引", LITERATURE_INDEX, "全部论文的分类、阅读重点及逐篇记录"),
+        ("论文阅读中心", READING_CENTER, "中文译稿、英文原文、PDF 与阅读笔记"),
+        ("科研方法论", METHODOLOGY, "按方法专题查找文献"),
+        ("当前重点阅读", FOCUS, "本阶段的阅读任务与证据提取要求"),
     ]
-    text += "\n".join("- " + link(a, b, current) for a, b in research_paths) + "\n\n"
-    text += "## 分类规范与维护\n\n" + research_entries(current)
-    text += ("统一数据源为 YAML；CSV、三个 README、类别与优先级索引和逐篇记录由脚本生成。"
-             "未来新增文献先核实原文并更新 YAML，再生成和检查。原始论文目录保持原位。"
-             "论文目录内随包保存的文献分类记录.yaml属于历史初步记录，不参与当前导航生成。\n\n"
-             "## 原有研究材料\n\n"
-             "Task01、Task02 成果及研究分析矩阵保留。早期矩阵属于阶段性研究记录，分类与阅读优先级以本次 YAML 为准。\n\n")
-    for label, path in [("研究背景与目标", f"{RESEARCH}/00_研究背景与目标.md"),
-                        ("原有研究分析矩阵", f"{RESEARCH}/研究分析矩阵"),
-                        ("分类核验与变更记录", f"{RESEARCH}/03_文献分类调整记录.md"),
-                        ("论文阅读与图表导航", "论文翻译/README.md"),
-                        ("GitHub 上传与克隆教程", "教学/GitHub上传与克隆教程.md")]:
-        text += "- " + link(label, path, current) + "\n"
-    emit(current, text)
+    text = ("# GeoBenchmark Research Library\n\n"
+            "**地学智能体基准评测科研文献知识库**\n\n"
+            + research["summary"].strip() + "\n\n"
+            + f"文献 **{len(papers)} 篇** · 文献目录更新 **{data['checked_on']}**\n\n"
+            + "## 研究与阅读入口\n\n"
+            + table(["入口", "内容"], [[link(label, path, current), description] for label, path, description in navigation])
+            + "## 文献分类\n\n"
+            + table(["类别", "文献数", "收录范围"], [
+                [link(c["code"] + "｜" + c["name"], f"{RESEARCH}/{c['directory']}/README.md", current),
+                 cc[c["code"]], c["research_use"]] for c in categories
+            ])
+            + "## 仓库结构\n\n"
+            "- " + link("GeoAgent_Benchmark_Research/", RESEARCH_HOME, current) + " — 科研导航、文献元数据和阶段成果。\n"
+            "- " + link("论文翻译/", READING_CENTER, current) + " — 论文资料与阅读中心。\n"
+            "- " + link("archive/", "archive/literature-batches/README.md", current) + " — 历史批次材料。\n"
+            "- " + link("scripts/", "scripts", current) + " — 导航生成与校验。\n\n"
+            + link("文献库维护说明", f"{RESEARCH}/分类维护说明.md", current) + "\n")
+    emit(current, text, NAV_HEADER)
 
-    current = f"{RESEARCH}/文献总索引.md"
-    text = "# 文献总索引\n\n" + stats() + "每篇只有一个主类别。P 与 R 独立；以下每行均可进入包含原文证据、分类理由和重点章节的独立记录。\n\n" + methodology_nav(data, current)
+    current = RESEARCH_HOME
+    text = ("# GeoBenchmark 科研导航\n\n"
+            "## 当前研究方向\n\n" + research["summary"].strip() + "\n\n"
+            "## 核心研究问题\n\n"
+            + "\n".join("- " + question for question in research["questions"]) + "\n\n"
+            "## 研究阶段与已有材料\n\n"
+            + table(["进度", "内容", "资料"], [
+                [stage["status"], stage["description"],
+                 link(stage["label"], stage["path"], current) if "path" in stage else "—"]
+                for stage in research["stages"]
+            ])
+            + "## 科研方法论\n\n"
+            + link("按专题查阅方法论文", METHODOLOGY, current) + "。"
+            + "专题包括" + "、".join(data.get("methodology", {})) + "。\n\n"
+            "## 当前重点阅读\n\n"
+            + link("本阶段阅读任务", FOCUS, current) + "列出逐篇阅读目的与提取项。"
+            + link("长期阅读优先级", f"{RESEARCH}/阅读优先级/README.md", current) + "提供 P0–P3 清单。\n\n"
+            "## 完整文献索引\n\n"
+            + link("文献总索引", LITERATURE_INDEX, current) + " · "
+            + link("论文阅读中心", READING_CENTER, current) + " · "
+            + link("文献库维护说明", f"{RESEARCH}/分类维护说明.md", current) + "\n\n"
+            "## 历史研究资料\n\n"
+            "评价有效性、Ground Truth、评分器审计与实证复验资料作为历史研究积累和方法参考。\n\n"
+            + "\n".join("- " + link(item["label"], item["path"], current) for item in research["history"]) + "\n")
+    emit(current, text, NAV_HEADER)
+
+    current = READING_CENTER
+    text = ("# 论文阅读中心\n\n"
+            f"按 A–G 主类别查阅全部 {len(papers)} 篇论文。展开类别可查看已归档资料；点论文标题进入逐篇记录，"
+            "查阅图表、原页、核查报告及其他阅读材料。\n\n"
+            + link("仓库首页", "README.md", current) + " · " + link("科研导航", RESEARCH_HOME, current) + "\n\n"
+            "## 分类导航\n\n"
+            + table(["类别", "论文数"], [
+                [link(c["code"] + "｜" + c["name"], f"#{c['code'].lower()}", current), cc[c["code"]]]
+                for c in categories
+            ]))
+    for c in categories:
+        code, name = c["code"], c["name"]
+        text += (f'<a name="{code.lower()}"></a>\n\n<details>\n<summary>{code}｜{name}（{cc[code]} 篇）</summary>\n\n'
+                 + reading_table(by_category[code], current) + "</details>\n\n")
+    text += link("Kim / Bhat 资料说明", "论文翻译/Kim_Bhat资料说明.md", current) + " · "
+    text += link("GitHub 上传与克隆教程", "教学/GitHub上传与克隆教程.md", current) + "\n"
+    emit(current, text, NAV_HEADER)
+
+    emit(FOCUS, current_reading(papers, research["focus"]), NAV_HEADER)
+    emit(METHODOLOGY, methodology_nav(data, METHODOLOGY))
+
+    current = LITERATURE_INDEX
+    text = ("# 文献总索引\n\n" + stats()
+            + "每行进入包含原文证据、分类理由与重点章节的逐篇记录。\n\n"
+            + link("科研方法论", METHODOLOGY, current) + " · "
+            + link("论文阅读中心", READING_CENTER, current) + "\n\n")
     for c in categories:
         text += f"## {c['code']}｜{c['name']}\n\n" + table(
             ["论文 / 结构化记录", "实际 Benchmark", "年份 / 平台", "P", "R", "分类理由", "阅读重点", "原文证据", "资料目录"], [
                 [link(p["paper_short_name"], p["record_path"], current), p["benchmark_name"], str(p["year"]) + " / " + p["publication"],
                  p["reading_priority"], p["reproducibility"], p["classification_reason"], p["reading_focus"], p["evidence_location"],
-                 link("原论文目录", p["local_path"], current)] for p in sorted_papers(bycat(c["code"]))])
+                 link("原论文目录", p["local_path"], current)] for p in sorted_papers(by_category[c["code"]])])
     emit(current, text)
 
     for c in categories:
         current = f"{RESEARCH}/{c['directory']}/README.md"
         text = (f"# {c['code']}｜{c['name']}\n\n共 {cc[c['code']]} 篇。{c['research_use']}。"
                 "分类依据为 v1.0；兼有多项贡献的论文以研究用途确定唯一主类别，次要作用写入标签。\n\n"
-                + reading_table(bycat(c["code"]), current) + "## 分类理由与重点章节\n\n"
-                + table(["论文", "分类理由", "重点阅读", "P / R", "原文出处"], [
-                    [link(p["paper_short_name"], p["record_path"], current), p["classification_reason"], p["reading_focus"],
-                     p["reading_priority"] + " / " + p["reproducibility"], p["evidence_location"]] for p in sorted_papers(bycat(c["code"]))])
-                + link("返回科研导航", f"{RESEARCH}/README.md", current) + "\n")
+                + table(["论文", "年份", "分类理由与研究价值", "重点阅读", "P / R"], [
+                    [link(p["paper_short_name"], p["record_path"], current), p["year"],
+                     p["classification_reason"] + "<br>" + p["research_value"], p["reading_focus"],
+                     p["reading_priority"] + " / " + p["reproducibility"]] for p in sorted_papers(by_category[c["code"]])])
+                + link("论文阅读中心", READING_CENTER + "#" + c["code"].lower(), current)
+                + " · " + link("返回科研导航", RESEARCH_HOME, current) + "\n")
         emit(current, text)
 
     for priority, definition in data["priority_definitions"].items():
@@ -274,8 +267,8 @@ def build(data):
     current = f"{RESEARCH}/阅读优先级/README.md"
     emit(current, "# 阅读优先级\n\nP0–P3 衡量阅读必要性；实证可行性另用 R0/R1/R2/RU/N/A 管理。\n\n" + priority_nav(data, current))
     current = f"{RESEARCH}/02_核心文献阅读顺序.md"
-    emit(current, "# 核心文献阅读顺序\n\n旧阅读顺序草案已由统一 YAML 的逐篇理由与优先级替代。先读核心对标，再按 A 类评价机制和 B 类方法对照阅读，"
-         "随后阅读 P1 的专项与通用评分机制。可行性不决定阅读顺序。\n\n" + priority_nav(data, current))
+    emit(current, "# 核心文献阅读顺序\n\n" + link("本阶段重点阅读与提取任务", FOCUS, current)
+         + "。以下 P0–P3 清单用于长期查阅。\n\n" + priority_nav(data, current))
     current = f"{RESEARCH}/03_文献分类调整记录.md"
     baseline_size = data.get("baseline_collection_size", len(papers))
     new_papers = [p for p in papers if p.get("ingestion_batch")]
@@ -326,6 +319,13 @@ def build(data):
             ("原文核验来源", link("原文入口", p["original_source_file"], current)) if p.get("publication_scope")
             else ("用于核验的本地原文", link("归档原文", p["original_source_file"], current)),
         ])
+        used_paths = {p["chinese_primary"], p["english_primary"], p["original_source_file"],
+                      *(m["path"] for m in p["chinese_materials"]), *p["pdf_paths"],
+                      *p["figure_paths"], *p["qa_paths"], *p["reading_notes"]}
+        extra_links = [link(item["label"], item["path"], current) for item in p["legacy_links"]
+                       if item["path"] not in used_paths]
+        if extra_links:
+            text += "其他阅读材料 · " + " · ".join(extra_links) + "\n\n"
         text += "## 原文核验与研究判断\n\n"
         text += ("论文事实：标题、任务/Benchmark定位、测量对象、评价机制及 GT 摘要来自上列英文原文位置；"
                  "测量对象字段概括评价操作，不把局部得分外推为完整地学能力。\n\n"
@@ -417,6 +417,39 @@ def validate(root, data):
     return errors
 
 
+def validate_research(research, data):
+    def filled(mapping, keys):
+        return isinstance(mapping, dict) and all(
+            isinstance(mapping.get(key), str) and mapping[key].strip() for key in keys
+        )
+
+    if not filled(research, ("summary",)):
+        return [f"{RESEARCH_CONFIG} 缺少研究定位"]
+    errors = []
+    questions = research.get("questions")
+    if not isinstance(questions, list) or not questions or not all(isinstance(q, str) and q.strip() for q in questions):
+        errors.append("核心研究问题须为非空文本列表")
+    for group, fields in (("stages", ("status", "description")), ("history", ("label", "path")),
+                          ("focus", ("paper_id", "purpose", "extract"))):
+        items = research.get(group)
+        if not isinstance(items, list) or not items or not all(filled(item, fields) for item in items):
+            errors.append(f"{RESEARCH_CONFIG} 的 {group} 缺少必填内容")
+    if errors:
+        return errors
+    for stage in research["stages"]:
+        if ("path" in stage or "label" in stage) and not filled(stage, ("label", "path")):
+            errors.append("研究阶段的资料入口须填写名称和路径")
+    ids = [task["paper_id"] for task in research["focus"]]
+    if len(ids) != len(set(ids)):
+        errors.append("当前重点阅读包含重复的 paper_id")
+    missing = sorted(set(ids) - {paper["paper_id"] for paper in data["papers"]})
+    if missing:
+        errors.append("当前重点阅读引用不存在的 paper_id：" + "、".join(missing))
+    if any("label" in task and not filled(task, ("label",)) for task in research["focus"]):
+        errors.append("当前重点阅读的显示名称须为非空文本")
+    return errors
+
+
 def check_links(root, files):
     errors, total = [], 0
     for rel, content in files.items():
@@ -425,12 +458,21 @@ def check_links(root, files):
         for target in re.findall(r"\]\(([^\n)]+)\)", text):
             target = target.strip("<>")
             parts = urlsplit(target)
-            if parts.scheme or target.startswith("#"): continue
+            if parts.scheme or parts.netloc: continue
             total += 1
-            resolved = (root / rel).parent.joinpath(unquote(parts.path)).resolve()
-            if not resolved.is_relative_to(root): errors.append(f"{rel}：链接越界 {target}")
-            elif not resolved.exists() and resolved.relative_to(root).as_posix() not in files:
+            resolved = ((root / rel).parent.joinpath(unquote(parts.path)) if parts.path else root / rel).resolve()
+            if not resolved.is_relative_to(root):
+                errors.append(f"{rel}：链接越界 {target}")
+                continue
+            path = resolved.relative_to(root).as_posix()
+            if not resolved.exists() and path not in files:
                 errors.append(f"{rel}：链接不存在 {target}")
+                continue
+            if parts.fragment and path == READING_CENTER:
+                content = files[path] if path in files else resolved.read_bytes()
+                anchor = f'<a name="{unquote(parts.fragment)}"></a>'
+                if anchor not in content.decode("utf-8"):
+                    errors.append(f"{rel}：阅读分类锚点不存在 {target}")
     return errors, total
 
 
@@ -441,10 +483,11 @@ def main():
     args = parser.parse_args()
     root = args.root.resolve()
     data = yaml.safe_load((root / CATALOG).read_text(encoding="utf-8-sig"))
-    errors = validate(root, data)
+    research = yaml.safe_load((root / RESEARCH_CONFIG).read_text(encoding="utf-8-sig"))
+    errors = validate(root, data) + validate_research(research, data)
     if errors:
         raise SystemExit("\n".join(errors))
-    generated = build(data)
+    generated = build(data, research)
     for rel in generated:
         if not (root / rel).resolve().is_relative_to(root):
             raise SystemExit("生成文件路径越出仓库：" + rel)

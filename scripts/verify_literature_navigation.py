@@ -20,9 +20,21 @@ from urllib.parse import unquote, urlsplit
 import yaml
 
 sys.dont_write_bytecode = True
-from generate_literature_navigation import CATALOG, CSV_PATH, RESEARCH, REQUIRED, build, check_links, chinese, link, table, validate
+from generate_literature_navigation import (
+    CATALOG, CSV_PATH, FOCUS, METHODOLOGY, READING_CENTER, RESEARCH, RESEARCH_CONFIG,
+    RESEARCH_HOME, REQUIRED, build, cell, check_links, link, table, validate, validate_research,
+)
 
 REPORT = f"{RESEARCH}/QA_文献分类整改验收报告.md"
+ARCHIVE = "archive/literature-batches"
+
+
+def local_targets(root, page, text):
+    text = re.sub(r"```.*?```", "", text, flags=re.S)
+    for target in re.findall(r"\]\(([^)\n]+)\)", text):
+        parts = urlsplit(target.strip("<>"))
+        if parts.path and not parts.scheme and not parts.netloc:
+            yield (root / page).parent.joinpath(unquote(parts.path)).resolve()
 
 
 def main():
@@ -31,14 +43,19 @@ def main():
     parser.add_argument("--baseline", type=Path)
     parser.add_argument("--legacy-nav", type=Path)
     parser.add_argument("--incoming-manifest", type=Path, help="verify newly imported files against the ZIP manifest")
+    parser.add_argument("--maintenance-proof", type=Path, help="verify optional output from the current maintenance test")
     parser.add_argument("--write-report", action="store_true")
     args = parser.parse_args()
     root = args.root.resolve()
     data = yaml.safe_load((root / CATALOG).read_text(encoding="utf-8-sig"))
+    research = yaml.safe_load((root / RESEARCH_CONFIG).read_text(encoding="utf-8-sig"))
     papers = data["papers"]
-    checks, errors = {}, validate(root, data)
-    checks["元数据必填项、唯一键、分类及实际资料路径"] = not errors
-    expected = build(data)
+    errors = validate(root, data) + validate_research(research, data)
+    if errors:
+        raise SystemExit("\n".join(errors))
+    checks = {"元数据必填项、唯一键、分类及实际资料路径": True,
+              "阶段计划与当前重点阅读配置有效": True}
+    expected = build(data, research)
     changed = [f for f, b in expected.items() if not (root / f).exists() or (root / f).read_bytes() != b]
     checks[f"CSV、全部生成页及{len(papers)}篇记录与 YAML 同步"] = not changed
     errors += ["生成文件不同步：" + p for p in changed]
@@ -46,13 +63,15 @@ def main():
     for extra in [f"{RESEARCH}/分类维护说明.md", data["norm_path"], REPORT, f"{RESEARCH}/QA_文献整理验收报告.md", f"{RESEARCH}/QA_61篇文献与Git复核验收报告.md"]:
         if not (root / extra).exists(): continue
         actual_files[extra] = (root / extra).read_bytes()
+    for archived in sorted((root / ARCHIVE).glob("*.md")):
+        actual_files[archived.relative_to(root).as_posix()] = archived.read_bytes()
     for paper in papers:
         if paper.get("ingestion_batch"):
             for path in (root / paper["local_path"]).glob("*.md"):
                 actual_files[path.relative_to(root).as_posix()] = path.read_bytes()
     link_errors, link_count = check_links(root, actual_files)
     errors += link_errors
-    checks["所有新增管理 Markdown 的本地阅读链接有效"] = not link_errors
+    checks["管理 Markdown、阅读分类锚点与批次归档链接有效"] = not link_errors
 
     rows = list(csv.DictReader(io.StringIO((root / CSV_PATH).read_text(encoding="utf-8-sig"))))
     csv_errors = []
@@ -68,13 +87,30 @@ def main():
     checks["CSV 所有字段逐值对应 YAML（含嵌套数据）"] = not csv_errors
 
     home = (root / "README.md").read_text(encoding="utf-8")
-    homepage_checks = [f"## {c['code']}｜{c['name']}" in home for c in data["categories"]]
-    homepage_checks += [chinese(p, "README.md") in home for p in papers]
-    homepage_checks += [f"### {name}\n" in home for name in data.get("methodology", {})]
-    homepage_checks += ["<details" not in home.lower(), "<summary" not in home.lower()]
-    homepage_checks += [home.splitlines().count("| 论文名称 | 年份 | 阅读优先级 | 研究价值 | 中文译稿 | 英文原文 | PDF |") == len(data["categories"])]
-    checks["首页 A–G 与科研方法论全部展开，公开译稿直达，受限译稿状态明确"] = all(homepage_checks)
-    if not all(homepage_checks): errors.append("首页展示检查失败")
+    research_home = (root / RESEARCH_HOME).read_text(encoding="utf-8")
+    reading = (root / READING_CENTER).read_text(encoding="utf-8")
+    home_targets = set(local_targets(root, "README.md", home))
+    research_targets = set(local_targets(root, RESEARCH_HOME, research_home))
+    reading_targets = collections.Counter(local_targets(root, READING_CENTER, reading))
+    record_paths = {(root / p["record_path"]).resolve() for p in papers}
+    category_paths = {(root / RESEARCH / c["directory"] / "README.md").resolve() for c in data["categories"]}
+    checks["仓库首页在 150 行内，含 A–G 分类入口与五个导航入口"] = (
+        len(home.splitlines()) <= 150 and f"{len(papers)} 篇" in home and category_paths <= home_targets
+        and {(root / p).resolve() for p in (RESEARCH_HOME, METHODOLOGY, FOCUS, READING_CENTER, f"{RESEARCH}/文献总索引.md")} <= home_targets
+        and not record_paths.intersection(home_targets))
+    checks["科研导航保留研究问题、阶段和历史入口及重点阅读"] = (
+        all(f"## {heading}" in research_home for heading in ("核心研究问题", "研究阶段与已有材料", "历史研究资料"))
+        and {(root / p).resolve() for p in (METHODOLOGY, FOCUS)} <= research_targets
+        and not record_paths.intersection(research_targets))
+    checks["论文阅读中心按 A–G 展示每篇论文一次"] = (
+        reading.count("<details>") == len(category_paths)
+        and all(reading_targets[path] == 1 for path in record_paths))
+    focus = (root / FOCUS).read_text(encoding="utf-8")
+    focus_ids = {task["paper_id"] for task in research["focus"]}
+    focus_targets = set(local_targets(root, FOCUS, focus))
+    checks["重点阅读只列阶段任务引用的论文及其提取项"] = (
+        focus_targets & record_paths == {(root / p["record_path"]).resolve() for p in papers if p["paper_id"] in focus_ids}
+        and all(cell(task["purpose"]) in focus and cell(task["extract"]) in focus for task in research["focus"]))
     cc = collections.Counter(p["primary_category"] for p in papers)
     pc = collections.Counter(p["reading_priority"] for p in papers)
     rc = collections.Counter(p["reproducibility"] for p in papers)
@@ -86,14 +122,17 @@ def main():
     old_link_count, missing_old_links = 0, []
     if args.legacy_nav:
         old = json.loads(args.legacy_nav.read_text(encoding="utf-8"))
-        old_page = old.get("论文翻译\\README.md", old.get("论文翻译/README.md"))
-        current_page = (root / "论文翻译/README.md").read_text(encoding="utf-8")
-        new_targets = {(root / "论文翻译" / unquote(urlsplit(t).path)).resolve() for t in re.findall(r"\]\(([^)]+)\)", current_page) if not urlsplit(t).scheme}
-        for t in re.findall(r"\]\(([^)]+)\)", old_page):
-            if urlsplit(t).scheme: continue
+        old_page = old.get(READING_CENTER, old.get("论文翻译\\README.md"))
+        new_targets = set(reading_targets)
+        for p in papers:
+            record = p["record_path"]
+            if (root / record).resolve() in reading_targets:
+                new_targets.update(local_targets(root, record, (root / record).read_text(encoding="utf-8")))
+        for target in local_targets(root, READING_CENTER, old_page):
             old_link_count += 1
-            if (root / "论文翻译" / unquote(urlsplit(t).path)).resolve() not in new_targets: missing_old_links.append(t)
-        checks["原平铺导航的所有本地阅读入口均保留"] = not missing_old_links
+            if target not in new_targets:
+                missing_old_links.append(target.relative_to(root).as_posix() if target.is_relative_to(root) else str(target))
+        checks["原阅读入口可从阅读中心或逐篇记录到达"] = not missing_old_links
         errors += ["原入口丢失：" + t for t in missing_old_links]
 
     protected = {"baseline_files": None, "protected_files": None, "checked": False, "changed": [], "deleted": []}
@@ -111,7 +150,7 @@ def main():
         checks["原论文、配图、教学、Task01/Task02及研究矩阵哈希不变"] = not protected["changed"] and not protected["deleted"]
         errors += ["受保护文件改变：" + p for p in protected["changed"] + protected["deleted"]]
 
-    checks["生成过程确定且无追加重复记录"] = all(a == b for a, b in zip(expected.items(), build(data).items()))
+    checks["生成过程确定且无追加重复记录"] = expected == build(data, research)
     pdf_hashes, duplicate_pdfs = {}, []
     for paper in papers:
         for rel in paper["pdf_paths"]:
@@ -132,14 +171,13 @@ def main():
         git_commands.append(dict(command="git " + " ".join(arguments), exit_code=process.returncode, stdout=process.stdout, stderr=process.stderr))
     git_ok = all(c["exit_code"] == 0 for c in git_commands)
     checks["真实本地Git仓库具备main历史且origin正确"] = git_ok and "paper-learning.git" in git_commands[1]["stdout"] and "* main " in git_commands[2]["stdout"]
-    proof_path = root / RESEARCH / "QA_维护流程测试结果.json"
     maintenance_proof = None
-    if proof_path.exists():
-        maintenance_proof = json.loads(proof_path.read_text(encoding="utf-8"))
-        checks["增量、幂等、重复键、空理由及失效路径合成测试"] = (
+    if args.maintenance_proof:
+        maintenance_proof = json.loads(args.maintenance_proof.read_text(encoding="utf-8"))
+        checks["当前生成器的合成维护测试"] = (
             maintenance_proof["result"] == "PASS"
             and maintenance_proof["generator_sha256"] == hashlib.sha256((root / "scripts/generate_literature_navigation.py").read_bytes()).hexdigest()
-            and len(maintenance_proof["assertions"]) == 5)
+            and bool(maintenance_proof["assertions"]))
     errors += ["验收条件未通过：" + k for k, ok in checks.items() if not ok]
     scanned_entries = [p for p in root.rglob("*") if ".git" not in p.relative_to(root).parts and "__pycache__" not in p.relative_to(root).parts]
     summary = dict(papers=len(papers), repository_files=sum(p.is_file() for p in scanned_entries), repository_entries=len(scanned_entries),
