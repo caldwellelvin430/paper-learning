@@ -80,6 +80,12 @@ methodology:
   - T22
   - T23
   - T24
+  GIS 能力体系:
+  - T26
+  - T27
+  - T28
+  - T30
+  - T31
 papers:
 - paper_id: GeoAgentBench
   paper_title: 'GeoAgentBench: A Dynamic Execution Benchmark for Tool-Augmented Agents in Spatial Analysis'
@@ -8239,6 +8245,388 @@ papers:
     固定轨迹重复评分: N/A（方法论参考）
     对照样本构造: N/A（方法论参考）
     独立人工核验: N/A（方法论参考）
+- paper_id: T26
+  paper_title: 'The New Geospatial Technology Competency Model: Bringing Workforce Needs into Focus'
+  paper_short_name: T26_DiBiase_Geospatial_Technology_Competency_Model
+  authors: David DiBiase、Tripp Corbin、Thomas Fox、Joe Francica、Kass Green、Janet Jackson、Gary Jeffress、Brian Jones、Brent Jones、Jeremy
+    Mennis、Karen Schuckman、Cy Smith、Jan Van Sickle
+  benchmark_name: N/A（GIS 能力研究）
+  year: 2010
+  publication: URISA Journal, 22(2), 55–72
+  source_url: https://courses.ems.psu.edu/geog160/sites/geog160/files/DiBiase_etal_2010_GTCM_URISA_Journal.pdf
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 提供地理空间职业的基础、行业共性和专业能力框架，可用于界定 GIS 能力覆盖范围。
+  classification_reason: 按基础能力、行业核心能力和专业领域能力梳理地理空间工作职能，可为 GIS 能力维度划分和测量证据设计提供依据。
+  research_value: 提供地理空间职业的基础、行业共性和专业能力框架，可用于界定 GIS 能力覆盖范围。
+  research_role:
+  - GIS 能力体系参考
+  secondary_tags:
+  - 科研方法论
+  - GIS 能力体系
+  measurement_target: 地理空间职业能力与工作职能
+  evaluation_mechanism: 按基础能力、行业核心能力和专业领域能力梳理地理空间工作职能
+  ground_truth_type: N/A（能力框架或内容分析）
+  reproducibility: N/A
+  feasibility_reason: 作为 GIS 能力方法参考，未纳入独立地学 Agent 实证审计对象。
+  open_source_status: 未核实论文公开转载许可。正确的 DiBiase 等原始 PDF 已从宾州州立大学课程页另行归档。随包 Gaudet 与 Annulis 的文章为错配件，单独保留在本地。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://courses.ems.psu.edu/geog160/sites/geog160/files/DiBiase_etal_2010_GTCM_URISA_Journal.pdf
+    accessible: 见原文入口
+    downloaded: 本地保存核验后的原始 PDF
+    verified_run: N/A
+  evidence_location: 第 4、5 层能力框架及表 9–14
+  verification_status: 核对书目与 PDF 首页，区分目标论文与错配附件
+  reading_focus: 对照行业核心能力与定位及数据获取、分析建模、软件及应用开发三组专业能力。
+  limitations_note: 职业技能框架可作范围参照，迁移为 Agent 评价指标需另行验证。
+  local_path: 论文翻译/T26_DiBiase_Geospatial_Technology_Competency_Model
+  relevance_order: 127
+  checked_on: '2026-12-03'
+  chinese_materials: []
+  chinese_primary: ''
+  translation_scope: 未收录中文译稿
+  translation_scope_evidence: 附件所附译文对应 Gaudet 与 Annulis 的另一篇论文，目标文献未收到译稿。
+  english_materials: []
+  english_primary: ''
+  english_scope: 高校课程页公开的英文原始 PDF
+  pdf_paths: []
+  pdf_status: 本地保存正确原文，公开导航链接高校原文 PDF。
+  figure_paths: []
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T26_DiBiase_Geospatial_Technology_Competency_Model/README.md
+  legacy_links: []
+  original_source_file: https://courses.ems.psu.edu/geog160/sites/geog160/files/DiBiase_etal_2010_GTCM_URISA_Journal.pdf
+  verification_source: https://courses.ems.psu.edu/geog160/sites/geog160/files/DiBiase_etal_2010_GTCM_URISA_Journal.pdf
+  english_document_pages: 18
+  review_scope:
+  - 书目、原文与错配核验
+  - GIS 能力框架
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T26_DiBiase_Geospatial_Technology_Competency_Model.md
+  baseline_category: B
+  ingestion_batch: gis_competency_t26_t27_t28_t30_t31
+  publication_scope: metadata_only
+  publication_license: 未核实论文公开转载许可。正确的 DiBiase 等原始 PDF 已从宾州州立大学课程页另行归档。随包 Gaudet 与 Annulis 的文章为错配件，单独保留在本地。
+  resource_check_items:
+    任务集: N/A（方法论或能力体系参考）
+    GT: N/A（方法论或能力体系参考）
+    参考轨迹: N/A（方法论或能力体系参考）
+    输出产物: N/A（方法论或能力体系参考）
+    评价器源码: N/A（方法论或能力体系参考）
+    执行环境: N/A（方法论或能力体系参考）
+    API依赖: N/A（方法论或能力体系参考）
+    固定轨迹重复评分: N/A（方法论或能力体系参考）
+    对照样本构造: N/A（方法论或能力体系参考）
+    独立人工核验: N/A（方法论或能力体系参考）
+  translation_available: false
+  source_label: 高校课程原文
+  official_pdf_url: https://courses.ems.psu.edu/geog160/sites/geog160/files/DiBiase_etal_2010_GTCM_URISA_Journal.pdf
+  edition_note: 合集原 T26 文件夹是 Gaudet 与 Annulis 的另一篇文章。当前记录对应 DiBiase 等（2010），正确原文由宾州州立大学课程页补齐。
+- paper_id: T27
+  paper_title: 'Components of Spatial Thinking: Evidence from a Spatial Thinking Ability Test'
+  paper_short_name: T27_Lee_Bednarz_Spatial_Thinking_STAT
+  authors: Jongwon Lee、Robert Bednarz
+  benchmark_name: STAT（空间思维能力测试）
+  year: 2012
+  publication: Journal of Geography, 111(1), 15–26
+  source_url: https://doi.org/10.1080/00221341.2011.583262
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 以空间思维能力测试（STAT）及题项证据为 GIS 空间思维能力的维度设计提供参考。
+  classification_reason: 依据空间思维能力测试题项和因子分析区分空间思维组成，可为 GIS 能力维度划分和测量证据设计提供依据。
+  research_value: 以空间思维能力测试（STAT）及题项证据为 GIS 空间思维能力的维度设计提供参考。
+  research_role:
+  - GIS 能力体系参考
+  secondary_tags:
+  - 科研方法论
+  - GIS 能力体系
+  measurement_target: 空间思维能力及其组成
+  evaluation_mechanism: 依据空间思维能力测试题项和因子分析区分空间思维组成
+  ground_truth_type: STAT 题项与被试作答
+  reproducibility: N/A
+  feasibility_reason: 作为 GIS 能力方法参考，未纳入独立地学 Agent 实证审计对象。
+  open_source_status: 未核实随包 Routledge 出版版的公开转载许可。PDF、英文提取稿、图表及中文节译仅本地归档。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://doi.org/10.1080/00221341.2011.583262
+    accessible: 见原文入口
+    downloaded: 本地保存核验后的原始 PDF
+    verified_run: N/A
+  evidence_location: 空间思维能力测试、题项与因子分析结果
+  verification_status: 核对书目、原文方法及随包译稿范围
+  reading_focus: 对照测试题项和因子分析结果，判断各任务操作覆盖的空间认知能力。
+  limitations_note: 从人类学习与测量场景迁移到 GIS Agent 评价需要独立效度证据。
+  local_path: 论文翻译/T27_Lee_Bednarz_Spatial_Thinking_STAT
+  relevance_order: 128
+  checked_on: '2026-12-03'
+  chinese_materials: []
+  chinese_primary: ''
+  translation_scope: 摘要全译与核心章节节译
+  translation_scope_evidence: 随包译稿声明覆盖摘要与核心选段，全文待补译。
+  english_materials: []
+  english_primary: ''
+  english_scope: 随包逐页英文提取稿仅本地归档
+  pdf_paths: []
+  pdf_status: 原始 PDF 仅本地归档
+  figure_paths: []
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T27_Lee_Bednarz_Spatial_Thinking_STAT/README.md
+  legacy_links: []
+  original_source_file: https://doi.org/10.1080/00221341.2011.583262
+  verification_source: https://doi.org/10.1080/00221341.2011.583262
+  english_document_pages: 13
+  review_scope:
+  - 书目
+  - 评价方法
+  - 译稿范围
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T27_Lee_Bednarz_Spatial_Thinking_STAT.md
+  baseline_category: B
+  ingestion_batch: gis_competency_t26_t27_t28_t30_t31
+  publication_scope: metadata_only
+  publication_license: 未核实随包 Routledge 出版版的公开转载许可。PDF、英文提取稿、图表及中文节译仅本地归档。
+  resource_check_items:
+    任务集: N/A（方法论或能力体系参考）
+    GT: N/A（方法论或能力体系参考）
+    参考轨迹: N/A（方法论或能力体系参考）
+    输出产物: N/A（方法论或能力体系参考）
+    评价器源码: N/A（方法论或能力体系参考）
+    执行环境: N/A（方法论或能力体系参考）
+    API依赖: N/A（方法论或能力体系参考）
+    固定轨迹重复评分: N/A（方法论或能力体系参考）
+    对照样本构造: N/A（方法论或能力体系参考）
+    独立人工核验: N/A（方法论或能力体系参考）
+- paper_id: T28
+  paper_title: An Evaluation of University World Geography Textbook Questions for Components of Spatial Thinking
+  paper_short_name: T28_Scholz_Textbook_Spatial_Thinking
+  authors: Michael A. Scholz、Niem Tu Huynh、Carmen P. Brysch、Ruojing Wang Scholz
+  benchmark_name: N/A（GIS 能力研究）
+  year: 2014
+  publication: Journal of Geography, 113(5), 208–219
+  source_url: https://doi.org/10.1080/00221341.2013.872692
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 用空间思维分类框架检查地理教材问题的能力覆盖，可借鉴为 GIS 任务编码准则。
+  classification_reason: 按空间概念、表征工具及推理过程对题目分类，可为 GIS 能力维度划分和测量证据设计提供依据。
+  research_value: 用空间思维分类框架检查地理教材问题的能力覆盖，可借鉴为 GIS 任务编码准则。
+  research_role:
+  - GIS 能力体系参考
+  secondary_tags:
+  - 科研方法论
+  - GIS 能力体系
+  measurement_target: 地理教材问题要求的空间思维成分
+  evaluation_mechanism: 按空间概念、表征工具及推理过程对题目分类
+  ground_truth_type: N/A（能力框架或内容分析）
+  reproducibility: N/A
+  feasibility_reason: 作为 GIS 能力方法参考，未纳入独立地学 Agent 实证审计对象。
+  open_source_status: 未核实随包 Routledge 出版版的公开转载许可。PDF、英文提取稿、图表及中文节译仅本地归档。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://doi.org/10.1080/00221341.2013.872692
+    accessible: 见原文入口
+    downloaded: 本地保存核验后的原始 PDF
+    verified_run: N/A
+  evidence_location: 研究方法、题目编码与教材比较结果
+  verification_status: 核对书目、原文方法及随包译稿范围
+  reading_focus: 核对题目编码类别和典型例题，区分是否使用表征及是否要求空间推理。
+  limitations_note: 从人类学习与测量场景迁移到 GIS Agent 评价需要独立效度证据。
+  local_path: 论文翻译/T28_Scholz_Textbook_Spatial_Thinking
+  relevance_order: 129
+  checked_on: '2026-12-03'
+  chinese_materials: []
+  chinese_primary: ''
+  translation_scope: 摘要全译与核心章节节译
+  translation_scope_evidence: 随包译稿声明覆盖摘要与核心选段，全文待补译。
+  english_materials: []
+  english_primary: ''
+  english_scope: 随包逐页英文提取稿仅本地归档
+  pdf_paths: []
+  pdf_status: 原始 PDF 仅本地归档
+  figure_paths: []
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T28_Scholz_Textbook_Spatial_Thinking/README.md
+  legacy_links: []
+  original_source_file: https://doi.org/10.1080/00221341.2013.872692
+  verification_source: https://doi.org/10.1080/00221341.2013.872692
+  english_document_pages: 13
+  review_scope:
+  - 书目
+  - 评价方法
+  - 译稿范围
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T28_Scholz_Textbook_Spatial_Thinking.md
+  baseline_category: B
+  ingestion_batch: gis_competency_t26_t27_t28_t30_t31
+  publication_scope: metadata_only
+  publication_license: 未核实随包 Routledge 出版版的公开转载许可。PDF、英文提取稿、图表及中文节译仅本地归档。
+  resource_check_items:
+    任务集: N/A（方法论或能力体系参考）
+    GT: N/A（方法论或能力体系参考）
+    参考轨迹: N/A（方法论或能力体系参考）
+    输出产物: N/A（方法论或能力体系参考）
+    评价器源码: N/A（方法论或能力体系参考）
+    执行环境: N/A（方法论或能力体系参考）
+    API依赖: N/A（方法论或能力体系参考）
+    固定轨迹重复评分: N/A（方法论或能力体系参考）
+    对照样本构造: N/A（方法论或能力体系参考）
+    独立人工核验: N/A（方法论或能力体系参考）
+- paper_id: T30
+  paper_title: Revalidating a Measurement Instrument of Spatial Thinking Ability for Junior and High School Students
+  paper_short_name: T30_Thayaseelan_STAT_Revalidation
+  authors: Kannaki Thayaseelan、Yanfang Zhai、Siqi Li、Xiufeng Liu
+  benchmark_name: STAT（空间思维能力测试）
+  year: 2024
+  publication: Disciplinary and Interdisciplinary Science Education Research, 6, 3
+  source_url: https://doi.org/10.1186/s43031-024-00095-8
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 借鉴 Rasch 模型再验证 STAT 的方法，检查题项拟合、信度、测量不变性与公平性。
+  classification_reason: 用 Rasch 模型检查题项拟合、单维性、信度、测量不变性及差异题项功能，可为 GIS 能力维度划分和测量证据设计提供依据。
+  research_value: 借鉴 Rasch 模型再验证 STAT 的方法，检查题项拟合、信度、测量不变性与公平性。
+  research_role:
+  - GIS 能力体系参考
+  secondary_tags:
+  - 科研方法论
+  - GIS 能力体系
+  measurement_target: 初高中学生空间思维能力及 STAT 测量质量
+  evaluation_mechanism: 用 Rasch 模型检查题项拟合、单维性、信度、测量不变性及差异题项功能
+  ground_truth_type: STAT 题项与被试作答
+  reproducibility: N/A
+  feasibility_reason: 作为 GIS 能力方法参考，未纳入独立地学 Agent 实证审计对象。
+  open_source_status: 随包出版版及 Springer 许可声明注明 CC BY 4.0。中文稿为节译，英文稿为 PDF 逐页文本提取，图表为原版裁切。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://doi.org/10.1186/s43031-024-00095-8
+    accessible: 见原文入口
+    downloaded: 本地保存核验后的原始 PDF
+    verified_run: N/A
+  evidence_location: 方法与结果中的 Rasch 分析、题项拟合、Wright 图及测量不变性
+  verification_status: 核对书目、原文方法及随包译稿范围
+  reading_focus: 读题项特征曲线、Wright 图以及不变性和差异题项分析，判断不同样本之间的可比性。
+  limitations_note: 从人类学习与测量场景迁移到 GIS Agent 评价需要独立效度证据。
+  local_path: 论文翻译/T30_Thayaseelan_STAT_Revalidation
+  relevance_order: 130
+  checked_on: '2026-12-03'
+  chinese_materials:
+  - path: 论文翻译/T30_Thayaseelan_STAT_Revalidation/中文译文_未完成_核心章节节译.md
+    scope: 摘要全译与核心章节节译
+  chinese_primary: 论文翻译/T30_Thayaseelan_STAT_Revalidation/中文译文_未完成_核心章节节译.md
+  translation_scope: 摘要全译与核心章节节译
+  translation_scope_evidence: 随包译稿声明覆盖摘要与核心选段，全文待补译。
+  english_materials:
+  - 论文翻译/T30_Thayaseelan_STAT_Revalidation/英文原文_逐页全文.md
+  english_primary: 论文翻译/T30_Thayaseelan_STAT_Revalidation/英文原文_逐页全文.md
+  english_scope: PDF 逐页英文文本
+  pdf_paths:
+  - 论文翻译/T30_Thayaseelan_STAT_Revalidation/原始论文.pdf
+  pdf_status: 公开原始 PDF
+  figure_paths:
+  - 论文翻译/T30_Thayaseelan_STAT_Revalidation/images
+  - 论文翻译/T30_Thayaseelan_STAT_Revalidation/source_pages
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T30_Thayaseelan_STAT_Revalidation/README.md
+  legacy_links: []
+  original_source_file: 论文翻译/T30_Thayaseelan_STAT_Revalidation/英文原文_逐页全文.md
+  verification_source: 论文翻译/T30_Thayaseelan_STAT_Revalidation/英文原文_逐页全文.md
+  english_document_pages: 10
+  review_scope:
+  - 书目
+  - 评价方法
+  - 译稿范围
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T30_Thayaseelan_STAT_Revalidation.md
+  baseline_category: B
+  ingestion_batch: gis_competency_t26_t27_t28_t30_t31
+  publication_scope: cc_by
+  publication_license: 随包出版版及 Springer 许可声明注明 CC BY 4.0。中文稿为节译，英文稿为 PDF 逐页文本提取，图表为原版裁切。
+  resource_check_items:
+    任务集: N/A（方法论或能力体系参考）
+    GT: N/A（方法论或能力体系参考）
+    参考轨迹: N/A（方法论或能力体系参考）
+    输出产物: N/A（方法论或能力体系参考）
+    评价器源码: N/A（方法论或能力体系参考）
+    执行环境: N/A（方法论或能力体系参考）
+    API依赖: N/A（方法论或能力体系参考）
+    固定轨迹重复评分: N/A（方法论或能力体系参考）
+    对照样本构造: N/A（方法论或能力体系参考）
+    独立人工核验: N/A（方法论或能力体系参考）
+- paper_id: T31
+  paper_title: 'The Guide to the Geographic Approach: A Modern Curriculum for GIScience'
+  paper_short_name: T31_Nelson_Guide_Geographic_Approach
+  authors: Trisalyn A. Nelson、Peter Kedron、Amy E. Frazier、Jiahua Chen、Lily Heidger、Somayeh Dodge、Michael Goodchild、Riley Peake、Angela
+    Lee、Zijun Li、Aisha Jenkins、Sarigai Sarigai、Dawn Wright、Eric Wagner、Ryan Otto、Bob Booth
+  benchmark_name: N/A（GIS 能力研究）
+  year: 2026
+  publication: Journal of Geography in Higher Education, 50(3), 369–376
+  source_url: https://doi.org/10.1080/03098265.2026.2627598
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 把现代 GIScience 能力与地理分析工作流、课程模块及伦理要求对齐。
+  classification_reason: 以能力框架、地理分析工作流和开放课程模块组织教学设计，可为 GIS 能力维度划分和测量证据设计提供依据。
+  research_value: 把现代 GIScience 能力与地理分析工作流、课程模块及伦理要求对齐。
+  research_role:
+  - GIS 能力体系参考
+  secondary_tags:
+  - 科研方法论
+  - GIS 能力体系
+  measurement_target: 现代 GIScience 能力及学习成果
+  evaluation_mechanism: 以能力框架、地理分析工作流和开放课程模块组织教学设计
+  ground_truth_type: N/A（能力框架或内容分析）
+  reproducibility: N/A
+  feasibility_reason: 作为 GIS 能力方法参考，未纳入独立地学 Agent 实证审计对象。
+  open_source_status: 随包出版版采用 CC BY-NC-ND 4.0，原始 PDF 按非商业条件分享，未作修改。中文节译、英文提取稿和裁图仅本地归档。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://doi.org/10.1080/03098265.2026.2627598
+    accessible: 见原文入口
+    downloaded: 本地保存核验后的原始 PDF
+    verified_run: N/A
+  evidence_location: 能力框架、课程模块及课程示例
+  verification_status: 核对书目、原文方法及随包译稿范围
+  reading_focus: 对照能力列表和课程示例，提取可观察的 GIS 工作流程与伦理要求。
+  limitations_note: 从人类学习与测量场景迁移到 GIS Agent 评价需要独立效度证据。
+  local_path: 论文翻译/T31_Nelson_Guide_Geographic_Approach
+  relevance_order: 131
+  checked_on: '2026-12-03'
+  chinese_materials: []
+  chinese_primary: ''
+  translation_scope: 摘要全译与核心章节节译
+  translation_scope_evidence: 随包译稿声明覆盖摘要与核心选段，全文待补译。
+  english_materials: []
+  english_primary: ''
+  english_scope: 随包逐页英文提取稿仅本地归档
+  pdf_paths:
+  - 论文翻译/T31_Nelson_Guide_Geographic_Approach/原始论文.pdf
+  pdf_status: 公开原始 PDF
+  figure_paths: []
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T31_Nelson_Guide_Geographic_Approach/README.md
+  legacy_links: []
+  original_source_file: https://doi.org/10.1080/03098265.2026.2627598
+  verification_source: https://doi.org/10.1080/03098265.2026.2627598
+  english_document_pages: 9
+  review_scope:
+  - 书目
+  - 评价方法
+  - 译稿范围
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T31_Nelson_Guide_Geographic_Approach.md
+  baseline_category: B
+  ingestion_batch: gis_competency_t26_t27_t28_t30_t31
+  publication_scope: unmodified_pdf
+  publication_license: 随包出版版采用 CC BY-NC-ND 4.0，原始 PDF 按非商业条件分享，未作修改。中文节译、英文提取稿和裁图仅本地归档。
+  resource_check_items:
+    任务集: N/A（方法论或能力体系参考）
+    GT: N/A（方法论或能力体系参考）
+    参考轨迹: N/A（方法论或能力体系参考）
+    输出产物: N/A（方法论或能力体系参考）
+    评价器源码: N/A（方法论或能力体系参考）
+    执行环境: N/A（方法论或能力体系参考）
+    API依赖: N/A（方法论或能力体系参考）
+    固定轨迹重复评分: N/A（方法论或能力体系参考）
+    对照样本构造: N/A（方法论或能力体系参考）
+    独立人工核验: N/A（方法论或能力体系参考）
 baseline_collection_size: 52
 ingestion_batches:
 - batch_id: 2026-11-24_九篇Agent评测

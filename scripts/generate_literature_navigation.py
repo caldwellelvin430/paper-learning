@@ -60,12 +60,14 @@ def asset_links(paths, label, current):
 
 def english(p, current):
     if not p['english_primary']:
-        return link('出版商原文', p['source_url'], current)
+        return link(p.get('source_label', '出版商原文'), p['source_url'], current)
     label = "本地摘要" if "仅摘要" in p["english_scope"] else "本地原文"
     return link(label, p["english_primary"], current) + " · " + link("官方", p["source_url"], current)
 
 
 def chinese(p, current):
+    if p.get("translation_available") is False:
+        return p["translation_scope"]
     return (link(p['translation_scope'], p['chinese_primary'], current) if p['chinese_primary']
             else p['translation_scope'] + '（仅本地）')
 
@@ -73,6 +75,8 @@ def chinese(p, current):
 def pdf(p, current):
     if p['pdf_paths']:
         return asset_links(p['pdf_paths'], 'PDF', current)
+    if p.get('official_pdf_url'):
+        return link('来源 PDF', p['official_pdf_url'], current)
     if p.get('publication_scope') == 'metadata_only':
         return '仅本地（见出版商原文）'
     return '本地原始 PDF 缺失（见官方原文）'

@@ -2,7 +2,7 @@
 
 # Benchmark 实证审计可行性矩阵
 
-核验日期：2026-12-03。包括全部 81 篇，N/A 明确表示当前非独立审计对象。作者的公开声明、链接可访问、文件已下载及实际运行分别记录。论文/PDF在本地不计实验资产下载。
+核验日期：2026-12-03。包括全部 86 篇，N/A 明确表示当前非独立审计对象。作者的公开声明、链接可访问、文件已下载及实际运行分别记录。论文/PDF在本地不计实验资产下载。
 
 | 等级 | 数量 | 判定条件 |
 |---|---|---|
@@ -10,7 +10,7 @@
 | R1 | 3 | 主要材料可获取，环境/依赖/轨迹或独立核验条件待补齐/实测 |
 | R2 | 1 | 部分核心材料不可获取，目前仅文献或有限实验 |
 | RU | 35 | 未核查或完整可用链不足以判断 |
-| N/A | 42 | 非本研究当前独立实证审计对象 |
+| N/A | 47 | 非本研究当前独立实证审计对象 |
 
 ## 逐篇判定
 
@@ -60,6 +60,11 @@
 | [T22_Agent_Evaluation_Meta_taxonomy](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T22_Agent_Evaluation_Meta_taxonomy.md) | B / P0 | N/A | 专题方法参考，未纳入独立实证审计对象。 | CC BY-NC-ND 4.0 允许非商业分享原始 PDF。本目录的随包 PDF 未经修改。中文节译、英文提取稿及裁图仅本地归档。 |
 | [T23_Agent_Safety_Benchmark_Taxonomy](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T23_Agent_Safety_Benchmark_Taxonomy.md) | B / P0 | N/A | 专题方法参考，未纳入独立实证审计对象。 | arXiv v1 采用授予 arXiv 的非独占分发许可。随包 PDF、英文提取稿、图表及中文节译仅本地归档。 |
 | [T24_Benchmarks_to_Deployment](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T24_Benchmarks_to_Deployment.md) | B / P0 | N/A | 专题方法参考，未纳入独立实证审计对象。 | 随包出版版及 Springer 许可段落注明 CC BY 4.0。 |
+| [T26_DiBiase_Geospatial_Technology_Competency_Model](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T26_DiBiase_Geospatial_Technology_Competency_Model.md) | B / P0 | N/A | 作为 GIS 能力方法参考，未纳入独立地学 Agent 实证审计对象。 | 未核实论文公开转载许可。正确的 DiBiase 等原始 PDF 已从宾州州立大学课程页另行归档。随包 Gaudet 与 Annulis 的文章为错配件，单独保留在本地。 |
+| [T27_Lee_Bednarz_Spatial_Thinking_STAT](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T27_Lee_Bednarz_Spatial_Thinking_STAT.md) | B / P0 | N/A | 作为 GIS 能力方法参考，未纳入独立地学 Agent 实证审计对象。 | 未核实随包 Routledge 出版版的公开转载许可。PDF、英文提取稿、图表及中文节译仅本地归档。 |
+| [T28_Scholz_Textbook_Spatial_Thinking](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T28_Scholz_Textbook_Spatial_Thinking.md) | B / P0 | N/A | 作为 GIS 能力方法参考，未纳入独立地学 Agent 实证审计对象。 | 未核实随包 Routledge 出版版的公开转载许可。PDF、英文提取稿、图表及中文节译仅本地归档。 |
+| [T30_Thayaseelan_STAT_Revalidation](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T30_Thayaseelan_STAT_Revalidation.md) | B / P0 | N/A | 作为 GIS 能力方法参考，未纳入独立地学 Agent 实证审计对象。 | 随包出版版及 Springer 许可声明注明 CC BY 4.0。中文稿为节译，英文稿为 PDF 逐页文本提取，图表为原版裁切。 |
+| [T31_Nelson_Guide_Geographic_Approach](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T31_Nelson_Guide_Geographic_Approach.md) | B / P0 | N/A | 作为 GIS 能力方法参考，未纳入独立地学 Agent 实证审计对象。 | 随包出版版采用 CC BY-NC-ND 4.0，原始 PDF 按非商业条件分享，未作修改。中文节译、英文提取稿和裁图仅本地归档。 |
 | [DORA](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/DORA.md) | C / P1 | RU | 尚未核查任务、GT、评价器与必要环境的完整可用链，不凭论文公开声明评级 | 代码、任务/数据、GT、评分器和环境的当前完整可用链尚未核查；RU或N/A不由论文链接自动升级；未运行。 |
 | [EarthVerse](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/EarthVerse.md) | C / P1 | RU | 尚未核查任务、GT、评价器与必要环境的完整可用链，不凭论文公开声明评级 | 代码、任务/数据、GT、评分器和环境的当前完整可用链尚未核查；RU或N/A不由论文链接自动升级；未运行。 |
 | [Earth-Agent](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Earth-Agent.md) | C / P1 | RU | 尚未核查任务、GT、评价器与必要环境的完整可用链，不凭论文公开声明评级 | 代码、任务/数据、GT、评分器和环境的当前完整可用链尚未核查；RU或N/A不由论文链接自动升级；未运行。 |

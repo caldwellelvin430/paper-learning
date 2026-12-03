@@ -2,13 +2,13 @@
 
 # 论文阅读导航
 
-共 **81 篇论文**，对应 81 个论文目录；分类与优先级统计由统一 YAML 自动生成。最近核验：2026-12-03。
+共 **86 篇论文**，对应 86 个论文目录；分类与优先级统计由统一 YAML 自动生成。最近核验：2026-12-03。
 
 | 统计项 | 分布 |
 |---|---|
-| 主类别 | A：9；B：35；C：11；D：6；E：9；F：5；G：6 |
-| 阅读优先级 | P0：35；P1：22；P2：16；P3：8 |
-| 实证可行性（与阅读优先级独立） | R0：0；R1：3；R2：1；RU：35；N/A：42 |
+| 主类别 | A：9；B：40；C：11；D：6；E：9；F：5；G：6 |
+| 阅读优先级 | P0：40；P1：22；P2：16；P3：8 |
+| 实证可行性（与阅读优先级独立） | R0：0；R1：3；R2：1；RU：35；N/A：47 |
 
 原文核验指面向分类的摘要、方法、评价、实验及局限定向核验；不等于全部附录或源码已审计。中文入口注明译稿范围；文件名中的“全文”不作为全文覆盖证明。
 
@@ -60,6 +60,16 @@
 | T22 | [Large language model agent evaluation and benchmarking: a systematic survey, meta-taxonomy, and critical research roadmap](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T22_Agent_Evaluation_Meta_taxonomy.md) | 2026 | P0 | 用系统综述与元分类体系整理评测能力、环境和方法，并追踪证据覆盖缺口。 | 摘要全译与核心章节节译（仅本地） | [出版商原文](https://doi.org/10.1007/s10462-026-11678-4) | [PDF](T22_Agent_Evaluation_Meta_taxonomy/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
 | T23 | [Taxonomy and Consistency Analysis of Safety Benchmarks for AI Agents](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T23_Agent_Safety_Benchmark_Taxonomy.md) | 2026 | P0 | 用安全评测分类与跨基准一致性分析对照风险覆盖、环境保真度和指标可比性。 | 摘要全译与核心章节节译（仅本地） | [出版商原文](https://arxiv.org/abs/2605.16282v1) | 仅本地（见出版商原文） |
 | T24 | [From benchmarks to deployment: a comprehensive review of agentic AI evaluation](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T24_Benchmarks_to_Deployment.md) | 2026 | P0 | 连接基准得分、过程轨迹与部署评价，梳理多步推理、工具使用和可靠性指标。 | [摘要全译与核心章节节译](T24_Benchmarks_to_Deployment/%E4%B8%AD%E6%96%87%E8%AF%91%E7%A8%BF_%E6%91%98%E8%A6%81%E5%85%A8%E8%AF%91%E4%B8%8E%E6%A0%B8%E5%BF%83%E7%AB%A0%E8%8A%82%E8%8A%82%E8%AF%91.md) | [本地原文](T24_Benchmarks_to_Deployment/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87_%E9%80%90%E9%A1%B5%E5%85%A8%E6%96%87.md) · [官方](https://doi.org/10.1007/s10462-026-11571-0) | [PDF](T24_Benchmarks_to_Deployment/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
+
+### GIS 能力体系
+
+| 编号 | 论文名称 | 年份 | 阅读优先级 | 研究价值 | 中文译稿 | 英文原文 | PDF |
+|---|---|---|---|---|---|---|---|
+| T26 | [The New Geospatial Technology Competency Model: Bringing Workforce Needs into Focus](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T26_DiBiase_Geospatial_Technology_Competency_Model.md) | 2010 | P0 | 提供地理空间职业的基础、行业共性和专业能力框架，可用于界定 GIS 能力覆盖范围。 | 未收录中文译稿 | [高校课程原文](https://courses.ems.psu.edu/geog160/sites/geog160/files/DiBiase_etal_2010_GTCM_URISA_Journal.pdf) | [来源 PDF](https://courses.ems.psu.edu/geog160/sites/geog160/files/DiBiase_etal_2010_GTCM_URISA_Journal.pdf) |
+| T27 | [Components of Spatial Thinking: Evidence from a Spatial Thinking Ability Test](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T27_Lee_Bednarz_Spatial_Thinking_STAT.md) | 2012 | P0 | 以空间思维能力测试（STAT）及题项证据为 GIS 空间思维能力的维度设计提供参考。 | 摘要全译与核心章节节译（仅本地） | [出版商原文](https://doi.org/10.1080/00221341.2011.583262) | 仅本地（见出版商原文） |
+| T28 | [An Evaluation of University World Geography Textbook Questions for Components of Spatial Thinking](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T28_Scholz_Textbook_Spatial_Thinking.md) | 2014 | P0 | 用空间思维分类框架检查地理教材问题的能力覆盖，可借鉴为 GIS 任务编码准则。 | 摘要全译与核心章节节译（仅本地） | [出版商原文](https://doi.org/10.1080/00221341.2013.872692) | 仅本地（见出版商原文） |
+| T30 | [Revalidating a Measurement Instrument of Spatial Thinking Ability for Junior and High School Students](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T30_Thayaseelan_STAT_Revalidation.md) | 2024 | P0 | 借鉴 Rasch 模型再验证 STAT 的方法，检查题项拟合、信度、测量不变性与公平性。 | [摘要全译与核心章节节译](T30_Thayaseelan_STAT_Revalidation/%E4%B8%AD%E6%96%87%E8%AF%91%E6%96%87_%E6%9C%AA%E5%AE%8C%E6%88%90_%E6%A0%B8%E5%BF%83%E7%AB%A0%E8%8A%82%E8%8A%82%E8%AF%91.md) | [本地原文](T30_Thayaseelan_STAT_Revalidation/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87_%E9%80%90%E9%A1%B5%E5%85%A8%E6%96%87.md) · [官方](https://doi.org/10.1186/s43031-024-00095-8) | [PDF](T30_Thayaseelan_STAT_Revalidation/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
+| T31 | [The Guide to the Geographic Approach: A Modern Curriculum for GIScience](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T31_Nelson_Guide_Geographic_Approach.md) | 2026 | P0 | 把现代 GIScience 能力与地理分析工作流、课程模块及伦理要求对齐。 | 摘要全译与核心章节节译（仅本地） | [出版商原文](https://doi.org/10.1080/03098265.2026.2627598) | [PDF](T31_Nelson_Guide_Geographic_Approach/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
 
 ## A｜核心地学 Benchmark
 
