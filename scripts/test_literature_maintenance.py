@@ -29,7 +29,7 @@ def main():
     root = Path(__file__).resolve().parents[1]
     script = root / "scripts/generate_literature_navigation.py"
     source = yaml.safe_load((root / CATALOG).read_text(encoding="utf-8"))
-    data = {k: copy.deepcopy(v) for k, v in source.items() if k != "papers"}
+    data = {k: copy.deepcopy(v) for k, v in source.items() if k not in ("papers", "methodology")}
     data["papers"] = []
     data["core_reference"] = "Synthetic1"
     assertions = []
@@ -43,7 +43,7 @@ def main():
         norm.write_bytes((root / data["norm_path"]).read_bytes())
 
         def paper(number):
-            p = copy.deepcopy(source["papers"][-1])
+            p = copy.deepcopy(source["papers"][0])
             short = f"Synthetic{number}"
             p.update(paper_id=short, paper_short_name=short, paper_title=f"Synthetic test paper {number}",
                      source_url=f"https://example.invalid/synthetic/{number}",

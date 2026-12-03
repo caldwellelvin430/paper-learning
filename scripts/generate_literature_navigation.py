@@ -59,16 +59,23 @@ def asset_links(paths, label, current):
 
 
 def english(p, current):
+    if not p['english_primary']:
+        return link('出版商原文', p['source_url'], current)
     label = "本地摘要" if "仅摘要" in p["english_scope"] else "本地原文"
     return link(label, p["english_primary"], current) + " · " + link("官方", p["source_url"], current)
 
 
 def chinese(p, current):
-    return link(p["translation_scope"], p["chinese_primary"], current)
+    return (link(p['translation_scope'], p['chinese_primary'], current) if p['chinese_primary']
+            else p['translation_scope'] + '（仅本地）')
 
 
 def pdf(p, current):
-    return asset_links(p["pdf_paths"], "PDF", current) if p["pdf_paths"] else "本地原始 PDF 缺失（见官方原文）"
+    if p['pdf_paths']:
+        return asset_links(p['pdf_paths'], 'PDF', current)
+    if p.get('publication_scope') == 'metadata_only':
+        return '仅本地（见出版商原文）'
+    return '本地原始 PDF 缺失（见官方原文）'
 
 
 def reading_table(papers, current):
@@ -77,6 +84,35 @@ def reading_table(papers, current):
          p["research_value"], chinese(p, current), english(p, current), pdf(p, current)]
         for p in sorted_papers(papers)
     ])
+
+
+def has_methodology_number(paper):
+    return bool(re.fullmatch(r"T\d+", paper["paper_id"]))
+
+
+def methodology_nav(data, current):
+    groups = data.get("methodology", {})
+    if not groups:
+        return ""
+    by_id = {p["paper_id"]: p for p in data["papers"]}
+    text = "## 科研方法论\n\n专题沿用各论文的 A–G 主类别，文献总数按唯一记录统计。\n\n"
+    for name, ids in groups.items():
+        text += f"### {name}\n\n"
+        selected = [by_id[p] for p in ids]
+        numbered = [p for p in selected if has_methodology_number(p)]
+        if numbered:
+            text += table(["编号", "论文名称", "年份", "阅读优先级", "研究价值", "中文译稿", "英文原文", "PDF"], [
+                [p["paper_id"], link(p["paper_title"], p["record_path"], current), p["year"], p["reading_priority"],
+                 p["research_value"], chinese(p, current), english(p, current), pdf(p, current)]
+                for p in numbered
+            ])
+        related = [p for p in selected if p not in numbered]
+        if related:
+            text += " · ".join(link(f"{p['paper_short_name']}（{p['primary_category']} 类）", p["record_path"], current)
+                               for p in related) + "\n\n"
+        if not selected:
+            text += "待补充。\n\n"
+    return text
 
 
 def priority_nav(data, current):
@@ -104,6 +140,10 @@ def build(data):
     pc = collections.Counter(p["reading_priority"] for p in papers)
     rc = collections.Counter(p["reproducibility"] for p in papers)
     bycat = lambda c: [p for p in papers if p["primary_category"] == c]
+    methodology_ids = {paper_id for group in data.get("methodology", {}).values() for paper_id in group}
+    def overview_papers(category):
+        return [p for p in bycat(category) if p["paper_id"] not in methodology_ids or not has_methodology_number(p)]
+
     result = {}
 
     def emit(path, text):
@@ -129,9 +169,10 @@ def build(data):
             "核心对标为《Benchmarking the Benchmarks: A Validity Audit of Tool-Calling Evaluation》。"
             "先识别指标实际测量对象与评价器判据，再用独立证据验证评分风险，依据实证结果讨论改进。\n\n"
             "## 文献库统计\n\n" + stats() + "## 快速分类导航\n\n" + categories_nav(current)
-            + "以下按 P0 → P1 → P2 → P3 排列；同一优先级内按当前研究相关性排序。论文名称进入逐篇研究记录，中文译稿可直接打开。\n\n")
+            + methodology_nav(data, current)
+            + "A–G 类别内按 P0 → P1 → P2 → P3 排列；同一优先级内按当前研究相关性排序。论文名称进入逐篇研究记录。\n\n")
     for c in categories:
-        text += f"## {c['code']}｜{c['name']}\n\n" + reading_table(bycat(c["code"]), current)
+        text += f"## {c['code']}｜{c['name']}\n\n" + reading_table(overview_papers(c["code"]), current)
     text += "## 阅读优先级导航\n\n" + priority_nav(data, current)
     text += "## 专题研究入口\n\n" + research_entries(current)
     text += "## 其他资源\n\n" + "\n".join("- " + link(label, path, current) for label, path in [
@@ -144,11 +185,12 @@ def build(data):
     current = "论文翻译/README.md"
     text = ("# 论文阅读导航\n\n" + stats() + "此处服务于原文和中文稿阅读。研究理由、测量对象和核验状态见逐篇分类记录；"
             "图表与核查报告入口沿用原目录，不改动原稿及图片路径。\n\n"
-            + link("科研分类首页", f"{RESEARCH}/README.md", current) + " · " + link("仓库首页", "README.md", current) + "\n\n")
+            + link("科研分类首页", f"{RESEARCH}/README.md", current) + " · " + link("仓库首页", "README.md", current) + "\n\n"
+            + methodology_nav(data, current))
     for c in categories:
         text += f"## {c['code']}｜{c['name']}\n\n"
         rows = []
-        for p in sorted_papers(bycat(c["code"])):
+        for p in sorted_papers(overview_papers(c["code"])):
             used = {p["chinese_primary"], p["english_primary"], *p["pdf_paths"], *p["figure_paths"], *p["qa_paths"], *p["reading_notes"]}
             extras = [link(a["label"], a["path"], current) for a in p["legacy_links"] if a["path"] not in used]
             notes = asset_links(p["reading_notes"], "阅读说明", current) + (" · " + " · ".join(extras) if extras else "")
@@ -166,10 +208,10 @@ def build(data):
     core = next(p for p in papers if p["paper_short_name"] == data["core_reference"])
     text = ("# GeoAgent Benchmark 科研文献导航\n\n" + data["research_direction"] + "。"
             "分类记录服务于研究设计、精读顺序与审计对象筛选；不将文献相关性视为可复现证据。\n\n"
-            "## 文献统计与分类\n\n" + stats() + categories_nav(current)
+            "## 文献统计与分类\n\n" + stats() + categories_nav(current) + methodology_nav(data, current)
             + "## 核心研究文献\n\n" + reading_table(bycat("A"), current)
             + "## Benchmark 审计方法\n\n核心对标：" + link(core["paper_title"], core["record_path"], current) + "。\n\n"
-            + reading_table(bycat("B"), current)
+            + reading_table(overview_papers("B"), current)
             + "## 阅读优先级\n\n" + priority_nav(data, current)
             + "## 实证审计与评价指标 / Ground Truth\n\n"
             + "实证可行性单独记录任务、GT、轨迹、产物、评价器、环境/API及独立核验条件。R1 不表示已运行；RU 不表示资源不存在。\n\n")
@@ -195,7 +237,7 @@ def build(data):
     emit(current, text)
 
     current = f"{RESEARCH}/文献总索引.md"
-    text = "# 文献总索引\n\n" + stats() + "每篇只有一个主类别。P 与 R 独立；以下每行均可进入包含原文证据、分类理由和重点章节的独立记录。\n\n"
+    text = "# 文献总索引\n\n" + stats() + "每篇只有一个主类别。P 与 R 独立；以下每行均可进入包含原文证据、分类理由和重点章节的独立记录。\n\n" + methodology_nav(data, current)
     for c in categories:
         text += f"## {c['code']}｜{c['name']}\n\n" + table(
             ["论文 / 结构化记录", "实际 Benchmark", "年份 / 平台", "P", "R", "分类理由", "阅读重点", "原文证据", "资料目录"], [
@@ -235,7 +277,7 @@ def build(data):
     new_papers = [p for p in papers if p.get("ingestion_batch")]
     emit(current, "# 文献分类核验与调整记录\n\n" + f"核验日期：{data['checked_on']}。\n\n"
          + f"保留原有 {baseline_size} 篇的 A–G 初始映射，没有更改已有文献主类别；当前另纳入 {len(new_papers)} 篇新文献。"
-         "以下列出容易因名称或次要贡献误归类的情况；不是新增类别。\n\n"
+         "科研方法论作为 A–G 之外的专题导航，文献继续沿用唯一主类别。以下记录新增文献及已有条目的分类依据。\n\n"
          + table(["论文", "主类别", "核验后的定位依据"], [
              [link(p["paper_short_name"], p["record_path"], current), p["primary_category"], p["classification_reason"]]
              for p in papers if p.get("ingestion_batch") or p["paper_short_name"] in ["GeoContra", "GeoAnalystBench", "HTAM_EarthAgent", "GeoMMBench_GeoMMAgent", "AgentSuite", "AgentJudgeBench", "GeoAgent"]])
@@ -269,13 +311,16 @@ def build(data):
                   ("归档英文页数", p["english_document_pages"]), ("核验日期", p["checked_on"]),
                   ("实际目录", link(p["local_path"], p["local_path"], current))]
         if p.get("edition_note"): fields.append(("版本注意", p["edition_note"]))
+        if p.get("publication_license"):
+            fields.append(("转载许可与范围", p["publication_license"]))
         text += table(["字段", "核查记录"], fields)
         text += "## 阅读材料\n\n" + table(["材料", "入口 / 状态"], [
             ("中文主入口及范围", chinese(p, current)), ("其他中文稿及范围", " · ".join(link(m["scope"], m["path"], current) for m in p["chinese_materials"])),
             ("英文原文", english(p, current) + "；" + p["english_scope"]), ("PDF", pdf(p, current)),
             ("图表与原页", asset_links(p["figure_paths"], "图表/原页", current)), ("核查报告", asset_links(p["qa_paths"], "核查", current)),
             ("阅读说明", asset_links(p["reading_notes"], "阅读说明", current)),
-            ("用于核验的本地原文", link("归档原文", p["original_source_file"], current)),
+            ("原文核验来源", link("原文入口", p["original_source_file"], current)) if p.get("publication_scope")
+            else ("用于核验的本地原文", link("归档原文", p["original_source_file"], current)),
         ])
         text += "## 原文核验与研究判断\n\n"
         text += ("论文事实：标题、任务/Benchmark定位、测量对象、评价机制及 GT 摘要来自上列英文原文位置；"
@@ -293,10 +338,16 @@ def build(data):
 
     output = io.StringIO(newline="")
     columns = list(dict.fromkeys(k for p in papers for k in p))
+    topics = data.get("methodology", {})
+    if topics:
+        columns.append("methodology_topics")
     writer = csv.DictWriter(output, fieldnames=columns, lineterminator="\n")
     writer.writeheader()
     for p in papers:
-        writer.writerow({k: json.dumps(v, ensure_ascii=False, separators=(",", ":")) if isinstance(v, (list, dict)) else str(v) for k, v in p.items()})
+        row = dict(p)
+        if topics:
+            row["methodology_topics"] = [name for name, ids in topics.items() if p["paper_id"] in ids]
+        writer.writerow({k: json.dumps(v, ensure_ascii=False, separators=(",", ":")) if isinstance(v, (list, dict)) else str(v) for k, v in row.items()})
     result[CSV_PATH] = output.getvalue().encode("utf-8-sig")
     result[f"{RESEARCH}/01_文献总索引.csv"] = result[CSV_PATH]
     return result
@@ -318,12 +369,23 @@ def validate(root, data):
         identifier = "arxiv:" + match[1] if match else (doi[1].lower().rstrip("/.") if doi else None)
         if identifier and identifier in identifiers: errors.append("重复论文标识：" + identifier)
         elif identifier: identifiers[identifier] = p["paper_id"]
+    paper_ids = {p["paper_id"] for p in papers}
+    for topic, ids in data.get("methodology", {}).items():
+        if len(ids) != len(set(ids)) or set(ids) - paper_ids:
+            errors.append(f"专题引用重复或不存在：{topic}")
     actual = {p.name for p in (root / "论文翻译").iterdir() if p.is_dir()}
     indexed = {Path(p["local_path"]).name for p in papers}
     if actual != indexed: errors.append(f"论文目录不一致：未纳入 {actual-indexed}，失效目录 {indexed-actual}")
     for p in papers:
+        public_metadata_only = p.get("publication_scope") == "metadata_only"
         for k in REQUIRED:
+            if public_metadata_only and k in ("chinese_primary", "english_primary"):
+                continue
             if k not in p or p[k] in (None, "", []): errors.append(f"{p['paper_id']} 缺失 {k}")
+        if public_metadata_only and any(p[k] for k in (
+            "chinese_primary", "english_primary", "chinese_materials", "english_materials", "pdf_paths", "figure_paths"
+        )):
+            errors.append(f"{p['paper_id']} 仅可发布书目与原文链接")
         if p["primary_category"] not in categories: errors.append(f"{p['paper_id']} 主类别非法")
         if p["reading_priority"] not in data["priority_definitions"]: errors.append(f"{p['paper_id']} 优先级非法")
         if p["reproducibility"] not in data["feasibility_definitions"]: errors.append(f"{p['paper_id']} 可行性非法")
@@ -334,6 +396,8 @@ def validate(root, data):
         paths += [m["path"] for m in p["chinese_materials"]] + [a["path"] for a in p["legacy_links"]]
         for k in ("pdf_paths", "english_materials", "figure_paths", "qa_paths", "reading_notes"): paths += p[k]
         for path in paths:
+            if not path or (path == p["source_url"] and public_metadata_only):
+                continue
             resolved = (root / path).resolve()
             if not resolved.is_relative_to(root): errors.append("资料路径越出仓库：" + path)
             elif not resolved.exists(): errors.append("资料不存在：" + path)

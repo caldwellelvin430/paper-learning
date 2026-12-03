@@ -8,13 +8,13 @@
 
 ## 文献库统计
 
-共 **67 篇论文**，对应 67 个论文目录；分类与优先级统计由统一 YAML 自动生成。最近核验：2026-12-03。
+共 **70 篇论文**，对应 70 个论文目录；分类与优先级统计由统一 YAML 自动生成。最近核验：2026-12-03。
 
 | 统计项 | 分布 |
 |---|---|
-| 主类别 | A：9；B：21；C：11；D：6；E：9；F：5；G：6 |
-| 阅读优先级 | P0：21；P1：22；P2：16；P3：8 |
-| 实证可行性（与阅读优先级独立） | R0：0；R1：3；R2：1；RU：35；N/A：28 |
+| 主类别 | A：9；B：24；C：11；D：6；E：9；F：5；G：6 |
+| 阅读优先级 | P0：24；P1：22；P2：16；P3：8 |
+| 实证可行性（与阅读优先级独立） | R0：0；R1：3；R2：1；RU：35；N/A：31 |
 
 原文核验指面向分类的摘要、方法、评价、实验及局限定向核验；不等于全部附录或源码已审计。中文入口注明译稿范围；文件名中的“全文”不作为全文覆盖证明。
 
@@ -23,14 +23,40 @@
 | 类别 | 论文数量 | 研究用途 | 分类入口 |
 |---|---|---|---|
 | A｜核心地学 Benchmark | 9 | 直接提取工具、参数、工作流、执行及空间结果指标，建立核心审计对象池 | [分类与精读记录](GeoAgent_Benchmark_Research/A_%E6%A0%B8%E5%BF%83%E5%9C%B0%E5%AD%A6%20Benchmark/README.md) |
-| B｜Benchmark 审计与方法论 | 21 | 借鉴构念效度、评价器审计、独立真值、故障注入与质量检查方法 | [分类与精读记录](GeoAgent_Benchmark_Research/B_Benchmark%20%E5%AE%A1%E8%AE%A1%E4%B8%8E%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95%E8%AE%BA/README.md) |
+| B｜Benchmark 审计与方法论 | 24 | 借鉴构念效度、评价器审计、独立真值、故障注入与质量检查方法 | [分类与精读记录](GeoAgent_Benchmark_Research/B_Benchmark%20%E5%AE%A1%E8%AE%A1%E4%B8%8E%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95%E8%AE%BA/README.md) |
 | C｜地学专项 Agent Benchmark | 11 | 补充灾害、地球观测、气候和天气任务，验证方法的领域适用范围 | [分类与精读记录](GeoAgent_Benchmark_Research/C_%E5%9C%B0%E5%AD%A6%E4%B8%93%E9%A1%B9%20Agent%20Benchmark/README.md) |
 | D｜地学知识、感知与代码评测 | 6 | 区分静态知识、感知和代码生成能力与动态Agent工作流能力 | [分类与精读记录](GeoAgent_Benchmark_Research/D_%E5%9C%B0%E5%AD%A6%E7%9F%A5%E8%AF%86%E3%80%81%E6%84%9F%E7%9F%A5%E4%B8%8E%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90%20Benchmark/README.md) |
 | E｜通用 Agent Benchmark 与评分机制 | 9 | 借鉴状态、里程碑、部分得分、功能测试与重复试验评分机制 | [分类与精读记录](GeoAgent_Benchmark_Research/E_%E9%80%9A%E7%94%A8%20Agent%20Benchmark%20%E4%B8%8E%E8%AF%84%E4%BB%B7%E6%9C%BA%E5%88%B6/README.md) |
 | F｜地学 Agent 系统与综述 | 5 | 整理系统架构、应用需求、研究背景及地学工具使用场景 | [分类与精读记录](GeoAgent_Benchmark_Research/F_%E5%9C%B0%E5%AD%A6%20Agent%20%E7%B3%BB%E7%BB%9F%E4%B8%8E%E7%BB%BC%E8%BF%B0/README.md) |
 | G｜AI 与 Agent 基础文献 | 6 | 理解基础模型、推理行动循环、规划、记忆与感知工具 | [分类与精读记录](GeoAgent_Benchmark_Research/G_AI%20%E4%B8%8E%20Agent%20%E5%9F%BA%E7%A1%80%E6%96%87%E7%8C%AE/README.md) |
 
-以下按 P0 → P1 → P2 → P3 排列；同一优先级内按当前研究相关性排序。论文名称进入逐篇研究记录，中文译稿可直接打开。
+## 科研方法论
+
+专题沿用各论文的 A–G 主类别，文献总数按唯一记录统计。
+
+### 分类体系构建与验证
+
+| 编号 | 论文名称 | 年份 | 阅读优先级 | 研究价值 | 中文译稿 | 英文原文 | PDF |
+|---|---|---|---|---|---|---|---|
+| T01 | [A method for taxonomy development and its application in information systems](GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T01_Nickerson_Taxonomy_Development.md) | 2013 | P0 | 分类体系构建流程、元特征、迭代方法与终止条件。 | 摘要全译与重点章节节译（仅本地） | [出版商原文](https://doi.org/10.1057/ejis.2012.26) | 仅本地（见出版商原文） |
+| T05 | [A compendium and evaluation of taxonomy quality attributes](GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T05_Taxonomy_Quality_Attributes.md) | 2023 | P0 | 分类体系质量属性及其量化验证方法。 | [摘要全译与重点章节节译](%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/T05_Taxonomy_Quality_Attributes/%E4%B8%AD%E6%96%87%E8%AF%91%E7%A8%BF_%E6%91%98%E8%A6%81%E4%B8%8E%E6%A0%B8%E5%BF%83%E6%96%B9%E6%B3%95%E8%8A%82%E8%AF%91.md) | [本地原文](%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/T05_Taxonomy_Quality_Attributes/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87_%E9%80%90%E9%A1%B5%E5%85%A8%E6%96%87.md) · [官方](https://doi.org/10.1111/exsy.13098) | [PDF](%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/T05_Taxonomy_Quality_Attributes/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
+| T08 | [A Taxonomy of Evaluation Methods for Information Systems Artifacts](GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T08_IS_Artifact_Evaluation_Taxonomy.md) | 2015 | P0 | 评价方法分类体系构建、内容分析与实证验证。 | 摘要全译与重点章节节译（仅本地） | [出版商原文](https://doi.org/10.1080/07421222.2015.1099390) | 仅本地（见出版商原文） |
+
+[An Update for Taxonomy Designers（B 类）](GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/An%20Update%20for%20Taxonomy%20Designers.md)
+
+### 赋权与综合评价
+
+待补充。
+
+### 评价有效性与过程评测论文
+
+[Benchmarking the Benchmarks（B 类）](GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Benchmarking%20the%20Benchmarks.md) · [FEDS（B 类）](GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/FEDS.md) · [AgentProcessBench（B 类）](GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/AgentProcessBench.md) · [Agent-as-a-Judge（B 类）](GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Agent-as-a-Judge.md)
+
+### 文献归纳与指标验证
+
+[Gale Framework Method（B 类）](GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Gale%20Framework%20Method.md) · [Building a Conceptual Framework（B 类）](GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Building%20a%20Conceptual%20Framework.md) · [Intercoder Reliability in Qualitative Research（B 类）](GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Intercoder%20Reliability%20in%20Qualitative%20Research.md) · [Best Practices for Developing and Validating Scales（B 类）](GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Best%20Practices%20for%20Developing%20and%20Validating%20Scales.md)
+
+A–G 类别内按 P0 → P1 → P2 → P3 排列；同一优先级内按当前研究相关性排序。论文名称进入逐篇研究记录。
 
 ## A｜核心地学 Benchmark
 
@@ -138,7 +164,7 @@
 
 | 优先级 | 数量 | 阅读要求 | 清单 |
 |---|---|---|---|
-| P0 | 21 | 直接影响核心研究问题/审计对象/方法/创新性边界，精读 | [P0 阅读清单](GeoAgent_Benchmark_Research/%E9%98%85%E8%AF%BB%E4%BC%98%E5%85%88%E7%BA%A7/P0.md) |
+| P0 | 24 | 直接影响核心研究问题/审计对象/方法/创新性边界，精读 | [P0 阅读清单](GeoAgent_Benchmark_Research/%E9%98%85%E8%AF%BB%E4%BC%98%E5%85%88%E7%BA%A7/P0.md) |
 | P1 | 22 | 补充评价机制、方法、对象或跨基准验证，针对性精读 | [P1 阅读清单](GeoAgent_Benchmark_Research/%E9%98%85%E8%AF%BB%E4%BC%98%E5%85%88%E7%BA%A7/P1.md) |
 | P2 | 16 | 相关工作/边界/补充指标或专项背景，按需深读 | [P2 阅读清单](GeoAgent_Benchmark_Research/%E9%98%85%E8%AF%BB%E4%BC%98%E5%85%88%E7%BA%A7/P2.md) |
 | P3 | 8 | 基础背景或关联较弱，归档按需查阅 | [P3 阅读清单](GeoAgent_Benchmark_Research/%E9%98%85%E8%AF%BB%E4%BC%98%E5%85%88%E7%BA%A7/P3.md) |

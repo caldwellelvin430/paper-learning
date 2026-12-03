@@ -20,7 +20,7 @@ from urllib.parse import unquote, urlsplit
 import yaml
 
 sys.dont_write_bytecode = True
-from generate_literature_navigation import CATALOG, CSV_PATH, RESEARCH, REQUIRED, build, check_links, link, table, validate
+from generate_literature_navigation import CATALOG, CSV_PATH, RESEARCH, REQUIRED, build, check_links, chinese, link, table, validate
 
 REPORT = f"{RESEARCH}/QA_文献分类整改验收报告.md"
 
@@ -58,7 +58,10 @@ def main():
     csv_errors = []
     if len(rows) != len(papers): csv_errors.append("CSV 与 YAML 行数不同")
     for p, row in zip(papers, rows):
-        for k, v in p.items():
+        fields = dict(p)
+        if topics := data.get("methodology"):
+            fields["methodology_topics"] = [name for name, ids in topics.items() if p["paper_id"] in ids]
+        for k, v in fields.items():
             expected_cell = json.dumps(v, ensure_ascii=False, separators=(",", ":")) if isinstance(v, (list, dict)) else str(v)
             if row.get(k) != expected_cell: csv_errors.append(p["paper_id"] + ":" + k)
     errors += csv_errors
@@ -66,10 +69,11 @@ def main():
 
     home = (root / "README.md").read_text(encoding="utf-8")
     homepage_checks = [f"## {c['code']}｜{c['name']}" in home for c in data["categories"]]
-    homepage_checks += [link(p["translation_scope"], p["chinese_primary"], "README.md") in home for p in papers]
+    homepage_checks += [chinese(p, "README.md") in home for p in papers]
+    homepage_checks += [f"### {name}\n" in home for name in data.get("methodology", {})]
     homepage_checks += ["<details" not in home.lower(), "<summary" not in home.lower()]
-    homepage_checks += [home.count("| 论文名称 | 年份 | 阅读优先级 | 研究价值 | 中文译稿 | 英文原文 | PDF |") == len(data["categories"])]
-    checks["首页七类全部展开，全部论文直达中文稿，无折叠组件"] = all(homepage_checks)
+    homepage_checks += [home.splitlines().count("| 论文名称 | 年份 | 阅读优先级 | 研究价值 | 中文译稿 | 英文原文 | PDF |") == len(data["categories"])]
+    checks["首页 A–G 与科研方法论全部展开，公开译稿直达，受限译稿状态明确"] = all(homepage_checks)
     if not all(homepage_checks): errors.append("首页展示检查失败")
     cc = collections.Counter(p["primary_category"] for p in papers)
     pc = collections.Counter(p["reading_priority"] for p in papers)

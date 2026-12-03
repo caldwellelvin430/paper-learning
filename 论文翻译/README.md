@@ -2,19 +2,45 @@
 
 # 论文阅读导航
 
-共 **67 篇论文**，对应 67 个论文目录；分类与优先级统计由统一 YAML 自动生成。最近核验：2026-12-03。
+共 **70 篇论文**，对应 70 个论文目录；分类与优先级统计由统一 YAML 自动生成。最近核验：2026-12-03。
 
 | 统计项 | 分布 |
 |---|---|
-| 主类别 | A：9；B：21；C：11；D：6；E：9；F：5；G：6 |
-| 阅读优先级 | P0：21；P1：22；P2：16；P3：8 |
-| 实证可行性（与阅读优先级独立） | R0：0；R1：3；R2：1；RU：35；N/A：28 |
+| 主类别 | A：9；B：24；C：11；D：6；E：9；F：5；G：6 |
+| 阅读优先级 | P0：24；P1：22；P2：16；P3：8 |
+| 实证可行性（与阅读优先级独立） | R0：0；R1：3；R2：1；RU：35；N/A：31 |
 
 原文核验指面向分类的摘要、方法、评价、实验及局限定向核验；不等于全部附录或源码已审计。中文入口注明译稿范围；文件名中的“全文”不作为全文覆盖证明。
 
 此处服务于原文和中文稿阅读。研究理由、测量对象和核验状态见逐篇分类记录；图表与核查报告入口沿用原目录，不改动原稿及图片路径。
 
 [科研分类首页](../GeoAgent_Benchmark_Research/README.md) · [仓库首页](../README.md)
+
+## 科研方法论
+
+专题沿用各论文的 A–G 主类别，文献总数按唯一记录统计。
+
+### 分类体系构建与验证
+
+| 编号 | 论文名称 | 年份 | 阅读优先级 | 研究价值 | 中文译稿 | 英文原文 | PDF |
+|---|---|---|---|---|---|---|---|
+| T01 | [A method for taxonomy development and its application in information systems](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T01_Nickerson_Taxonomy_Development.md) | 2013 | P0 | 分类体系构建流程、元特征、迭代方法与终止条件。 | 摘要全译与重点章节节译（仅本地） | [出版商原文](https://doi.org/10.1057/ejis.2012.26) | 仅本地（见出版商原文） |
+| T05 | [A compendium and evaluation of taxonomy quality attributes](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T05_Taxonomy_Quality_Attributes.md) | 2023 | P0 | 分类体系质量属性及其量化验证方法。 | [摘要全译与重点章节节译](T05_Taxonomy_Quality_Attributes/%E4%B8%AD%E6%96%87%E8%AF%91%E7%A8%BF_%E6%91%98%E8%A6%81%E4%B8%8E%E6%A0%B8%E5%BF%83%E6%96%B9%E6%B3%95%E8%8A%82%E8%AF%91.md) | [本地原文](T05_Taxonomy_Quality_Attributes/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87_%E9%80%90%E9%A1%B5%E5%85%A8%E6%96%87.md) · [官方](https://doi.org/10.1111/exsy.13098) | [PDF](T05_Taxonomy_Quality_Attributes/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
+| T08 | [A Taxonomy of Evaluation Methods for Information Systems Artifacts](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T08_IS_Artifact_Evaluation_Taxonomy.md) | 2015 | P0 | 评价方法分类体系构建、内容分析与实证验证。 | 摘要全译与重点章节节译（仅本地） | [出版商原文](https://doi.org/10.1080/07421222.2015.1099390) | 仅本地（见出版商原文） |
+
+[An Update for Taxonomy Designers（B 类）](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/An%20Update%20for%20Taxonomy%20Designers.md)
+
+### 赋权与综合评价
+
+待补充。
+
+### 评价有效性与过程评测论文
+
+[Benchmarking the Benchmarks（B 类）](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Benchmarking%20the%20Benchmarks.md) · [FEDS（B 类）](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/FEDS.md) · [AgentProcessBench（B 类）](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/AgentProcessBench.md) · [Agent-as-a-Judge（B 类）](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Agent-as-a-Judge.md)
+
+### 文献归纳与指标验证
+
+[Gale Framework Method（B 类）](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Gale%20Framework%20Method.md) · [Building a Conceptual Framework（B 类）](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Building%20a%20Conceptual%20Framework.md) · [Intercoder Reliability in Qualitative Research（B 类）](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Intercoder%20Reliability%20in%20Qualitative%20Research.md) · [Best Practices for Developing and Validating Scales（B 类）](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Best%20Practices%20for%20Developing%20and%20Validating%20Scales.md)
 
 ## A｜核心地学 Benchmark
 

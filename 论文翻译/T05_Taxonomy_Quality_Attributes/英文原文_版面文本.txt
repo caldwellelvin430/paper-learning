@@ -1,0 +1,1519 @@
+Received: 30 July 2021      Revised: 7 January 2022      Accepted: 22 April 2022
+DOI: 10.1111/exsy.13098
+
+
+ORIGINAL ARTICLE
+
+
+
+
+A compendium and evaluation of taxonomy quality attributes
+
+Michael Unterkalmsteiner                          |   Waleed Abdeen
+
+Software Engineering Research and Education
+Lab Sweden, Blekinge Institute of Technology,         Abstract
+Karlskrona, Sweden                                    Introduction: Taxonomies capture knowledge about a particular domain in a succinct
+Correspondence                                        manner and establish a common understanding among peers. Researchers use taxon-
+Michael Unterkalmsteiner, Software                    omies to convey information about a particular knowledge area or to support auto-
+Engineering Research and Education Lab
+Sweden, Blekinge Institute of Technology,             mation tasks, and practitioners use them to enable communication beyond
+Valahallavägen 1, Karlskrona 37141, Sweden.           organizational boundaries.
+Email: michael.unterkalmsteiner@bth.se
+                                                      Aims: Even though this important role of taxonomies in software engineering, their
+Funding information                                   quality is seldom evaluated. Our aim is to identify and define taxonomy quality attri-
+Stiftelsen för Kunskaps- och
+Kompetensutveckling; Trafikverket                     butes that provide practical measurements, helping researchers and practitioners to
+                                                      compare taxonomies and choose the one most adequate for the task at hand.
+[Correction added on 30 November 2024,
+after first online publication: Waleed Abdeen’s       Methods: We reviewed 324 publications from software engineering and information
+name has been corrected in this version.]             systems research and synthesized, when provided, the definitions of quality attri-
+                                                      butes and measurements. We evaluated the usefulness of the measurements on six
+                                                      taxonomies from three domains.
+                                                      Results: We propose the definition of seven quality attributes and suggest internal
+                                                      and external measurements that can be used to assess a taxonomy's quality. For two
+                                                      measurements we provide implementations in Python. We found the measurements
+                                                      useful for deciding which taxonomy is best suited for a particular purpose.
+                                                      Conclusion: While there exist several guidelines for creating taxonomies, there is a
+                                                      lack of actionable criteria to compare taxonomies. In this article, we fill this gap by
+                                                      synthesizing from a wealth of literature seven, non-overlapping taxonomy quality
+                                                      attributes and corresponding measurements. Future work encompasses their further
+                                                      evaluation of usefulness and empirical validation.
+
+                                                      KEYWORDS
+                                                      evaluation, measurements, quality attributes, taxonomy
+
+
+
+
+1    |    I N T RO DU CT I O N
+
+The development and use of taxonomies plays an important role in advancing and structuring knowledge in Software Engineering research
+(Ralph, 2019) as well as Artificial Intelligence (Ferrucci et al., 2013). At the same time, taxonomies are used by researchers to solve software engi-
+neering problems (e.g. for classification of app reviews (Panichella et al., 2015), trace recovery (Li & Cleland-Huang, 2013), technical debt classifi-
+cation (Tom et al., 2013) and by practitioners to solve problems in the physical world (e.g. safety and human errors (Wallace & Ross, 2006),
+business information exchange (Debreceny et al., 2009), classification of diseases (World Health Organization, 2021). Given the importance of
+
+This is an open access article under the terms of the Creative Commons Attribution-NonCommercial License, which permits use, distribution and reproduction in any
+medium, provided the original work is properly cited and is not used for commercial purposes.
+© 2022 The Authors. Expert Systems published by John Wiley & Sons Ltd.
+
+Expert Systems. 2023;40:e13098.                                                                                  wileyonlinelibrary.com/journal/exsy      1 of 24
+https://doi.org/10.1111/exsy.13098
+                                                                                                                                                         14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+2 of 24                                                                                                              UNTERKALMSTEINER AND ABDEEN
+
+
+
+taxonomies for both research and practice, one would assume that there exist commonly agreed quality attributes and evaluation approaches for
+taxonomies. However, while there exist several excellent guidelines on how to create taxonomies, they leave the definition of concrete quality
+attribute measurements for future research (Nickerson et al., 2013) or focus only on a narrow set of quality attributes to assess the taxonomy's
+utility (Usman et al., 2017).
+     In our ongoing research, we are interested in using taxonomies for early requirements tracing (Unterkalmsteiner, 2020). Since we have the
+choice of several domain-specific taxonomies for this task, we have to evaluate which taxonomy is likely the best fit in terms of structure and con-
+tent. The goal of this article is to establish a set of well-defined taxonomy quality attributes that can help us (and other researchers and practi-
+tioners in a similar situation) to make an informed decision when choosing taxonomies.
+     We define seven quality attributes (comprehensiveness, robustness, conciseness, extensibility, explanatory, mutual exclusiveness and reliabil-
+ity) with corresponding internal and external measurements. We evaluate six domain specific taxonomies to demonstrate the usefulness of the
+proposed measurements.
+     The article is structured as follows. Section 2 reviews related work. Section 3 provides an overview of our research method, followed by the
+literature survey of taxonomy quality attributes (Section 4). We present the quality attributes and measurements in Section 5, illustrate their appli-
+cation in Section 6 and discuss their usefulness and limitations in Section 7. The article concludes in Section 8.
+
+
+
+2     |    R E LA T E D W O R K
+
+Since software engineering relies heavily on the production and use of artefacts, the quality evaluation of engineering work products is a common
+research target. Khosravi and Gueheneuc (2004) reviewed seven quality models and synthesized a model to evaluate software design patterns.
+They identified 106 software quality characteristics, analysed the relationship between these quality characteristics, identified quality metrics to
+measure some (25) of the most common quality characteristics, and specified a quality model for design patterns evaluation. Moreover, they eval-
+uated 23 design patterns to assess the applicability of their approach. Their work is similar to ours, except our quality model goal is to evaluate
+taxonomies. Basciani et al. (2019) present a flexible approach to assess the quality of modelling artefacts using customizable quality models
+(Basciani et al., 2016), and develop a tool to facilitate the assessment. Saavedra et al. (2013) review nine quality models and propose a compen-
+dium of quality attributes for the evaluation of software requirements specifications. They map 23 quality attributes to evaluation techniques
+from the literature and show the interrelationship of different quality attributes.
+     Ralph (2019) developed methodological guidelines for process theories and taxonomies in Software Engineering. He outlined three properties
+of good taxonomies: (1) the class structure enables the distinction between instances, (2) relevant properties of an instance can be inferred from
+class membership and (3) the taxonomy fulfils the purpose for which it was designed. We argue that these are relevant, but not the only charac-
+teristics of good taxonomies. Two recent studies conducted reviews on the topic of taxonomy evaluation. Usman et al. (2017) surveyed the soft-
+ware engineering literature to understand how taxonomies are developed and used, and which subject matters are classified. Furthermore, they
+studied different proposals for taxonomy development and propose a synthesized method. Finally, they investigated how the utility of taxonomies
+is evaluated. A more recent study by Szopinski et al. (2020) reviewed taxonomies from the field of information systems, extracting taxonomy qual-
+ity attributes and proposed guidelines to assess the quality of taxonomies. Even though these studies' goal aligns with ours of determining the
+quality of taxonomies, they differ in two essential aspects. First, Usman et al. (2017) focused on the validation of taxonomies, which considers
+three perspectives: orthogonality of the taxonomy's dimensions and categories, the benchmarking against comparable taxonomies and the dem-
+onstration of the taxonomies utility. From Szopinski et al.'s (2020) work, we know that different studies have proposed 43 quality attributes to
+evaluate the created taxonomies. However, and second, we observed that Szopinski et al.'s work stops at describing what has been evaluated,
+without answering in detail how these identified quality attributes are measured.
+     To summarize, while the quality of other software engineering work products has been studied to a large degree, taxonomies have seen less
+attention. Those studies that investigated the quality attributes of taxonomies did not provide concrete means to assess them. The contribution
+of this article is to fill this gap.
+
+
+
+3     |    RESEARCH METHODOLOGY
+
+The main goal of our research is to define a comprehensive set of quality attributes and associated measurements to evaluate taxonomies. To that
+end, we asked the following research questions:
+     RQ1. How can the quality of a taxonomy be evaluated?
+     RQ1.1 To what extent do the existing definitions of taxonomy quality attributes overlap?
+     RQ1.2 What measurements exist to evaluate the quality of a taxonomy?
+     RQ2 What insights can be gained by evaluating comparable taxonomies?
+                                                                                                                                                           14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+UNTERKALMSTEINER AND ABDEEN                                                                                                                      3 of 24
+
+
+
+    Note that in RQ1 we do not ask what quality attributes exist for taxonomy evaluation. This question has already been answered with the
+reviews by Szopinski et al. (2020) and Usman et al. (2017). To answer RQ1, we re-analysed the primary studies identified by Szopinski et al.
+(2020) and Usman et al. (2017) with the purpose of extracting and analysing quality attribute definitions (answering RQ1.1) and measurements for
+those attributes (answering RQ1.2). We proceeded thereby as follows.
+    The first author extracted, using the classification by Szopinski et al. (2020) as a key, verbatim definitions of quality attributes from the
+reviewed studies. If a study did only mention a quality attribute (with or without citation to a source), no definition was extracted. If a study
+described how the quality attribute was measured, we extracted that description verbatim or summarized it (in case a verbatim extraction was not
+feasible because there was no explicit concise description). In order to ensure that no data was overlooked, the second author performed an inde-
+pendent extraction. The first author compared then the extracted data and coded it according to the four categories shown in Table 1. We dis-
+cussed the disagreements in a meeting. Since we were interested to achieve high recall in the extraction, we focused on those disagreements
+(61) where the second author extracted more or different information than the first author (A1 < A2 and A1 ≠ A2, column Szopinski et al. (2020).
+After the discussion, 47 data extractions led to no further changes as the diverging extractions could be explained by the fact that taxonomy qual-
+ity attributes were often mentioned in different places in a paper (e.g. research methodology, results, discussion). The remaining 13 diverging
+extractions led to two types of changes: (a) a new distinct definition for a quality attribute was found (two instances), and (b) an already seen defi-
+nition was found (11 instances) and added as a reference.
+    Next, the first author sorted the quality attributes by number of found definitions and compared definitions within each attribute cluster to
+analyse similarities and differences. Similar definitions were grouped together, which led to the identification of differently named quality attri-
+butes that describe however the same concept. For example, the definitions of the quality attributes completeness, expressiveness and generalizabil-
+ity were all very similar to comprehensiveness. On the other hand, we found also definitions of the same quality attribute that were contradicting
+or describing different concepts. We just considered quality attributes that defined a measurable concept. To illustrate this idea, we cite the defi-
+nition of the quality attribute ‘compatibility with theories’ by Schäffer and Stelzer (2017): ‘It [the taxonomy] is compatible with relevant theories.
+In the present case this implies that the taxonomy covers key concepts of coordination theory’. The authors of the definition do not illustrate
+what these key concepts are and how the taxonomy covers them. Hence, we disregarded this quality attribute from our synthesis. This process of
+constant comparison (Dye et al., 2000), whose results are presented in Section 4, led to the synthesis of seven quality attributes and measure-
+ments presented in Section 5. To validate the soundness of the synthesis, the second author reviewed the results that are traced back to the orig-
+inal definitions. We discussed in total 17 incongruences, of which 13 led to no change in the synthesis. The remaining changes were to add a
+paper as support for a definition (two instances), to reformulate the definition of a quality attribute (one instance), and adding an alias to a quality
+attribute (one instance).
+    To evaluate the comprehensiveness of the synthesized quality attributes, the first author extracted evaluation descriptions from the 270 pri-
+mary studies on taxonomies in Software Engineering, originally reviewed by Usman et al. (2017). The goal was to find new definitions of quality
+attributes that were not covered or contradicted the synthesized set from (Szopinski et al., 2020). Again, to validate this process, the second
+author independently reviewed the set of 270 primary studies and mapped, where relevant and possible, the study to a synthesized quality attri-
+bute. The first author compared then the extracted data and coded it again according to the four categories shown in Table 1. The results are
+reported in column Usman et al. and led in total to 35 changes (33 new instances of already known quality attributes and two new alternatives
+names were found).
+    To evaluate the usefulness of the proposed taxonomy quality attributes and their measurements, we applied them on six taxonomies from
+three domains (answering RQ2). We purposefully chose two taxonomies for each domain. This allows us to discuss the differences between the
+taxonomies within a domain, using the quality attributes as a mean to steer the decision of choosing a taxonomy for a particular purpose. The data
+extraction for subjective measurements from the taxonomies was conducted by the second author and reviewed by the first author. The objective
+measurements were implemented by the first author.
+    To summarize, the research methodology followed in this study consisted of the following five steps:
+
+
+
+
+TABLE 1        Data extraction comparison
+
+                                                                                                                   Frequency
+
+  Comparison         Description                                                                                   Szopinski et al.      Usman et al.
+  A1 ¼ A2            Both authors extracted essentially the same information (with varying amount of context)      165                   225
+  A1 > A2            Author 1 extracted more information than Author 2                                             26                    16
+  A1 < A2            Author 2 extracted more information than Author 1                                             9                     27
+  A1 ≠ A2            Author 1 extracted different information than Author 2 (no overlap)                           52                    2
+                     Total number of extraction data points                                                        252                   270
+                                                                                                                                                            14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+4 of 24                                                                                                               UNTERKALMSTEINER AND ABDEEN
+
+
+
+1. Identification and extraction of quality attribute definitions Szopinski et al.'s primary studies.
+2. Synthesis of definitions and consolidation of quality attributes.
+3. Review of Usman et al.'s primary studies to identify new quality attributes or measurements.
+4. Identification and implementation of measurements, either from the analysed primary studies or, if relevant, from the associated scientific
+   literature.
+5. Evaluation of a set of taxonomies to assess the viability and usefulness of the defined quality attributes and measurements.
+
+
+      The results of step (1), (2) and (3) are presented in Section 4, while the result of step (4), the compendium of taxonomy quality attributes and
+measurements, is presented in Section 5. The results of step (5) are reported in Sections 6 and 7.
+
+
+
+3.1       |   Validity threats
+
+The main threat to the validity of this study is the reliability of the data extraction, interpretation and synthesis of the taxonomy quality attributes.
+In order to address this threat, two researchers were involved in executing the research method, performing the steps independently and record-
+ing any differences that were discussed in review meetings. Still, there is a moderate threat that researchers with a different background and with-
+out ongoing collaborations would make different decisions in the data extraction and synthesis. Therefore, we provide an extensive replication
+package (see Section 3.2) that illustrates the taken decisions and can be used to verify our conclusions independently.
+      A secondary threat to validity is the generalizability of our results. First, the synthesized quality attributes might not be comprehensive, that
+is there might exist more relevant attributes than we identified. We mitigate this threat by not relying on a single data source (Szopinski
+et al., 2020) and validate the synthesized list of quality attributes with the review by Usman et al. (2017). Second, the suggested measurements to
+evaluate the quality attributes might be incomplete. This threat is moderate as we included in our synthesis only measurable quality attributes;
+still, the suggested measurements are likely only a subset of the possible ones and may not be applicable in every context. In particular, the pro-
+posed measurements assume that the taxonomy is hierarchical; measurements for faceted taxonomies are not provided but could be defined in
+future work. Third, the evaluation of the proposed quality attributes and measurements is conducted on a varied but still limited set (six taxon-
+omies from three domains) of examples. However, the evaluation results do not indicate that the quality attributes and measurements are domain
+specific or do not scale with differently sized taxonomies.
+
+
+
+3.2       |   Replication package
+
+Our research process resulted in several artefacts (data, trained models, source code, analysis results) that we share for the purposes of scientific
+transparency, replication and reuse. The data component contains the verbatim quality attribute definitions we found in the reviewed primary
+studies and data we produced during the validation of the data extraction and synthesis. We also provide the trained doc2vec model that we used
+for the implementation in one of our proposed measurements, together with the source code for training eventual new models. The source code
+component contains also the implementation of two measurements. The analysis results contain the results of applying the measurements on six
+taxonomies. The replication package is available as supplementary material (Unterkalmsteiner & Abdeen, 2021).
+
+
+
+3.3       |   Terminology
+
+To be able to discuss taxonomy quality attributes and concrete measurements, we need to define the main constructs of a taxonomy. While there
+are different ways to structure a taxonomy, the most common one, and the one used in the taxonomies we are investigating, is a hierarchy.
+Figure 1 illustrates a hierarchy by means of a tree. A tree consists of nodes connected by edges, whereby the edges represent the parent–child
+relationships of the hierarchy. A tree has three types of nodes:
+
+
+1. (R)oot node: each tree has a single root node from which all other nodes descend.
+2. (I)ntermediate nodes: these are nodes between the root node and the leaf nodes. In the context of taxonomy constructs, we call these nodes
+   categories.
+3. (L)eaf nodes: these are nodes without children. In the context of taxonomy constructs, we call these nodes characteristics.
+
+
+      Note that each node has exactly one parent (except the root node, which has no parent). Each node has a depth, which is the number of
+edges from the node to the tree's root node. The root node has a depth of 0.
+                                                                                                                                                            14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+UNTERKALMSTEINER AND ABDEEN                                                                                                                       5 of 24
+
+
+
+                          Depth
+                                                                     Dimension 1                                Category
+                            0                            R
+                                                                            Dimension 2                         Characteristic
+                                                                                Dimension 3
+                                                                                    Dimension 4
+                            1                 I           L          I
+
+
+
+                            2           L           L                I
+
+
+
+                            3                             L          L          L
+
+
+
+
+FIGURE 1          Taxonomy represented as a hierarchy
+
+
+
+      A taxonomy may consist of more than one tree in which case each tree represents one dimension of the taxonomy. The constructs that are
+relevant for the discussion of measurements of taxonomy quality attributes are the dimensions, categories and characteristics of a taxonomy. Note
+however that these are not the only relevant aspects that are considered in taxonomy evaluation. The content of the taxonomy and the associ-
+ated documentation on how the taxonomy was created and how to use the taxonomy are also relevant.
+
+
+
+4     |       LITERATU RE SU RVEY OF TAX ONOMY QUALITY A TT RIBU TES
+
+In this section, we report on the identification and synthesis of quality attributes.
+
+
+
+4.1       |    Szopinski et al.
+
+Szopinski et al. (2020) reviewed 54 publications that developed and evaluated taxonomies for information systems research. From these publica-
+tions, they identified 43 different taxonomy quality attributes. Table 2 lists the quality attributes for which we could identify distinct definitions
+and which alternative names emerged after our analysis, which is presented next. Note that for 17 quality attributes we could not identify any
+definition in the original publications. These quality attributes are listed and referenced to their origin at the end of this section.
+      Usefulness was evaluated by a majority through the application of the taxonomy on sample data (Bock & Wiener, 2017; Botha et al., 2018;
+Gibbs et al., 2016; Gimpel et al., 2018; Püschel et al., 2016; Siering et al., 2017; Stöckli et al., 2017; Strasser, 2017; Williams et al., 2008; Zrenner
+et al., 2017). In these cases, the operating definition of a useful taxonomy is whether it can be used to classify a known set of data. Other means
+to evaluate usefulness were to express usefulness through another set of quality attributes (Aksulu & Wade, 2010; Botha et al., 2018; Diniz
+et al., 2019; Gibbs et al., 2016; Oberländer et al., 2018; Schneider et al., 2014; Snow & Reck, 2016; Thiebes et al., 2017), use of expert opinion
+(Herzfeldt et al., 2012; Raza et al., 2018; Schäffer & Stelzer, 2017), for example collected through interviews, and comparisons with other taxon-
+omies (Jarvinen, 2000). Some definitions were tautological, that is a taxonomy is useful if it is used (Geiger et al., 2012; Snow & Reck, 2016). An
+alternative name for usefulness is applicability. A majority determines applicability by demonstrating the taxonomy on sample data (Bock &
+Wiener, 2017; Conboy, 2009; Fellmann et al., 2017; Gimpel et al., 2018; Gregor, 2006; Keller & König, 2014; Siering et al., 2017; Strasser, 2017).
+Expert opinion through interviews is also used (Tsatsou et al., 2010; Werder & Wang, 2016).
+      A large set of studies determines comprehensiveness by evaluating characteristics of the taxonomy creation method (Aksulu & Wade, 2010;
+Keller & König, 2014; Prat et al., 2015; Schneider et al., 2014; Seyffarth et al., 2017; Siering et al., 2017; Snow & Reck, 2016). The selection of
+data sources, inclusion and exclusion criteria, and also the expertise of interviewees are often used to underpin that a taxonomy is comprehensive.
+Another interpretation of comprehensiveness is the taxonomy's ability to classify all known objects within a domain (Botha et al., 2018; Diniz
+et al., 2019; Geiger et al., 2012; Nickerson et al., 2013; Prat et al., 2015; Schäffer & Stelzer, 2017; Seyffarth et al., 2017; Snow & Reck, 2016;
+Strasser, 2017; Tilly et al., 2017; Tönnissen & Teuteberg, 2018). A closely related attribute is therefore generalizability, that is, to classify objects
+that were not used in the process of taxonomy construction (Gibbs et al., 2016). One definition expresses comprehensiveness through another
+criterion, mutual exclusiveness (Püschel et al., 2016). Finally, a taxonomy is comprehensive if no new dimensions are discovered in future research
+                                                                                                                                                                14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+6 of 24                                                                                                                     UNTERKALMSTEINER AND ABDEEN
+
+
+
+TABLE 2           Quality attributes extracted from Szopinski et al.
+
+  Attribute name                          Distinct definitions         Alternative names
+  Usefulness                              5                            Applicability
+  Comprehensiveness                       4                            Collectively exhaustive, exhaustiveness, completeness, generalizability, inclusiveness
+  Conciseness                             3                            Parsimoniousness, simplicity, no unnecessary dimensions, feasibility
+  Explanatory                             3                            –
+  Extensibility                           3                            Modifiability
+  Robustness                              3                            Distinctiveness
+  Applicability                           2                            Usefulness
+  Collectively exhaustive                 2                            See comprehensiveness
+  Understandability                       1                            See reliability
+  completeness                            1                            See comprehensiveness
+  Mutually exclusiveness                  1                            Uniqueness
+  Reliability                             1                            Understandability, repeatability, unambiguousness, construct validity, consistency
+  Consistency                             1                            See reliability
+  Construct validity                      1                            See reliability
+  Parsimoniousness                        1                            See conciseness
+  Repeatability                           1                            See reliability
+  Uniqueness                              1                            Mutually exclusiveness
+  Distinctiveness                         1                            Robustness
+  Exhaustiveness                          1                            See comprehensiveness
+  Feasibility                             1                            See conciseness
+  Generalizability                        1                            See comprehensiveness
+  Inclusiveness                           1                            See comprehensiveness
+  Modifiability                           1                            Extensibility
+  No unnecessary dimensions               1                            See conciseness
+  Simplicity                              1                            See conciseness
+
+
+
+
+(Strode, 2016). Collectively exhaustive (Gregor, 2006; Holler et al., 2017), exhaustiveness (Ge & Gretzel, 2018), completeness (Bärenfänger
+et al., 2016; Schneider et al., 2014), inclusiveness (Botha et al., 2018; Diniz et al., 2019) were all defined similarly to comprehensiveness, that is no
+items were found that could not be classified under the schema. However, another definition for collectively exhaustive is that classified items
+need to be assigned at least one characteristic under each dimension (Diniz et al., 2019).
+    A majority defined robustness as the taxonomy's ability to differentiate objects of interest (Aksulu & Wade, 2010; Bärenfänger et al., 2016;
+Labazova et al., 2018; Nickerson et al., 2013; Schäffer & Stelzer, 2017; Schneider et al., 2014; Seyffarth et al., 2017; Siering et al., 2017; Snow &
+Reck, 2016; Strode, 2016; Tilly et al., 2017; Tönnissen & Teuteberg, 2018; Werder & Wang, 2016). This ability increases with the number of
+dimensions and characteristics, reduces however at the same time conciseness. Alternatively, robustness is defined as the lack of required
+changes to the structure of a taxonomy when new objects are classified (Chasin et al., 2018; Geiger et al., 2012). One (Fteimi & Lehner, 2018)
+publication defines a taxonomy as robust if it has a limited number of categories and subcategories, which is a definition of conciseness we found
+by other authors.
+    A majority defined conciseness (Bärenfänger et al., 2016; Botha et al., 2018; Diniz et al., 2019; Nickerson et al., 2013; Püschel et al., 2016;
+Schäffer & Stelzer, 2017; Schneider et al., 2014; Seyffarth et al., 2017; Siering et al., 2017; Snow & Reck, 2016; Stöckli et al., 2017; Strode, 2016;
+Tönnissen & Teuteberg, 2018; Werder & Wang, 2016) or simplicity (Prat et al., 2015) through the taxonomy's number of dimensions and charac-
+teristics. Parsimoniousness in the number of dimensions (Jarvinen, 2000) or categories (Aksulu & Wade, 2010) was also used to define conciseness.
+A concise taxonomy improves the ability to comprehend and apply the taxonomy. The recommendations for a concise taxonomy vary: two publi-
+cations (Schneider et al., 2014; Strode, 2016) suggest to use Miller's (1956) heuristic of 7 ± 2 items that a human can keep simultaneously in mem-
+ory to determine the number of dimensions. Alternatively, one study determines conciseness by evaluating whether the taxonomy includes only
+meaningful dimensions (Seyffarth et al., 2017), that is has dimensions that contain classified objects (Labazova et al., 2018). This is similar to the
+definition of no unnecessary categories (Gregor, 2006). The feasibility of a taxonomy is determined by whether data (objects) for a dimension do
+                                                                                                                                                                    14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+UNTERKALMSTEINER AND ABDEEN                                                                                                                              7 of 24
+
+
+
+exist at all. Chasin et al. (2018) argue that non-feasible dimensions should be excluded, making the taxonomy more concise. Another definition
+(Fteimi & Lehner, 2018), that expresses rather comprehensiveness, states that in a concise taxonomy all found objects should be classified.
+      A taxonomy is extensible (Bärenfänger et al., 2016; Botha et al., 2018; Diniz et al., 2019; Fteimi & Lehner, 2018; Nickerson et al., 2013; Prat
+et al., 2015; Schäffer & Stelzer, 2017; Schneider et al., 2014; Siering et al., 2017; Snow & Reck, 2016; Strode, 2016; Tönnissen &
+Teuteberg, 2018; Werder & Wang, 2016) or modifiable (Prat et al., 2015) if it allows for the inclusion of additional dimensions and new character-
+istics when new types of objects are found. Variations to this definition are not common, for example the taxonomy allows only for adding new
+characteristics (Seyffarth et al., 2017) or combinations of existing characteristics (Snow & Reck, 2016).
+      A taxonomy is explanatory if it enables the user to locate an object in the taxonomy based on its characteristics or to deduce from the location
+of an object what characteristics it has (Bärenfänger et al., 2016; Botha et al., 2018; Diniz et al., 2019; Fteimi & Lehner, 2018; Nickerson
+et al., 2013; Püschel et al., 2016; Schäffer & Stelzer, 2017; Schneider et al., 2014; Siering et al., 2017; Strode, 2016; Werder & Wang, 2016), or
+more generally, provides useful explanations on current or future objects under study (Snow & Reck, 2016). In addition, Keller and König (2014)
+considered a taxonomy as explanatory when all characteristics are accompanied with an example.
+      A mutually exclusive taxonomy has no objects with two different characteristics in the same dimension (Diniz et al., 2019; Holler et al., 2017;
+Labazova et al., 2018; Stöckli et al., 2017). Uniqueness was defined similarly as mutually exclusiveness (Fteimi & Lehner, 2018; Labazova et al., 2018).
+      The classification through a taxonomy is reliable if two or more independent classifiers agree on their classification decisions (Aksulu &
+Wade, 2010; Larsen, 2003; Oberländer et al., 2018; Püschel et al., 2016). Understandability was defined similarly as reliability, that is decision rules
+in a taxonomy are regarded as understandable if independent classifiers apply them consistently (Gregor, 2006). Furthermore, repeatability
+(Fteimi & Lehner, 2018), construct validity (Küpper et al., 2014; Oberländer et al., 2018), unambiguousness (Strasser, 2017) and consistency
+(Aksulu & Wade, 2010) were defined similarly as reliability.
+      For 17 quality attributes, no definitions were provided in the respective studies: utility (Almufareh et al., 2018; Alrige & Chatterjee, 2015; King &
+Sethi Jr, 1999; Labazova et al., 2018), efficiency (Almufareh et al., 2018; Beevi et al., 2015; Botha et al., 2018), stability (Bapna et al., 2004; Ge &
+Gretzel, 2018), sufficiency (Gao et al., 2018), effectiveness (Chasin et al., 2018; Herterich et al., 2015), adequateness (Schäffer & Stelzer, 2017), compati-
+bility with theories (Schäffer & Stelzer, 2017), purposefulness (Strasser, 2017), usability (Diniz et al., 2019), descriptiveness (Raza et al., 2018), versatile-
+ness (Raza et al., 2018), sufficiently detailedness (Tönnissen & Teuteberg, 2018), appropriate wording (Herterich et al., 2015), relevance (Herterich
+et al., 2015), real world fidelity (Jöhnk et al., 2017), face validity (King & Sethi Jr, 1999), suitability (Cledou et al., 2018).
+
+
+
+4.2      |   Usman et al.
+
+Usman et al. (2017) reviewed 270 primary studies from software engineering that develop and propose a taxonomy. While Usman et al. asked in
+their review whether the taxonomies are validated, they did not investigate whether the taxonomies were created by considering certain quality
+attributes. Therefore, we re-analysed the primary studies identified by Usman et al., extracting statements that indicate whether certain quality
+attributes were considered. Table 3 illustrates the results of our analysis.
+      Usman et al. (2017) reported that 66% of the taxonomies were validated by either illustration, case study, experiment, expert opinion or sur-
+vey. The goal of the validation is to demonstrate utility, which is equivalent to the quality attributes usefulness and applicability identified by
+Szopinski et al. Applicability was also the most frequently evaluated quality attribute, followed by comprehensiveness, reliability, conciseness, robust-
+ness, extensibility and orthogonality. Overall, we could identify taxonomy quality attributes in only 56 out of 270 papers from the Software Engi-
+neering literature. All attributes correspond to the ones identified in the Information Systems literature, that is we did not find any new taxonomy
+quality attribute in the Software Engineering literature.
+
+
+
+4.3      |   Synthesis of quality attributes
+
+The main goal of extracting and analysing quality attribute definitions was to reduce the multiplicity of names for the same attribute and deter-
+mine a minimal, well defined set of measurable quality attributes. In Section 4.1, we have grouped quality attributes according to their definitions
+from the Information Systems literature. The review of taxonomies published in the Software Engineering community (Section 4.2) did not reveal
+any new quality attributes.
+      Usefulness and applicability were the most commonly reported quality attributes to assess taxonomies. The evaluation usually consists of
+applying the taxonomy on a sample data set and determining how ‘well’ the taxonomy can classify the data. This is aligned with Ralph's (2019)
+third criterion for a good taxonomy, that is the taxonomy fulfils the purpose for which it was designed. Alternatively, the taxonomy is assessed by
+a number of domain experts with respect to its usefulness or applicability. While these quality attributes are the most common, they are also sub-
+jective and do not provide any insight on the nature of the taxonomy. None of the studies suggested how applicability or usefulness can be
+assessed in an objective manner, except in a few cases where other attributes, such as conciseness or reliability and their respective measures
+                                                                                                                                                            14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+8 of 24                                                                                                                  UNTERKALMSTEINER AND ABDEEN
+
+
+
+TABLE 3             Quality attributes extracted from Usman et al.
+
+    Attribute name                                        Alternative names                                                                 Frequency
+    Applicability                                         Usefulness, effectiveness, usability                                              41
+    Comprehensiveness                                     Completeness, expressiveness, generalizability, universality                      21
+    Reliability                                           Objectivity                                                                       10
+    Usefulness                                            See applicability                                                                 9
+    Orthogonality                                         Mutual exclusiveness                                                              5
+    Conciseness                                           No unnecessary axes, no unnecessary categories                                    3
+    Usability                                             See applicability                                                                 3
+    Completeness                                          See comprehensiveness                                                             3
+    Mutual exclusiveness                                  Orthogonality                                                                     3
+    Robustness                                            Distinguishability                                                                3
+    Extensibility                                         –                                                                                 3
+    Unambiguousness                                       Clarity                                                                           2
+    No unnecessary axes                                   See conciseness                                                                   1
+    Objectivity                                           Reliability                                                                       1
+    granularity                                           See conciseness                                                                   1
+    Expressiveness                                        See comprehensiveness                                                             1
+    Effectiveness                                         See applicability                                                                 1
+    Distinguishability                                    Robustness                                                                        1
+    Explanatory                                           –                                                                                 1
+    Generalizability                                      See comprehensiveness                                                             1
+    No unnecessary categories                             See conciseness                                                                   1
+    Clarity                                               Unambiguousness                                                                   1
+    Universality                                          See comprehensiveness                                                             1
+
+
+
+
+were used a proxy. We argue therefore that for the assessment of a taxonomy's quality, applicability and usefulness are merely placeholders for
+the more essential attributes in our proposed compendium of taxonomy quality attributes, comprehensiveness, robustness, conciseness, extensibility,
+explanatory, mutual exclusiveness and reliability, which we introduce next.
+
+
+
+5      |      T A X O N O M Y Q U A L I T Y A T TR I B U T E S A N D M E A S U R E M E N T S
+
+We formulate taxonomy quality attributes and measurements by utilizing principles from measurement theory, in particular borrowing from
+Fenton and Bieman's (2014) approach to software metrics. We think that these principles, even though formulated in the context of software
+engineering practice, are equally applicable to the evaluation of taxonomies.
+      The entities that can be potentially evaluated are (i) the process of creating the taxonomy, (ii) the products of this process, one of which is the
+taxonomy itself, but also other artefacts as user documentation and (iii) the resources needed to create or to use/operate the taxonomy. We have
+collected and synthesized the quality attributes in Section 4, and define for each four characteristics. The description provides a consolidated defi-
+nition, based on the common definitions we found in the literature. Aliases provides common other names under which the quality attribute might
+be known. We decided to add this characteristic to ease the identification of quality attributes and also make their equivalence relationship
+explicit. The nature of the attribute is either internal or external. An internal attribute can be measured solely by observing the product, while an
+external attribute can only be observed in relation of the product and its behaviour in a certain environment. Finally, the measurement defines con-
+crete means which can be used for the evaluation of the quality attribute. Several measurements we propose draw inspiration from the work we
+reviewed in Section 4 or are based on our experience with analysing textual data and taxonomies. Each measurement is further qualified by its
+nature, perspective, mapping and scale.
+      Similar to an attribute, a measurement can be internal or external. An internal measurement operates on data that stems purely from the
+product itself, while an external measurement operates on data that is collected from observing the behaviour of the product in a particular envi-
+ronment. Therefore, an internal measurement is typically less costly to implement than an external measurement and can be collected even during
+the development of the product (Fenton & Bieman, 2014). This dichotomy of internal/external attributes and measurements opens the interesting
+question on whether an external attribute can be evaluated by an internal measurement.
+                                                                                                                                                           14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+UNTERKALMSTEINER AND ABDEEN                                                                                                                      9 of 24
+
+
+      1
+          In Software Engineering, a substantial amount of research has invested in determining whether internal measurements can predict external
+attributes (Fenton & Bieman, 2014). Unfortunately, it is not easy to establish a causal relationship between internal measurements and external
+attributes, and requires extensive empirical experimentation (Fenton & Bieman, 2014).
+      The perspective of a measurement can either be subjective or objective (Fenton & Bieman, 2014). A subjective measurement depends on the
+qualities (knowledge, skill, experience, bias) of the person that measures. Objective measures are more precise, in the sense that repeated measur-
+ing results in the same outcome and do not depend on personal judgement. Nevertheless, subjective measures can be useful as long as their
+imprecision is acknowledged and factor in in the decision process (Fenton & Bieman, 2014).
+      The mapping of an attribute to a measurement can be direct or derived (Fenton & Bieman, 2014). In a direct measurement, no other attri-
+butes are involved, whereas in a derived measurement multiple attributes are combined.
+      The scale of a measurement defines which operations are allowed on the symbols that represent the measure that has been collected from
+empirical observations (Fenton & Bieman, 2014). A commonly used differentiation is the nominal, ordinal, interval, ratio and absolute scale
+(Fenton & Bieman, 2014).
+      Table 4 provides an overview of the attributes and measurements in terms of the just presented measurement principles. For all attributes, except
+for reliability, we have identified internal as well as external measurements. Our paper does not attempt to establish a causal relationship between the
+proposed internal measurements and the corresponding external attributes. Internal measurements can still be useful even if they are only based on intu-
+ition Fenton and Bieman (2014), in particular if the purpose is to provide a relative comparison between two or more products.
+
+
+
+5.1        |       Comprehensiveness
+
+Definition
+      Comprehensiveness is the taxonomy's ability to classify all known objects for the domain it was developed for. The attribute is an external
+quality as it is observed as part of the taxonomy's application.
+      Aliases: collectively exhaustive, exhaustiveness, completeness, generalizability, inclusiveness, expressiveness, universality
+
+
+
+5.1.1          |    Design process quality
+
+In software engineering, the quality of the development process is often associated with the quality of the resulting software product Cugola and
+Ghezzi (1998); Fuggetta (2000). The design process of a taxonomy is also a complex undertaking that, while guidelines exist (Nickerson
+
+
+
+TABLE 4             Taxonomy quality attributes and measurements
+
+  Attribute                                    Measurement
+
+  Name                           Nature        Name                                         Nature         Perspective        Mapping        Scale
+  Comprehensiveness              External      Design process quality                       Internal       Subjective         Direct         Nominal
+                                               Count of unclassified objects                External       Subjective         Direct         Absolute
+  Robustness                     External      Count of taxonomy constructs                 Internal       Objective          Direct         Absolute
+                                               Semantic proximity and distance              Internal       Objective          Derived        Ratio
+                                               Count of misclassified objects               External       Subjective         Direct         Absolute
+  Conciseness                    External      Human memory heuristic                       Internal       Objective          Direct         Absolute
+                                               Amount and depth of constructs               Internal       Objective          Derived        Ratio
+                                               Count of unused constructs                   External       Subjective         Direct         Absolute
+  Extensibility                  Internal      Documented extension points                  Internal       Subjective         Direct         Nominal
+                                               Rate of change                               Internal       Objective          Derived        Ratio
+  Explanatory                    External      Location support                             Internal       Subjective         Direct         Nominal
+                                               Orientation efficiency and effectiveness     External       Objective          Derived        Ratio
+  Mutual exclusiveness           External      Classification constraint                    Internal       Subjective         Direct         Nominal
+                                               Ambiguous objects                            External       Objective          Derived        Ratio
+  Reliability                    External      Inter-rater reliability                      External       Objective          Derived        Ratio
+                                               Intra-rater reliability                      External       Objective          Derived        Ratio
+                                                                                                                                                           14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+10 of 24                                                                                                              UNTERKALMSTEINER AND ABDEEN
+
+
+
+et al., 2013; Usman et al., 2017), is difficult to assess without having taken part in the process. Nevertheless, the documentation that accompanies
+a taxonomy might contain pieces of evidence on the quality of the process, and therefore on the comprehensiveness of the taxonomy:
+
+
+• The data sources that were considered when identifying dimensions, categories and characteristics of the taxonomy. These sources may
+   include standards, scientific literature or even a sample of the to be classified objects. A higher diversity in data sources may indicate higher
+   comprehensiveness. Question: Does the taxonomy originate from a diverse set of data sources?
+• The diversity of the people or organizations involved in the creation of the taxonomy. A higher diversity in cultural and educational background
+   may indicate higher taxonomy comprehensiveness. Question: Do the taxonomy creators have a diverse cultural and educational background?
+• The creators of the taxonomy might employ different means to analyse the data sources. Different data analysis approaches leading to the
+   same outcome (i.e. taxonomy) indicate high comprehensiveness. Question: Were diverse data analysis methods used to create the taxonomy?
+• The independent evaluation by external experts provides a check against biases and limitations in culture and education of the taxonomy crea-
+   tors. Question: Has the taxonomy been evaluated by external experts?
+
+
+      Each of the above questions can be answered with a yes/no answer and are therefore a direct measure on a nominal scale. We do not count
+positive and negative answers (hence nominal scale) as the list can likely be arbitrarily reduced or extended, that is there is no ‘true’ number of
+questions that is correct. We classified the measurement as subjective since the fidelity of the answers depends on the evaluators ability to iden-
+tify and interpret information pertaining to the questions. The measure is internal as it is based on observation of the taxonomy's accompanying
+documentation and not its behaviour.
+
+
+
+5.1.2        |    Count of unclassified objects
+
+When the taxonomy is applied, for its intended purpose and within scope, one can count the objects that could not be classified. This measure
+provides evidence for the lack of comprehensiveness of a taxonomy, and is an external and direct measure. It is also subjective since it depends
+on the users ability to correctly apply the taxonomy. The scale is absolute since we are counting objects and have a natural zero point, that is the
+empty set of no unclassified objects. Any object that cannot be classified can then in turn be analysed in order to extend the taxonomy.
+
+
+
+5.2      |       Robustness
+
+Definition
+      Robustness is the taxonomy's ability to differentiate objects of interest. This ability is determined by the degree to which a taxonomy's cate-
+gories and characteristics represent distinct concepts (orthogonality). Furthermore, the more closely related the characteristics in a category are
+(cohesiveness), the easier it is to classify an object. This definition is aligned with Ralph's (2019) first criterion for a good taxonomy, that is that
+the classification structure enables the distinction between instances. The attribute is an external quality as it is observed as part of the
+taxonomy's application.
+      Aliases: distinctiveness, distinguishability
+
+
+
+5.2.1        |    Count of taxonomy constructs
+
+Nickerson et al. (2013) suggest to measure robustness by counting the number of dimensions, categories and characteristics of a taxonomy, which
+is an internal, objective, direct measure on the absolute scale. They argue that a small number may not adequately be able to differentiate
+between objects of interest. By proposing this measurement, Nickerson et al. (2013) introduce thereby a trade-off between robustness and con-
+ciseness. Conciseness, which can also be measured by counting the number of dimensions, categories and characteristics of a taxonomy, would
+decrease when robustness increases.
+
+
+
+5.2.2        |    Semantic proximity and distance of taxonomy constructs
+
+In order to avoid this trade-off, we propose an alternative measurement for taxonomy robustness. Instead of counting taxonomy constructs, we
+analyse the orthogonality and cohesiveness of the taxonomy's content. A cohesive category contains characteristics that are in semantic proxim-
+ity, while orthogonal categories contain characteristics that are in semantic distance, that is not related to each other. We use word embeddings
+                                                                                                                                                           14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+UNTERKALMSTEINER AND ABDEEN                                                                                                                     11 of 24
+
+
+
+(Mikolov et al., 2013) to model semantic similarity of characteristics, based on their distributional properties that we have learned from a large text
+corpus.2 We illustrate the overall idea in Figure 2 and provide an intuition of the algorithm. First we identify all groups of leaf nodes in the taxon-
+omy tree, indicated as G1, G2 and G3 in Figure 2. For each group, we determine all possible pairs and calculate the pairs' similarity, that is G1:
+simðABÞ, G2: N/A, G3: simðDEÞ, simðDF Þ, simðEFÞ. Each group (except G2, since it contains no pairs) contains a pair of characteristics with the
+smallest similarity, determining the cohesiveness of the group. For G1, this is trivial since there is only one pair (AB). For G3 it is
+minimumðsimðDEÞ, simðEFÞ, simðDF ÞÞ. In order to quantify the orthogonality of a group, we introduce the concept of an intruder characteristic. For
+each characteristic in a group, we calculate their similarity with every other characteristic outside that group. If that similarity is higher than the
+minimum pairwise similarity calculated earlier, we increase the intruder counter for that group by one. We aggregate the occurrence of intruder
+characteristics in the overall taxonomy as follows:
+
+                                                                                             
+                                                                        P
+                                                                      ngroups
+                                                                            1  n  nnicn
+                                                                                 gc ð ac  gc Þ
+                                                                       i¼1
+                                                            RðT Þ ¼                               ,                                                 ð1Þ
+                                                                                ngroups
+
+
+where nic is the number of intruder characteristics, ngc is the number of group characteristics and nac is the number of all characteristics in the tax-
+onomy. The range for robustness is ð0…1 where 1 signifies that no intruder characteristics were found. The measure is internal and objective, as
+well as derived as we construct it from measuring similarity of taxonomy constructs and introduce the concept of intruder characteristics
+(an abstraction that does not exist, as such, in the taxonomy). Furthermore, the measure is on a ratio scale as we essentially count properties
+(intruder characteristics) but scale the count in Equation (1) to make the results comparable between different taxonomies.
+
+
+
+5.2.3        |    Count of misclassified objects
+
+When the taxonomy is applied, for its intended purpose and within scope, one can count the misclassified objects. If two or more objects are clas-
+sified in the same category, even though they do not share characteristics that justify such a classification, the taxonomy is not robust. The mea-
+sure is external, direct, subjective (since it depends on the users ability to apply the taxonomy) and on an absolute scale.
+
+
+
+5.3      |       Conciseness
+
+Definition
+      Conciseness is the taxonomy's ability to classify objects of interest with the least possible amount of dimensions, categories and characteris-
+tics. The attribute is an external quality as it is observed as part of the taxonomy's application.
+
+
+
+
+                                                                         C
+                                                                  G2
+
+                                             A sim(A,B) B
+                                           G1
+
+                                                                          D                 E                    F
+                                                                                sim(D,E)              sim(E,F)
+
+                                                                      G3                   sim(D,F)
+
+
+
+FIGURE 2           Robustness example
+                                                                                                                                                             14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+12 of 24                                                                                                                       UNTERKALMSTEINER AND ABDEEN
+
+
+
+      Aliases: parsimoniousness, simplicity, no unnecessary dimensions/categories, feasibility
+
+
+
+5.3.1        |     Human memory heuristic
+
+The human working memory is limited to hold a few items at a time (Miller, 1956). We can construct a measure that is based on the number of
+taxonomy constructs a user needs to hold in memory to perform the classification task. At every decision point, we count the number of items
+the user needs to keep in memory and increment the counter Mt if the threshold t was surpassed. The decision points are the following:
+
+
+• Choice of dimension.
+• Choice of category at level ½1…n  1.
+• Choice of characteristic at level n.
+
+
+      The higher Mt , the less concise is the taxonomy. The measure is internal, objective, direct and on an absolute scale. The application of this
+measure is only meaningful if the taxonomy is used by humans since computational devices, which may use taxonomies, for example for informa-
+tion retrieval purposes, are not limited to such a small amount of memory slots.
+
+
+
+5.3.2        |     Amount and depth of constructs
+
+The measurement based on human memory assumes that decisions are made locally and one after the other. This is likely a too simplistic view
+how taxonomy users make classification decisions. Assuming that decisions can be faulty, the user needs to backtrack the taxonomy tree while
+keeping the evidence for the wrong decision in memory and find a better choice. The measurement that we describe next assumes that wrong
+decisions and backtracking are the norm rather the exception. Prat et al. (2015) propose the following measure for taxonomy conciseness:
+
+                                                                                           1
+                                                    C ðT Þ ¼                                                            !:                           ð2Þ
+                                                                         cat
+                                                                        nP                     P
+                                                                                               nchar
+                                                               1 þ ln              1
+                                                                                dðCati Þ   þ                1
+                                                                                                         dðCharj Þ
+                                                                                                                     1
+                                                                        i¼1                    j¼1
+
+
+
+
+The measurement depends on the number of categories (ncat) and characteristics (ncharÞ as well as their depth d, and is hence a derived measure.
+The intuition behind considering depth as an influencing factor is that adding a category or characteristic at a lower depth (closer to the root)
+reduces conciseness more than adding a category or characteristic at a higher depth. The range for conciseness is ð0…1 where the simplest possi-
+ble taxonomy (1 category and 2 characteristics) evaluates to CðT Þ ¼ 1. The measure is internal, objective and on a ratio scale (there is a natural
+zero, even though it can only be approached with an infinite depth of categories and characteristics).
+
+
+
+5.3.3        |     Count of unused constructs
+
+When the taxonomy is applied, for its intended purpose and within scope, one can count the categories and characteristics that are not used. A
+meaningful measurement is however only possible if a representative sample of the object population is drawn and classified. Defining such a
+sample is challenging. One could randomly sample and classify objects, and plot the frequency of newly used categories or characteristics. One
+would expect that with the increase of classified objects, fewer never used categories and characteristics are identified. When this level of satura-
+tion is reached, we can count the unused constructs. This measurement is external, direct, subjective (since it depends on the users ability to apply
+the taxonomy) and on an absolute scale.
+
+
+
+5.4      |       Extensibility
+
+Definition
+      Extensibility is the taxonomy's ability to allow for changes in its structure, that is adding, modifying or deleting dimensions, categories or char-
+acteristics. The attribute is internal as it can be observed from the taxonomy structure.
+      Aliases: Modifiability
+                                                                                                                                                            14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+UNTERKALMSTEINER AND ABDEEN                                                                                                                      13 of 24
+
+
+
+5.4.1        |    Documented extension points
+
+The documentation that accompanies a taxonomy might contain a change process which describes how the taxonomy can be extended. We can
+compare taxonomies' extensibility based on:
+
+
+• whether the change process covers the following constructs: dimensions, categories, characteristics
+• whether the change process covers the following change types: addition, modification, deletion
+• who has the mandate to change the taxonomy
+• how the taxonomy can be customized for use in a particular context
+
+
+      When extracting information on the above items from the documentation it is necessary to distinguish between the case where there is
+indeed no change process foreseen and a lack of information on the change process. Since the ability to identify documentation and extract infor-
+mation depends on the abilities of the evaluator, the measure is subjective. Furthermore, it is internal, direct and on a nominal scale.
+
+
+
+5.4.2        |    Rate of change
+
+An additional indicator of a taxonomy's extensibility is the rate how often it changes. Note however that this internal measurement alone can be
+misleading as mature taxonomies are likely less often changed, that is are stable, as compared with newly created taxonomies. We define rate of
+change as:
+
+                                                                                 n
+                                                             RoCnow ¼                           ,                                                    ð3Þ
+                                                                        tnow  tinitial_release
+
+
+where n is the number of changes (which can be either the actual changes if they are published, or the number of releases of the taxonomy), and
+tnow  tinitial_release is the number of days between the initial release of the taxonomy and now. The range for rate of change is (0…1]. A higher value
+signifies that the taxonomy has changed more frequently, indicating extensibility but also lower stability. The measurement is objective, derived
+(since it depends on the number of releases and the times of releases) and on a ratio scale.
+
+
+
+5.5      |       Explanatory
+
+Definition
+      A taxonomy is explanatory if it enables the user to locate an object in the taxonomy based on its characteristics, or to deduce from the loca-
+tion of an object what characteristics it has. This definition is aligned with Ralph's (2019) second criterion for a good taxonomy, that is that rele-
+vant properties of an instance can be inferred from class membership. The attribute is an external quality as it is observed as part of the
+taxonomy's application.
+      Aliases: None
+
+
+
+5.5.1        |    Location support
+
+This is a difficult to evaluate attribute since, while it is relevant for the usability of the taxonomy, the definition does not provide many indications
+how the location support can be realized. We use therefore two examples from taxonomies we have reviewed and formulate questions that can
+be extended to a longer list when such examples appear in future work.
+
+
+1. Has the taxonomy any other structuring elements besides dimensions? Püschel et al. (2016) cluster the dimensions in their taxonomy into layers,
+   claiming that this increases the taxonomy's explanatory strength.
+2. Does the taxonomy provide any support for choosing a particular dimension or category? Strode (2016) formulates questions as classification deci-
+   sion rules that support the taxonomy user in their choice.
+
+
+      We classified the measurement as subjective as the fidelity of the answers depends on the evaluators ability to identify the information. Fur-
+thermore, the measure is internal, direct and on a nominal scale.
+                                                                                                                                                             14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+14 of 24                                                                                                                UNTERKALMSTEINER AND ABDEEN
+
+
+
+5.5.2        |     Orientation efficiency and effectiveness
+
+With these external measurements, we can assess how efficient (in terms of decision timeliness) and effective (in terms of decision correctness)
+the taxonomy is when a user needs to determine the location of an object in the taxonomy. The measurements require a controlled environment
+in which such decisions can be observed, recorded and analysed. For example, an experiment could be set up in which the participants have two
+tasks: (1) inspect an object an determine its location (dimensions, categories) based on its characteristics, and (2) be given a dimension, category
+and object, and deduce the objects characteristics. For both tasks, we could measure the time used and the number of correct decisions, normal-
+ized by the size of the taxonomy. Assuming there exists a correct answer for the decisions, the measurements are objective. The measurements
+are furthermore derived (due to the normalization by taxonomy size) and on a ratio scale.
+
+
+
+5.6      |       Mutual exclusiveness
+
+Definition
+      Mutual exclusiveness is the taxonomy's ability to identify an object uniquely, that is that no object exists in the same dimension under differ-
+ent categories. The attribute is an external quality as it is observed as part of the taxonomy's application.
+      Aliases: Uniqueness, orthogonality
+
+
+
+5.6.1        |     Classification constraint
+
+The documentation that accompanies a taxonomy might contain explicit instructions on how to proceed in the case of a mutual exclusiveness vio-
+lation. For example, the repeated violation of this classification constraint could lead to a taxonomy change request. We can compare taxonomies
+on whether a mutual exclusiveness classification constraint exists or not. This measurement is internal, subjective, direct and on a nominal scale.
+
+
+
+5.6.2        |     Ambiguous objects
+
+If an object is classified in different categories, the classification is ambiguous. The measurements suggested for reliability can be used to assess
+this attribute.
+
+
+
+5.7      |       Reliability
+
+Definition
+      Reliability is the taxonomy's ability to support consistent classification decisions. The attribute is an external quality as it is observed as part
+of the taxonomy's application.
+      Aliases: Understandability, repeatability, unambiguousness, construct validity, consistency, objectivity
+
+
+
+5.7.1        |     Inter-rater reliability
+
+Inter-rater reliability refers to the consistency of how two or more raters classify the same object. This measures whether the classification rules
+are interpreted in the same way by different people and, given the same object, lead to the same classification. There exist different means to
+assess inter-rater reliability (Gwet, 2014), for example Kappa statistics (Cohen, Fleiss), correlation coefficients (Pearson, Kendall, Spearman), intra-
+class correlation coefficient and Krippendorff's alpha. These measures are external, objective, derived and on a ratio scale.
+
+
+
+5.7.2        |     Intra-rater reliability
+
+Intra-rater reliability refers to the consistency of one rater classifying the same or a similar object consistently at different occasions. Again, this
+measures whether the classification rules are interpreted the same way, this time however by the same rater seeing similar objects at different
+times. The same metrics as for inter-reliability can be used.
+                                                                                                                                                            14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+UNTERKALMSTEINER AND ABDEEN                                                                                                                      15 of 24
+
+
+
+6     |       A CO M P A R I S O N OF D O M A I N S P E C I F I C TA X O N O M I E S
+
+In order to evaluate the usefulness of the proposed quality attributes and measures, and to illustrate their application, we chose six taxonomies
+from three domains. Our choice is based on our previous experience working with these taxonomies in research projects (construction domain)
+and the availability of two independent taxonomies on the same subject (cyber security and economic activities).
+      To be able to choose a particular taxonomy, one must give either weights or priorities to the quality attributes. In our opinion, it is more intui-
+tive to prioritize quality attributes as the order can be motivated by the particular classification use case in the which taxonomy is applied. We
+argue that for classification, robustness, comprehensiveness and mutual exclusiveness are the most important attributes. These determine how
+useful a taxonomy is for its main purpose. However, depending on whether the taxonomy is used by humans or by an automated classifier, con-
+ciseness and explanatory power could be equally important. A human classifier probably finds a concise and explanatory taxonomy more useful.
+An automated classifier is less likely dependent on those attributes. Finally, for the purpose of a classification task, extensibility seems to be the
+least relevant, except if the classification is expected to require modifications in the taxonomy. A formal alternative or complement to prioritiza-
+tion can be the Goal-Question-Metric paradigm (Basili et al., 1994; Fenton & Bieman, 2014) that would allow evaluators to choose metrics based
+on the goals formulated for taxonomy application.
+      In this evaluation, we assume the classification task is to be automated. Hence, we prioritize the quality attributes as follows: Robustness >
+Comprehensiveness > Mutual exclusiveness > Conciseness > Explanatory > Extensibility. In the remainder of this section, we illustrate the applica-
+tion and show the usefulness of the proposed quality attributes to choose between two alternative taxonomies. We order the discussion of qual-
+ity attributes according to the priority we defined here, and end each domain example with a motivated decision.
+      Table 5 provides a summary of the evaluation result. Please note that the entries for subjective measurements (comprehensiveness, extensi-
+bility, explanatory and mutual exclusiveness) are based on data extracted from the documentation of the taxonomies. For example, the answer to
+the question ‘Do the taxonomy creators have a diverse background?’ was answered with ‘yes’ and ‘no’ for Omniclass and Mahaini, respectively.
+This is based on the following data/meta-data:
+
+
+• Uniclass: The OCCS Development Committee acknowledges the contributions of over 100 individuals over the last 5 years, many representing
+    the following organizations, who assisted with the development of OmniClass. A list of organizations can be found online https://www.
+    csiresources.org/standards/omniclass/standards-omniclass-contributors).
+• Mahaini: The paper in which the taxonomy was proposed was written by three authors, two working at the same university.
+
+
+      The data we collected for the remaining taxonomies and questions is available in the supplementary material (Unterkalmsteiner &
+Abdeen, 2021).
+      It is worth to note that we chose only internal measurements for the comparison as implementing the external measures was prohibitively
+expensive, both in terms of effort and in terms of acquiring the necessary domain knowledge to be able to apply the taxonomies. Hence, we could
+not evaluate reliability as we identified no internal measurement for this quality attribute. However, other evaluators might be able to source such
+data as many external measures are simple counts, for example unclassified objects (comprehensiveness), misclassified objects (robustness),
+unused constructs (conciseness), classification differences between classifiers (mutual exclusiveness and reliability). If such data is not available,
+the use of internal measurements might be an acceptable trade-off for comparing taxonomies before use.
+
+
+
+6.1       |    Construction
+
+The main purpose of taxonomies in the construction industry is to organize and exchange project information, cost estimation and in building
+information modelling (Afsari & Eastman, 2016). We are interested in using such taxonomies in order to support engineers tracing requirements
+to downstream artefacts, such as digital construction models. The goal is to enable more efficient, complete and requirements based verification,
+which is often not possible with thousands of requirements and tens of thousands modelled objects. In our previous work
+(Unterkalmsteiner, 2020), we developed a recommendation system that suggested engineers which classes from a classification system are likely
+to be relevant for a particular system requirement in a infrastructure project. We are now interested to compare different classification systems
+and evaluate which one has advantageous characteristics that are desirable when implementing such a text- and hierarchy-based recommender.
+      Both Omniclass (North America) and Uniclass (UK) have seen widespread adoption in industry (Afsari & Eastman, 2016). Table 5 summarizes
+the evaluation and we discuss each quality attribute next.
+      Robustness. According to our evaluation, Omniclass has a higher robustness (RðT Þ ¼ 0:79) than Uniclass (RðT Þ ¼ 0:63). This is remarkable since
+Omniclass has also a higher number of categories and characteristics than Uniclass. This indicates, at least if we assume that our measure is a good
+representation of robustness, that robustness does not have to be necessarily traded-off with conciseness. Furthermore, this indicates that the
+content in Omniclass is more cohesive and orthogonal than the content in Uniclass.
+                                                                                                                                                                 14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+16 of 24                                                                                                                          UNTERKALMSTEINER AND ABDEEN
+
+
+
+TABLE 5           Comparison of domain specific taxonomies
+
+                                                                        Construction                         Cyber security             Economic activities
+
+  Quality attribute         Measurement                                 Uniclass         Omniclass           EUCT       Mahaini         NAICS          NACE
+  Comprehensiveness         Does the taxonomy originate from a          Yes              Yes                 Yes        Yes             Yes            No data
+                             diverse set of data sources?
+                            Do the taxonomy creators have a             Yes              Yes                 No         No              Yes            Yes
+                             diverse background?
+                            Were diverse data analysis methods          No data          No data             No         No              No data        No data
+                             used to create the taxonomy?
+                            Has the taxonomy been evaluated             Yes              Yes                 Yes        No              Yes            Yes
+                              by external experts?
+  Robustness                R ðT Þ                                      0.63             0.79                0.31       0.57            0.81           0.77
+  Conciseness               Dimensions                                  12               11                  3          1               1              1
+                            Categories                                  1827             4084                18         425             613            244
+                            Characteristics                             12,501           14,569              188        1529            1056           615
+                            Maximum depth                               5                8                   3          10              6              5
+                            C ðT Þ                                      0.11             0.11                0.19       0.14            0.15           0.16
+  Extensibility             Change process covers the following         No data          ca, ch              No data    No data         No data        No data
+                              constructs
+                            Change process covers the following         No data          a, m                No data    No data         No data        a
+                              change types
+                            Mandate to change the taxonomy              Owners/ext       Owners/ext          No data    Owners/ext      Owners/ext     Owners
+                            Customization of the taxonomy               No data          No data             No data    No data         No data        No data
+                            RoC20210504                               0.01079          0.00018             0.00066    0               0.00046        0.00016
+  Explanatory               Structuring elements besides                No data          No data             No data    No data         No data        No data
+                              dimensions?
+                            Support for choosing dimensions or          di               di ca               di ca      ca              di ca          di ca
+                              categories?
+  Mutual exclusiveness      Classification constraint                   No data          No data             No data    No data         Yes            Yes
+  Reliability               We did not evaluate this attributes since it requires the application of the taxonomy.
+
+Abbreviations: a, addition; ca, category; ch, characteristic; d, deletion; di, dimension; m, modification.
+
+
+    Our analysis also identifies the leaf node groups that exhibit the lowest robustness, that is are not cohesive and orthogonal (see our
+definition in Section 5.2.2). Omniclass has 2056 leaf node groups that we analysed. Table 6(a) shows the top and bottom five groups.
+The first number in the group column (21, 22, 23, 13, 49 and 36) indicates the dimension from which the leaf node group originates.
+Looking at the results, dimensions 21 and 22 seem to be more robust than, for example, dimension 13. Indeed, a more detailed analysis
+shows that the count of leaf node groups in the bottom-third is highest in dimension 13 (77%), followed by 34 (71%) and 49 (65%) (see
+Table 6b).
+    Comprehensiveness. Both taxonomies are very similar in terms of comprehensiveness. They origin from previous, more specialized taxonomies and
+draw from ISO 12006-2 ‘Organization of information about construction works’ (Afsari & Eastman, 2016). While both taxonomies were developed by
+committees, they received input from users on draft publications (Construction Specifications Institute, 2021; Gelder, 2015). Hence we can argue that
+the taxonomy developers have a diverse background. We did not find any information on whether diverse analysis methods were used in taxonomy
+construction. Finally, both taxonomies seem to foresee an external review process by experts. In Omniclass, the dimensions are individually approved as
+National Standards (Institute, 2019) and Uniclass is open for comments and suggestions from users (Gelder, 2015).
+    Mutual exclusiveness. We did not find any information in the taxonomy descriptions whether mutual exclusiveness is enforced.
+    Conciseness. Omniclass and Uniclass exhibit the same conciseness (CðT Þ ¼ 0:11), even though they differ in number of dimensions (11 vs. 12),
+categories (4084 vs. 1827) and characteristics (14,569 vs. 12,501). Since the proposed conciseness measure takes the depth of categories and
+characteristics into account, the higher number of characteristics in Omniclass is compensated by the broader tree, that is Omniclass has more
+categories than Uniclass.
+    Explanatory. Omniclass provides descriptions for each dimension and category in their user guidelines (Institute, 2019). Uniclass, on the other
+hand, provides only a brief explanation of dimensions (NBS, 2021b). While the descriptions are useful, they provide little direct support for classi-
+fication since both taxonomies have a high number of categories, making it rather impossible for a human user to benefit from them. On the other
+                                                                                                                                                        14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+UNTERKALMSTEINER AND ABDEEN                                                                                                                  17 of 24
+
+
+
+TABLE 6          Omniclass robustness analysis
+
+  (a) Robustness results of top and bottom five leaf node groups in Omniclass
+
+  Group                                            # nodes                          # outside nodes                            Outside proportion
+  21-01 20 10                                          3                                    0                                  0.0
+  22-02 51 33                                          3                                    0                                  0.0
+  22-03 01 30                                          4                                    0                                  0.0
+  22-03 01 40                                          4                                    0                                  0.0
+  22-03 21 21                                          3                                    0                                  0.0
+  …                                                …                                …                                          …
+  23-13 23 11 13                                       8                             93,411                                    0.978
+  13-63 13                                         10                               117,023                                    0.980
+  49-91 11                                         31                               362,153                                    0.980
+  13-51 61                                         34                               397,121                                    0.980
+  36-51 73 11 13 11                                    9                            105,349                                    0.980
+
+  (b) Robustness analysis
+
+  Dimension                                      Count                             Bottom-third count                                  Percentage
+  13                                              78                                 60                                                77
+  34                                              14                                 10                                                71
+  49                                              99                                 64                                                65
+  41                                              26                                 16                                                62
+  21                                              89                                 46                                                52
+  36                                              81                                 38                                                47
+  12                                              22                                 10                                                45
+  11                                              91                                 37                                                41
+  33                                              30                                    9                                              30
+  23                                             742                               194                                                 26
+  22                                             784                               203                                                 26
+
+
+
+
+hand, the additional information in the descriptions can be used for text mining and analysis, which could be beneficial for applications where the
+taxonomies are used to create decisions support for engineers.
+      Extensibility. We could not find any information about the change process or customization possibilities for Uniclass. Omniclass allows to
+modify and add both categories and characteristics and describe the process in their user guideline (Institute, 2019). Changes to the taxonomies
+are possible by the owners which allow external input from users (Institute, 2019; NBS, 2021a). Finally, the rate of change indicates that modifica-
+tions are done more frequently in UniClass.
+      Decision
+      Based on the robustness score, Omniclass should be chosen over Uniclass. While there is little difference in comprehensiveness, mutual
+exclusiveness and conciseness between the two, Omniclass is also preferable w.r.t. explanatory power as it provides also category descriptions in
+addition to dimension descriptions. Looking at particular dimensions in Omniclass, we observe that there is a varying degree of robustness. It
+would likely be beneficial (in terms of recommender accuracy) to exclude dimensions with the highest percentage of low robustness leaf node
+groups (see Table 6b), if they are not relevant for the particular use case.
+
+
+
+6.2     |    Cyber security
+
+We compare two diverse taxonomies for cyber security. The European Cybersecurity Taxonomy (EUCT) has the goal of aligning cyber security
+terminologies and definitions to facilitate the categorization of cyber security competences (Nai Fovino et al., 2019). The taxonomy was devel-
+oped following the five steps of (1) defining the subject scope, (2) identifying data sources, (3) collecting terms and concepts, (4) clustering con-
+cepts and finally (5) conciliating content and structure of the taxonomy. This resulted in a taxonomy with three dimensions, 18 categories and
+188 characteristics.
+                                                                                                                                                             14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+18 of 24                                                                                                                       UNTERKALMSTEINER AND ABDEEN
+
+
+
+      Mahaini et al. (2019) present and illustrate a different taxonomy development approach (hereafter referred to as Mahaini). They suggest a co-
+development process in which human experts are supported by natural language processing and information retrieval tools, generating a taxon-
+omy from relevant textual documents.
+      Both EUCT and Mahaini have defined use cases for their taxonomies. EUCT is used to classify cyber security competencies of organizations
+in the EU while Mahaini suggests that the taxonomy can be used to classify cyber security related discussions in online social networks or other
+textual sources. Table 5 summarizes the evaluation of both taxonomies.
+      Robustness. Mahaini (RðT Þ ¼ 0:57) has a higher robustness than EUCT (RðT Þ ¼ 0:31). In this example, the intuition by Nickerson et al. (2013)
+that a taxonomy with more categories and characteristics is also more robust, correlates with our robustness measurement. Looking at the leaf
+node groups in EUCT that exhibit low robustness, we find that two dimensions are only two levels deep, and are, by their nature, not very cohe-
+sive. Table 7 shows the characteristics of these two dimensions, which are, while related through the grouping of the dimension, quite diverse in
+their content. One could also argue that technologies and use cases should be in two separate dimensions.
+      Comprehensiveness. Looking at the measurements we defined, EUCT seems to be more comprehensive than Mahaini. Both taxonomies draw
+from various data sources for their development. We looked up the profiles of the authors that published the taxonomies. While Mahaini was
+developed by three authors, the two first authors worked at the same university. EUCT was developed by seven authors, combining experience
+from different universities and activities in the European commission. In both cases, no expertise from industry or from other organizations spe-
+cialized in cyber security was directly involved in the development of the taxonomy. While Mahaini propose a new taxonomy development
+method, it was, as also in EUCT, the only method they applied. Finally, EUCT's first draft has been reviewed by project partners including compa-
+nies and universities. Such a review has not been reported for Mahaini.
+      Mutual exclusiveness. We did not find any information in the taxonomy descriptions whether mutual exclusiveness is enforced.
+      Conciseness. EUCT (CðT Þ ¼ 0:19) has a higher conciseness than Mahaini (CðT Þ ¼ 0:14). Mahaini's higher number of characteristics (1529
+vs. 188) and depth (10 vs. 3) might be attributed to the fact that it was developed with the purpose of using it for automated classification, while
+EUCT is applied by human classifiers.
+      Explanatory. EUCT provides descriptions for each dimension and category (Nai Fovino et al., 2019). Mahaini provides descriptions of the top-
+level categories of the taxonomy (Mahaini et al., 2019). There are no further aids for the explanatory power of the taxonomies.
+      Extensibility. While neither EUCT nor Mahaini define a change process, EUCT acknowledges that defining a taxonomy in this domain is a mov-
+ing target and needs to be open for modifications (Nai Fovino et al., 2019). Mahaini was developed as an illustration for a particular taxonomy
+development approach. The authors welcome suggestions from the community, do however not focus on how the taxonomy can be modified in
+the future (Mahaini et al., 2019).
+      Decision
+      Based on the robustness score, Mahaini should be chosen over EUCT, even if comprehensiveness is favourable in EUCT. The robustness anal-
+ysis of EUCT pinpoints a potential critical issue with the classification system: the dimensions ‘Sectors’ and ‘Technologies and Use Cases’ con-
+tains concepts that are not cohesive (see Table 7). If EUCT must be used for classification, one might consider excluding those dimensions.
+
+
+
+6.3      |   Economic activities
+
+The North American Industry Classification System (NAICS) and the European Classification of Economic Activities (NACE3) are a fundamental
+tool to produce statistics on economic activities on the national, European and world-wide level. Both taxonomies aim to provide a comprehen-
+sive system with mutually exclusive categories (European Commission, 2008; of the President Office of Management and Budget, 2017).
+      Use cases of these taxonomies for software engineering practitioners are likely related to the automated classification of data, for example,
+of streams of information that were originally not intended to be used for statistical analysis. Table 5 summarizes the evaluation of both
+taxonomies.
+
+
+
+TABLE 7          Examples with low robustness in EUCT
+
+                                                                                                                                   # outside   Outside
+  Dimension            Characteristics                                                                                             nodes       proportion
+  Sectors              Audiovisual and media, Chemical, Defence, Digital Services and Platforms, Energy, Financial, Food           2517        0.970
+                         and drink, Government, Health, Manufacturing and Supply Chain, Nuclear, Safety and Security,
+                         […]
+  Technologies         Artificial intelligence, Big Data, Blockchain and Distributed Ledger Technology (DLT), Cloud, Edge          3752        0.989
+    and use cases        and Virtualisation, Critical Infrastructure Protection (CIP), Protection of public spaces, Disaster
+                         resilience and crisis management, […]
+                                                                                                                                                          14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+UNTERKALMSTEINER AND ABDEEN                                                                                                                    19 of 24
+
+
+
+TABLE 8          Examples of high and low robustness in NAICS
+
+                                                                                                                           # outside   Outside
+    Category               Characteristics                                                                                 nodes       proportion
+    Electric power         Hydroelectric Power Generation, Fossil Fuel Electric Power, Generation, Nuclear Electric        0           0
+      generation            Power Generation, Solar Electric Power Generation, Wind Electric Power Generation, […]
+    Nonferrous metal       Nonferrous Metal Die-Casting Foundries, Aluminium Foundries (except Die-Casting), Other         0           0
+     foundries              Nonferrous Metal Foundries (except Die-Casting)
+    Other insurance        Claims Adjusting, Third Party Administration of Insurance and Pension Funds, All Other          881         0.454
+      related activities     Insurance Related Activities
+    Other personal         Pet Care (except Veterinary) Services, Photofinishing, Parking Lots and Garages, Parking Lots   1335        0.688
+      services               and Garages, […]
+
+
+
+
+      Robustness. We observe a similar robustness between NAICS (RðT Þ ¼ 0:81) and NACE (RðT Þ ¼ 0:77) that is higher than in the previously stud-
+ied taxonomies (except for Omniclass). Table 8 exemplifies four leaf group nodes from NAICS that exhibit high (no outside nodes) and low robust-
+ness (many outside nodes). Comparing the categories, one can observe that semantically related characteristics form cohesive groups, while
+‘catch-all’ categories (‘Other…’) seem to contain less cohesive characteristics.
+      Comprehensiveness. Both taxonomies are very similar in terms of comprehensiveness, and are, based on our criteria, to a large degree compre-
+hensive. We could not find information about the data sources that were used to create NACE in the documentation of the taxonomy (European
+Commission, 2008). NAICS was developed with input from Mexico, Canada and the United States. Both taxonomies were reviewed by external
+committees.
+      Mutual exclusiveness. Since businesses may engage in several activities, both taxonomies describe how to determine the main economic activ-
+ities of a business in order to achieve a unique classification.
+      Conciseness. NACE (CðT Þ ¼ 0:16) and NAICS (CðT Þ ¼ 0:15) have a comparable conciseness whereby the simpler taxonomy seems also to
+exhibit lower robustness.
+      Explanatory. Both taxonomies are accompanied with rich descriptions of dimensions and categories. NAICS provides a brief description on
+how to determine an businesses' industry classification (of the President Office of Management and Budget, 2017) whereas NACE dedicates a
+whole chapter on classification rules (European Commission, 2008).
+      Extensibility. We were not able to find information about the change process in both taxonomies. NAICS is reviewed every 5 years to reflect
+changes in the economy and change proposals from external interested parties are accepted (of the President Office of Management and
+Budget, 2017). NACE has left gaps in the numerical coding system where they foresaw likely additions in the future and can be customized for
+particular national requirements (European Commission, 2008) (even though we did not find information which changes are possible). We observe
+a higher RoC with NAICS, which has seen five releases since 1997 (every 5 years), while NACE saw four releases since 1970.
+      Decision
+      Based on the robustness score, NAICS should be chosen over NACE, even though the difference between the two taxonomies is less pro-
+nounced than in the previous examples. Looking at the categories with a high number of outside nodes (see Table 8), one might consider to
+exclude ‘catch-all’ categories that contain ‘other’ concepts from recommender training.
+
+
+
+7      |    DISCUSSION
+
+In this section, we discuss the main observations we made evaluating the six taxonomies, the lessons learned from applying the measurements,
+and their limitations.
+      To understand the objective internal measurement results of robustness better, we analysed those parts of the taxonomies that were scored
+with low robustness. For example, looking at Omniclass we could identify dimensions that exhibited low robustness and could therefore be dis-
+carded form the inclusion in a recommender system. Another example are the incohesive dimensions in EUCT. The low robustness of EUCT, com-
+pared with Mahaini, was surprising given the dedicated effort put into the taxonomy, while Mahaini is a ‘side-product’ resulting from the
+proposal of a novel taxonomy development approach. We made a similar observation in NAICS categories that exhibited low robustness, named
+‘Other…’, that contained rather unrelated characteristics. Hence, we conclude that the objective internal robustness measurement can provide
+support for locating elements in (large) taxonomies that may result in lower classification performance due to incohesiveness its elements, both
+for human and computational classifiers.
+      We also observe that, generally, robustness is traded off for conciseness. The taxonomies in the construction domain were a surprising excep-
+tion. Taxonomies created by committees or large interest groups (construction and economic activities) tend to be less concise than taxonomies
+                                                                                                                                                         14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+20 of 24                                                                                                            UNTERKALMSTEINER AND ABDEEN
+
+
+
+created by smaller teams (cyber security). However, within the cyber security domain, the larger team created the more concise EUCT. This can
+be explained by the semi-automated method Mahaini was constructed, that led to a much more fine-grained and deeper classification tree (see
+conciseness measurements in Table 5).
+      Overall, we found that by prioritizing the quality attributes based on the (hypothetical) use case of implementing a recommendation system,
+we could make an informed decision on selecting a taxonomy, based on objective criteria. Hence, we found the measurements useful and effi-
+cient, in particular those ones that can be calculated automatically and do not rely on manual data extraction.
+
+
+
+7.1      |   Lessons learned
+
+It was seldom the case that we could find the data for subjective internal measurements directly in the documentation of the taxonomies under a
+clear header. For example, to evaluate comprehensivness, one of the questions is Do the taxonomy creators have a diverse background? To answer
+this question, we had to find the authors of the taxonomy and assess their background (EUCT), or interpret that a list of over 100 companies con-
+tributed to the development of a taxonomy represents a group with diverse background (Omniclass).
+      The extraction of subjective internal measurements depends heavily on the supporting information that accompanies the taxonomy. This
+information is usually found to a larger extend in taxonomies with resources available for documentation, that are in active use (Omniclass,
+Uniclass) or developed by/for governments (NACE, NAICS, EUCT), compared with taxonomies created by research groups (Mahaini). Still, evaluat-
+ing the subjective internal measures is not resource-intensive (if the information can be found). The extraction by a non-expert in the field took a
+median of 3 h per taxonomy. This time varies depending on how well the taxonomy is documented.
+      The implementation of the objective internal measurements requires that the taxonomies are available in a machine-readable format. All tax-
+onomies were published by their owners in such formats (csv, xls, json), except for EUCT which we had to transcribe manually from the published
+report (pdf), and two dimensions from Omniclass which we excluded from the evaluation. The remaining dimensions in Omniclass contained also
+several typos in the coding scheme, leading us to assume that the tables are maintained manually. We used the coding scheme to generate the
+classification tree and had to correct these inconsistencies manually. In NAICS, three categories with the same name were grouped together
+under one code (31–33 Manufacturing, 45–45 Retail Trade, 48–49 Transportation and Warehousing), which is the only exception in the other-
+wise perfect tree structure of the coding scheme. This makes us suspect that machine-readability of the raw data was not a priority for the
+taxonomy's creators.
+      For each taxonomy, we implemented a parser that extracted the information from the source artefacts and created a uniform tree representa-
+tion on which the measurements can be applied. The source code is available in the supplementary material (Unterkalmsteiner & Abdeen, 2021).
+
+
+
+7.2      |   Limitations
+
+In the validity threats to this study (Section 3.1) we discussed how to improve the generalizability of our results. While we are confident that our
+strategy helped to cover a majority of the relevant studies on taxonomy quality from the information systems and software engineering fields, it
+did not mitigate the risk of missing relevant papers outside of these fields. For example, the semantic web community has researched extensively
+the evaluation of ontologies (Gangemi et al., 2006; Hlomani & Stacey, 2014; McDaniel & Storey, 2019; Obrst et al., 2007; Raad & Cruz, 2015).
+None of these works have been cited in the studies that evaluated taxonomy quality and that we reviewed in our study. This is to some extent
+explainable by the more powerful mechanisms for knowledge representation of ontologies compared with taxonomies (Gruninger et al., 2008).
+Taxonomies, in essence, aim to represent hierarchical relationships, while ontologies are able to model more complex relationships
+(Garshol, 2004). Consequently, the evaluation approaches for ontologies differ from those for taxonomies, even though we observe overlaps. For
+example, Gangemi et al. (2006) describe three dimensions of ontology evaluation measures: (1) measures of structural properties of ontologies;
+some of these are also applicable to taxonomies, for example depth of a node, while others make only sense in an ontology due to its graph repre-
+sentation, for example tangledness of a node. (2) Measures of functional properties of ontologies; again, some seem to correspond to quality attri-
+butes in taxonomies, for example the proportion of agreement that experts have on the elements of an ontology is similar to the quality attribute
+of reliability which we described in Section 5.7. (3) Measures of the usability profile of ontologies that define measurements for the practical use
+of ontologies; these measurements describe metadata about an ontology and its elements, such as the ease of access to ontology use instructions.
+To summarize, several but not all aspects of ontology evaluation could be applied also to the evaluation of taxonomy quality in information sys-
+tems and software engineering. There is a clear need and potential of pursuing research that bridges these fields. We proceed now with the dis-
+cussion of limitations of particular measurements proposed in our study.
+      The extraction of subjective internal measurements depends on the availability of information in the documentation accompanying the taxonomy.
+In our summary in Table 5, we marked measurements with ‘no data’ when we could not find the information required to answer our questions. This
+does not mean that the aspect in question does not exist at all, but rather we could not find pertinent information. The answers for comprehensiveness
+                                                                                                                                                                   14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+UNTERKALMSTEINER AND ABDEEN                                                                                                                            21 of 24
+
+
+
+questions seem to be the easiest to extract while extensibility seems to be less documented. Since we did not have any data on the application of the
+different taxonomies, we could not evaluate reliability (Section 5.7) nor evaluate any other external measurement (see Table 4).
+      In order to implement the robustness measure, we created a doc2vec model from the Wikipedia article corpus. We suspect that a domain
+specific corpus for each taxonomy would lead to more accurate results (Nooralahzadeh et al., 2018). Furthermore, our robustness measure does
+not take into consideration faceted taxonomies (e.g. as in Uniclass and Omniclass). In a faceted taxonomy is it possible to assign an object to multi-
+ple dimensions without violating the mutual exclusiveness constraint. Hence, the robustness measurement should consider only categories and
+characteristics within a dimension.
+      We do not suggest any thresholds for the objective internal measurements as we did not correlate those measurements with, for example,
+the perceived usefulness of a taxonomy or show a cause-effect relationship to external quality attributes. The definitions of such thresholds could
+be done in future work. However, we want to emphasize that the main benefit of performing an evaluation with the suggested measurements is
+the relative comparison of either different taxonomies, or iterations of the same taxonomy after it has seen improvements over time. For such
+evaluations, thresholds are not necessary.
+
+
+
+8      |    CONCLUSIONS AND FUTURE WORK
+
+Taxonomies are a fundamental tool to synthesize domain specific knowledge that can be used by humans for classification as well as by com-
+puters to support engineers in solving knowledge intensive problems. Creating high quality taxonomies is therefore of central importance.
+Nickerson et al. (2013) proposed five quality attributes for taxonomies (conciseness, robustness, comprehensiveness, extensibility and explana-
+tory), did however leave concrete measurements how these attributes can be evaluated for future work. In this article, we add two more quality
+attributes (mutual exclusiveness, reliability) to Nickerson et al.'s set and suggest concrete measurements for each of the seven quality attributes.
+We found that evaluating the six taxonomies led to useful insights that can be used to base decisions on which taxonomy to use for a particular
+purpose. To illustrate this, we chose the purpose of creating a recommendation system, prioritizing robustness, comprehensiveness and mutual
+exclusiveness over the other attributes that would likely be more important if the taxonomies were applied by a human user.
+      While the quality attributes originate from the software engineering and information systems literature, they are not domain specific and we
+expect them, based on our experience applying them, to be useful in a wide variety of scenarios. However, we see also the need to adapt, inte-
+grate and use ontology evaluation approaches that originate from the semantic web community.
+      The causal relationship between the internal measurements we propose and the external quality attributes need still to be established empiri-
+cally. As a first step, existing data (unclassified/misclassified objects) could be used to investigate correlations between internal measurements,
+such as semantic proximity and distance of taxonomy constructs, and external quality attributes, such as robustness. Then, in a second step, con-
+trolled experiments could be designed to investigate the causal relationship between internal measurements and external attributes. Such studies
+would be very valuable as external measurements are expensive to collect and therefore often impractical for the goal of choosing between tax-
+onomies in a particular domain.
+
+
+ACKNOWLEDGEMEN TS
+The work in this article was partly funded by projects D-CAT (Trafikverket) and S.E.R.T. (KK-stiftelsen).
+
+
+CONF LICT OF IN TE RE ST
+The authors declare that they have no conflict of interest.
+
+
+DATA AVAI LAB ILITY S TATEMENT
+The data that support the findings of this study are openly available in Zenodo at https://doi.org/10.5281/zenodo.5148475.
+
+
+ENDNOTES
+1
+    The reverse, evaluating an internal attribute with an external measurement, is conceivable but makes little practical sense in the presence of internal mea-
+    surements, given the generally higher cost of collecting external measurements.
+2
+    All English Wikipedia articles.
+3
+    The acronym originates from the French name of the taxonomy: Nomenclature générale des Activités économiques dans les Communautés Européennes.
+
+
+
+RE FE R ENC E S
+Afsari, K., & Eastman, C. M. (2016). A comparison of construction classification systems used for classifying building product models. In 52nd ASC Annual
+    International Conference Proceedings (pp. 1–8). Provo: Associated Schools of Construction (ASC).
+                                                                                                                                                                        14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+22 of 24                                                                                                                        UNTERKALMSTEINER AND ABDEEN
+
+
+
+Aksulu, A., & Wade, M. (2010). A comprehensive review and synthesis of open source research. Journal of the Association for Information Systems, 11(11),
+    576–656.
+Almufareh, M., Abaoud, D., & Moniruzzaman, M. (2018). Taxonomy development for virtual reality (VR) technologies in Healthcare Sector. In International
+    Conference on Design Science Research in Information Systems and Technology (pp. 146–156). Chennai, India: Springer International Publishing.
+Alrige, M., & Chatterjee, S. (2015). Toward a Taxonomy of Wearable Technologies in Healthcare. In International Conference on Design Science Research in
+    Information Systems and Technology (pp. 496–504). Dublin, Ireland: Springer International Publishing.
+Bapna, R., Goes, P., Gupta, A., & Jin, Y. (2004). User heterogeneity and its impact on electronic auction market design: An empirical exploration. MIS Quar-
+    terly, 28(1), 21–43.
+Bärenfänger, R., Drayer, E., Daniluk, D., Otto, B., Vanet, E., Caire, R., … Lisanti, B. (2016). Classifying flexibility types in smart electric distribution grids: A
+    taxonomy. In CIRED Workshop (pp. 1–4). Helsinki: IEEE.
+Basciani, F., Di Rocco, J., Di Ruscio, D., Iovino, L., & Pierantonio, A. (2019). A tool-supported approach for assessing the quality of modeling artifacts. Journal
+    of Computer Languages, 51, 173–192.
+Basciani, F., Rocco, J. d., Ruscio, D. d., Iovino, L., & Pierantonio, A. (2016). A customizable approach for the automated quality assessment of modelling arti-
+    facts. In 10th International Conference on the Quality of Information and Communications Technology (QUATIC) (pp. 88–93). Lisbonne: IEEE.
+Basili, V. R., Caldiera, G., & Rombach, H. D. (1994). The goal question metric approach. Encyclopedia of Software Engineering, 1, 528–532.
+Beevi, F. H. A., Wagner, S., Hallerstede, S., & Pedersen, C. F. (2015). Data quality oriented taxonomy of ambient assisted living systems. In IET International
+    Conference on Technologies for Active and Assisted Living (TechAAL). London, UK: IET.
+Bock, M., & Wiener, M. (2017). Towards a taxonomy of digital business models – Conceptual dimensions and empirical illustrations. In Proceedings of the
+    International Conference on Informtion Systems. Seoul, South Korea: AIS Electronic Library.
+Botha, A., Weiss, M., & Herselman, M. (2018). Towards a taxonomy of mHealth. In International Conference on Advances in Big Data, Computing and Data
+    Communication Systems (pp. 1–9). Durban, South Africa: IEEE.
+Chasin, F., von Hoffen, M., Cramer, M., & Matzner, M. (2018). Peer-to-peer sharing and collaborative consumption platforms: A taxonomy and a reproduc-
+    ible analysis. Information Systems and e-Business Management, 16(2), 293–325.
+Cledou, G., Estevez, E., & Soares Barbosa, L. (2018). A taxonomy for planning and designing smart mobility services. Government Information Quarterly,
+    35(1), 61–76.
+Conboy, K. (2009). Agility from first principles: Reconstructing the concept of agility in information systems development. Information Systems Research,
+    20(3), 329–354.
+Construction Specifications Institute. (2021). Contributors. Retrieved May 12, 2021, from https://www.csiresources.org/standards/omniclass/standards-
+    omniclass-contributors
+Cugola, G., & Ghezzi, C. (1998). Software processes: A retrospective and a path to the future. Software Process: Improvement and Practice, 4(3), 101–123.
+Debreceny, R., Felden, C., Ochocki, B., Piechocki, M., & Piechocki, M. (2009). XBRL for interactive data: Engineering the information value chain (2009th ed.).
+    Springer.
+Diniz, E. H., Siqueira, E. S., Heck, E. V., & Diniz, E. (2019). Taxonomy of digital community currency platforms. Information Technology for Development,
+    25(1), 69–91.
+Dye, J. F., Schatz, I. M., Rosenberg, B. A., & Coleman, S. T. (2000). Constant comparison method: A kaleidoscope of data. The Qualitative Report, 4(1), 1–10.
+European Commission. (2008). NACE Rev. 2 - Statistical classification of economic activities in the European Community. Eurostat.
+Executive Office of the President, Office of Management and Budget (2017). North American industry classification system. The United States Government.
+Fellmann, M., Robert, S., Büttner, S., Mucha, H., & Röcker, C. (2017). Towards a framework for assistance systems to support work processes in smart fac-
+    tories. In International Cross-Domain Conference for Machine Learning and Knowledge Extraction (pp. 59–68). Reggio, Italy.
+Fenton, N., & Bieman, J. (2014). Software metrics: A rigorous and practical approach (3rd ed.). CRC Press.
+Ferrucci, D., Levas, A., Bagchi, S., Gondek, D., & Mueller, E. T. (2013). Watson: Beyond jeopardy! Artificial Intelligence, 199, 93–105.
+Fteimi, N., & Lehner, F. (2018). Analysing and classifying knowledge management publications – A proposed classification scheme. Journal of Knowledge
+    Management, 22(7), 1527–1554.
+Fuggetta, A. (2000). Software process: A roadmap. In Proceedings of the Conference on the Future of Software Engineering (pp. 25–34). Limerick: ACM.
+Gangemi, A., Catenacci, C., Ciaramita, M., & Lehmann, J. (2006). Modelling ontology evaluation and validation. In European Semantic Web Conference
+    (pp. 140–154). Budva: Springer.
+Gao, F., Thiebes, S., & Sunyaev, A. (2018). Rethinking the meaning of cloud computing for health care: A taxonomic perspective and future research direc-
+    tions. Journal of Medical Internet Research, 20(7), e10041.
+Garshol, L. M. (2004). Metadata? Thesauri? Taxonomies? Topic maps! Making sense of it all. Journal of Information Science, 30(4), 378–391. https://doi.org/
+    10.1177/0165551504045856
+Ge, J., & Gretzel, U. (2018). A taxonomy of value co-creation on Weibo – A communication perspective. International Journal of Contemporary Hospitality
+    Management, 30(4), 2075–2092.
+Geiger, D., Rosemann, M., Fielt, E., & Schader, M. (2012). Crowdsourcing information systems - definition typology, and design. In Proceedings of the 33rd
+    International Conference on Information Systems. Atlanta, GA, USA: AIS Electronic Library.
+Gelder, J. (2015). The design and development of a classification system for BIM (Vol. 149, pp. 477–491). WIT Press.
+Gibbs, C., Gretzel, U., & Saltzman, J. (2016). An experience-based taxonomy of branded hotel mobile application features. Information Technology & Tourism,
+    16(2), 175–199.
+Gimpel, H., Rau, D., & Röglinger, M. (2018). Understanding FinTech start-ups – A taxonomy of consumer-oriented service offerings. Electronic Markets,
+    28(3), 245–264.
+Gregor, S. (2006). The nature of theory in information systems. MIS Quarterly, 30(3), 611–642.
+Gruninger, M., Bodenreider, O., Olken, F., Obrst, L., & Yim, P. (2008). Ontology summit 2007–ontology, taxonomy, folksonomy: Understanding the distinc-
+    tions. Applied Ontology, 3(3), 191–200.
+Gwet, K. L. (2014). Handbook of inter-rater reliability: The definitive guide to measuring the extent of agreement among raters (4th ed.). Advanced Analyt-
+    ics, LLC.
+                                                                                                                                                                  14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+UNTERKALMSTEINER AND ABDEEN                                                                                                                           23 of 24
+
+
+
+Herterich, M., Holler, M., Uebernickel, F., & Brenner, W. (2015). Understanding the business value: Towards a taxonomy of industrial use scenarios enabled
+     by cyber-physical systems in the equipment manufacturing industry. In Proceedings Internation Conference on Information Resources Management.
+     Ottawa, Canada: AIS Electronic Library.
+Herzfeldt, A., Hausen, M., Briggs, R. O., & Krcmar, H. (2012). Developin a risk management process and risk taxonomy for medium-sized IT solution pro-
+     viders. In Proceedings European Conference on Information Systems. Barcelona, Spain: AIS Electronic Library.
+Hlomani, H., & Stacey, D. (2014). Approaches, methods, metrics, measures, and subjectivity in ontology evaluation: A survey. Semantic Web Journal, 1(5),
+     1–11.
+Holler, M., Uebernickel, F., & Brenner, W. (2017). Defining archetypes of E-collaboration for product development in the automotive industry. In Proceed-
+     ings European Conference on Information Systems. Guimarães, Portugal: AIS Electronic Library.
+Jarvinen, P. (2000). Research questions guiding selection of an appropriate research method. In Proceedings European Conference on Information Systems.
+     Vienna, Austria: AIS Electronic Library.
+Jöhnk, J., Röglinger, M., Thimmel, M., & Urbach, N. (2017). How to implement agile IT setups: A taxonomy of design options. In Proceedings European Con-
+     ference on Information Systems (pp. 1521–1535). Guimarães, Portugal: AIS Electronic Library.
+Keller, R., & König, C. (2014). A reference model to support risk identification in cloud networks.
+Khosravi, K., & Gueheneuc, Y.-G. (2004). A quality model for design patterns (Vol. 108). German Industry Standard.
+King, W. R., & Sethi, V., Jr. (1999). An empirical assessment of the organization of transnational information systems. Journal of Management Information
+     Systems, 15(4), 7–28.
+Küpper, T., Jung, R., Lehmkuhl, T., & Wieneke, A. (2014). Features for social CRM technology - An organizational perspective. In Proceedings of the 20st
+     Americas Conference on Information Systems (AMCIS 2014) (pp. 1–10). Savannah, GA, USA: AIS Electronic Library.
+Labazova, O., Dehling, T., & Sunyaev, A. (2018). From hype to reality: A taxonomy of Blockchain applications. In Proceedings of the 52nd Hawaii International
+     Conference on System Sciences (HICSS 2019). Wailea, Maui, HI, USA.
+Larsen, K. R. T. (2003). A taxonomy of antecedents of information systems success: Variable analysis studies. Journal of Management Information Systems,
+     20(2), 169–246.
+Li, Y., & Cleland-Huang, J. (2013). Ontology-based trace retrieval. In 2013 7th International Workshop on Traceability in Emerging Forms of Software Engineer-
+     ing (TEFSE) (pp. 30–36). San Francisco, USA: IEEE.
+Mahaini, M. I., Li, S., & Sag  lam, R. B. (2019). Building taxonomies based on human-machine teaming: Cyber security as an example. In Proceedings of the
+     14th International Conference on Availability, Reliability and Security (pp. 1–9). Canterbury, UK: ACM.
+McDaniel, M., & Storey, V. C. (2019). Evaluating domain ontologies: Clarification, classification, and challenges. ACM Computing Surveys (CSUR), 52(4),
+     1–44.
+Mikolov, T., Sutskever, I., Chen, K., Corrado, G., & Dean, J. (2013). Distributed representations of words and phrases and their compositionality. arXiv:
+     1310.4546 [cs, stat]. Retrieved May 3, 2021, from http://arxiv.org/abs/1310.4546.
+Miller, G. A. (1956). The magical number seven, plus or minus two: Some limits on our capacity for processing information. Psychological Review, 63(2),
+     81–97.
+Nai Fovino, I., Neisse, R., Hernandez Ramos, J., Polemi, N., Ruzzante, G., Figwer, M., & Lazari, A. (2019). A proposal for a European cybersecurity taxonomy.
+     (Tech. Rep. No. EUR 29868 EN). Luxembourg: Publications Office of the European Union. Retrieved May 13, 2021, from https://doi.org/10.2760/
+     106002
+NBS. (2021a). Uniclass 2015 - January 2021 update. Retrieved May 12, 2021, from https://www.thenbs.com/knowledge/uniclass-2015-january-2021-
+     update
+NBS. (2021b). What is Uniclass 2015? Retrieved May 13, 2021, from https://www.thenbs.com/knowledge/what-is-uniclass-2015
+Nickerson, R. C., Varshney, U., & Muntermann, J. (2013). A method for taxonomy development and its application in information systems. European Journal
+     of Information Systems, 22(3), 336–359.
+Nooralahzadeh, F., Øvrelid, L., & Lønning, J. T. (2018). Evaluation of domain-specific word embeddings using knowledge resources. In Proceedings of the
+     Eleventh International Conference on Language Resources and Evaluation (LREC 2018). Miyazaki, Japan: European Language Resources Association
+     (ELRA).
+Oberländer, A. M., Röglinger, M., Rosemann, M., & Kees, A. (2018). Conceptualizing business-to-thing interactions – A sociomaterial perspective on the
+     Internet of Things. European Journal of Information Systems, 27(4), 486–502.
+Obrst, L., Ceusters, W., Mani, I., Ray, S., & Smith, B. (2007). The evaluation of ontologies. In Semantic Web (pp. 139–158). Springer.
+Panichella, S., Di Sorbo, A., Guzman, E., Visaggio, C. A., Canfora, G., & Gall, H. C. (2015). How can I improve my app? Classifying user reviews for software
+     maintenance and evolution. In 2015 IEEE International Conference on Software Maintenance and Evolution (ICSME) (pp. 281–290). Bremen, Germany.
+Prat, N., Comyn-Wattiau, I., & Akoka, J. (2015). A taxonomy of evaluation methods for information systems artifacts. Journal of Management Information
+     Systems, 32(3), 229–267.
+Püschel, L., Schlott, H., & Röglinger, M. (2016). What's in a smart thing?: Development of a multi-layer taxonomy. In 37th International Conference on Infor-
+     mation Systems (ICIS). Dublin, Ireland: AIS Electronic Library.
+Raad, J., & Cruz, C. (2015). A survey on ontology evaluation methods. In Proceedings of the International Conference on Knowledge Engineering and Ontology
+     Development, Part of the 7th International Joint Conference on Knowledge Discovery, Knowledge Engineering and Knowledge Management. Lisbonne:
+     SciTePress.
+Ralph, P. (2019). Toward methodological guidelines for process theories and taxonomies in software engineering. IEEE Transactions on Software Engineering,
+     45(7), 712–735.
+Raza, U., Ahmad, W., & Khan, A. (2018). Transformation from manufacturing process taxonomy to repair process taxonomy: A phonetic approach. Journal
+     of Industrial Engineering International, 14(2), 415–428.
+Saavedra, R., Ballejos, L. C., & Ale, M. A. (2013). Software requirements quality evaluation: State of the art and research challenges. (pp. 240–257).
+Schäffer, T., & Stelzer, D. (2017). Assessing tools for coordinating quality of master data in inter-organizational product information sharing. In 13th Inter-
+     nationalen Tagung Wirtschaftsinformatik. St. Gallen, Switzerland.
+Schneider, S., Lansing, J., Gao, F., & Sunyaev, A. (2014). A taxonomic perspective on certification schemes: Development of a taxonomy for cloud service
+     certification criteria. In 2014 47th Hawaii International Conference on System Sciences (pp. 4998–5007). Waikoloa, HI, USA: IEEE.
+                                                                                                                                                                  14680394, 2023, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/exsy.13098, Wiley Online Library on [02/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+24 of 24                                                                                                                   UNTERKALMSTEINER AND ABDEEN
+
+
+
+Seyffarth, T., Kühnel, S., & Sackmann, S. (2017). A taxonomy of compliance processes for business process compliance. In Proceedings International Confer-
+     ence on Business Process Management (pp. 71–87). Barcelona, Spain: Springer International Publishing.
+Siering, M., Clapham, B., Engel, O., & Gomber, P. (2017). A taxonomy of financial market manipulations: Establishing trust and market integrity in the fin-
+     ancialized economy through automated fraud detection. Journal of Information Technology, 32(3), 251–269.
+Snow, N. M., & Reck, J. L. (2016). Developing a government reporting taxonomy. Journal of Information Systems, 30(2), 49–81.
+Stöckli, E., Uebernickel, F., & Brenner, W. (2017). Capturing functional affordances of Enterprise social software. In Proceedings of the 23rd Americas Confer-
+     ence on Information Systems. Boston, MA, USA: AIS Electronic Library.
+Strasser, A. (2017). Delphi method variants in information systems research: Taxonomy development and application. Electronic Journal of Business Research
+     Methods, 15, 120-133.
+Strode, D. E. (2016). A dependency taxonomy for agile software development projects. Information Systems Frontiers, 18(1), 23–46.
+Szopinski, D., Schoormann, T., & Kundisch, D. (2020). Criteria as a prelude for guiding taxonomy evaluation. In Proceedings of the 53rd Hawai'i International
+     Conference on System Sciences (HICSS) (pp. 1–10). Hawaii, USA: ScholarSpace.
+The Construction Specifications Institute, Inc. (2019). OmniClass - A strategy for classifying the built environment. The Construction Specifications Insti-
+     tute, Inc.
+Thiebes, S., Kleiber, G., & Sunyaev, A. (2017). Cancer genomics research in the cloud: A taxonomy of genome data sets. In 4th International Workshop on
+     Genome Privacy and Security. Orlando, FL, USA.
+Tilly, R., Posegga, O., Fischbach, K., & Schoder, D. (2017). Towards a conceptualization of data and information quality in social information systems. Busi-
+     ness & Information Systems Engineering, 59(1), 3–21.
+Tom, E., Aurum, A., & Vidgen, R. (2013). An exploration of technical debt. Journal of Systems and Software, 86(6), 1498–1516.
+Tönnissen, S., & Teuteberg, F. (2018). Towards a taxonomy for smart contracts. In Proceedings European Conference on Information Systems. Portsmouth,
+     UK: AIS Electronic Library.
+Tsatsou, P., Elaluf-Calderwood, S., & Liebenau, J. (2010). Towards a taxonomy for regulatory issues in a digital business ecosystem in the EU. Journal of
+     Information Technology, 25(3), 288–307.
+Unterkalmsteiner, M. (2020). Early requirements traceability with domain-specific taxonomies - A pilot experiment. In 28th IEEE International Requirements
+     Engineering Conference (pp. 323–327). Zurich, Switzerland: IEEE.
+Unterkalmsteiner, M., & Abdeen, W. (2021). Supplementary material for: A compendium and evaluation of taxonomy quality attributes. Zenodo. https://doi.
+     org/10.5281/zenodo.5148475
+Usman, M., Britto, R., Börstler, J., & Mendes, E. (2017). Taxonomies in software engineering: A systematic mapping study and a revised taxonomy develop-
+     ment method. Information and Software Technology, 85, 43–59.
+Wallace, B., & Ross, A. (2006). Beyond human error: Taxonomies and safety science (1st ed.). CRC Press.
+Werder, K., & Wang, H.-Y. (2016). Towards a software product industry classification. New Trends in Software Methodologies, Tools and Techniques, 27–37.
+Williams, K., Chatterjee, S., & Rossi, M. (2008). Design of emerging digital services: A taxonomy. European Journal of Information Systems, 17(5), 505–517.
+World Health Organization. (2021). Classification of Diseases (ICD). Retrieved May 15, 2021, from https://www.who.int/standards/classifications/
+     classification-of-diseases
+Zrenner, J., Hassan, A. P., Otto, B., & Marx Go mez, J. C. (2017). Data source taxonomy for supply network structure visibility. In Proceedings of the Hamburg
+     International Conference of Logistics (HICL) (pp. 117–137). Hamburg, Germany: epubli.
+
+
+
+AUTHOR BIOGRAPHI ES
+
+
+  Michael Unterkalmsteiner has been researching Software Engineering since 2009, focusing in particular on the coordination between require-
+  ments engineering and software testing. He received the Ph.D. degree in software engineering at the Blekinge Institute of Technology in
+  2015. His research work with many industry partners is shaped by empirical problem identification, in-depth analysis of the state-of-art and
+  practice, and collaborative solution development. His current research focuses on designing and implementing automated decision support
+  systems for engineers, using natural language processing and machine learning technologies. Michael is a senior lecturer at the Blekinge Insti-
+  tute of Technology.
+
+  Waleed Abdeen has been researching Software Engineering at Blekinge Institute of Techology (BTH) since 2017. He is currently a Ph.D. stu-
+  dent at BTH. His main research interest is requirements traceability to downstream artifacts in the development process. Waleed has over
+  five years of experience working as a software engineer out of seven years in the IT industry.
+
+
+
+
+    How to cite this article: Unterkalmsteiner, M., & Abdeen, W. (2023). A compendium and evaluation of taxonomy quality attributes. Expert
+    Systems, 40(1), e13098. https://doi.org/10.1111/exsy.13098
+

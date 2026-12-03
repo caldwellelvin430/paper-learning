@@ -51,6 +51,23 @@ feasibility_definitions:
   R2: 部分核心材料不可获取，目前仅文献或有限实验
   RU: 未核查或完整可用链不足以判断
   N/A: 非本研究当前独立实证审计对象
+methodology:
+  分类体系构建与验证:
+  - T01
+  - T05
+  - T08
+  - Kundisch_Taxonomy_Design
+  赋权与综合评价: []
+  评价有效性与过程评测论文:
+  - Benchmarking the Benchmarks
+  - FEDS
+  - AgentProcessBench
+  - Agent-as-a-Judge
+  文献归纳与指标验证:
+  - Gale_Framework_Method
+  - Jabareen_Conceptual_Framework
+  - Intercoder_Reliability_Qualitative_Research
+  - Boateng_Scale_Development_Validation
 papers:
 - paper_id: GeoAgentBench
   paper_title: 'GeoAgentBench: A Dynamic Execution Benchmark for Tool-Augmented Agents in Spatial Analysis'
@@ -7119,6 +7136,237 @@ papers:
   - Daniel Szopinski
   zotero_collections:
   - 分类体系构建与验证
+- paper_id: T01
+  paper_title: A method for taxonomy development and its application in information systems
+  paper_short_name: T01_Nickerson_Taxonomy_Development
+  authors: Nickerson, Varshney & Muntermann
+  benchmark_name: N/A（研究方法）
+  year: 2013
+  publication: European Journal of Information Systems, 22(3), 336–359
+  source_url: https://doi.org/10.1057/ejis.2012.26
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 分类体系构建流程、元特征、迭代方法与终止条件。
+  classification_reason: 概念驱动与经验驱动迭代，按客观和主观条件终止，可用于构建和验证地学 Benchmark 评价指标体系。
+  research_value: 分类体系构建流程、元特征、迭代方法与终止条件。
+  research_role:
+  - 方法论参考
+  secondary_tags:
+  - 科研方法论
+  - 分类体系构建与验证
+  measurement_target: 分类维度和特征
+  evaluation_mechanism: 概念驱动与经验驱动迭代，按客观和主观条件终止
+  ground_truth_type: N/A（非 Benchmark）
+  reproducibility: N/A
+  feasibility_reason: 方法论参考文献，未纳入独立实证审计对象。
+  open_source_status: 随包出版版标注保留所有权利，PDF、英文提取稿、图表和中文节译仅本地归档。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://doi.org/10.1057/ejis.2012.26
+    accessible: 见出版商原文入口
+    downloaded: 本地保存随包 PDF
+    verified_run: N/A
+  evidence_location: 元特征、两条构建路径及移动应用分类示例
+  verification_status: 核对书目、原文相关章节和随包译稿范围
+  reading_focus: 对照元特征的选择与两条迭代路径，记录客观与主观终止条件。
+  limitations_note: 面向原研究场景，迁移到地学 Benchmark 需另行验证。
+  local_path: 论文翻译/T01_Nickerson_Taxonomy_Development
+  relevance_order: 22
+  checked_on: '2026-12-03'
+  chinese_materials: []
+  chinese_primary: ''
+  translation_scope: 摘要全译与重点章节节译
+  translation_scope_evidence: 随包译稿声明覆盖摘要及重点章节。
+  english_materials: []
+  english_primary: ''
+  english_scope: 随包逐页英文提取稿仅本地归档
+  pdf_paths: []
+  pdf_status: 原始 PDF 仅本地归档
+  figure_paths: []
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T01_Nickerson_Taxonomy_Development/README.md
+  legacy_links: []
+  original_source_file: https://doi.org/10.1057/ejis.2012.26
+  verification_source: https://doi.org/10.1057/ejis.2012.26
+  english_document_pages: 24
+  review_scope:
+  - 书目信息
+  - 评价与分类方法
+  - 图表与译稿范围
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T01_Nickerson_Taxonomy_Development.md
+  baseline_category: B
+  edition_note: 随包 PDF 为 2012 年在线优先版，书目使用 2013 年卷期。
+  ingestion_batch: taxonomy_t01_t05_t08
+  resource_check_items:
+    任务集: N/A（方法论参考）
+    GT: N/A（方法论参考）
+    参考轨迹: N/A（方法论参考）
+    输出产物: N/A（方法论参考）
+    评价器源码: N/A（方法论参考）
+    执行环境: N/A（方法论参考）
+    API依赖: N/A（方法论参考）
+    固定轨迹重复评分: N/A（方法论参考）
+    对照样本构造: N/A（方法论参考）
+    独立人工核验: N/A（方法论参考）
+  publication_scope: metadata_only
+  publication_license: 随包出版版标注保留所有权利，PDF、英文提取稿、图表和中文节译仅本地归档。
+- paper_id: T05
+  paper_title: A compendium and evaluation of taxonomy quality attributes
+  paper_short_name: T05_Taxonomy_Quality_Attributes
+  authors: Unterkalmsteiner & Abdeen
+  benchmark_name: N/A（研究方法）
+  year: 2023
+  publication: Expert Systems, 40(1), e13098
+  source_url: https://doi.org/10.1111/exsy.13098
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 分类体系质量属性及其量化验证方法。
+  classification_reason: 文献归纳质量属性及度量，比较六个分类体系的测量结果，可用于构建和验证地学 Benchmark 评价指标体系。
+  research_value: 分类体系质量属性及其量化验证方法。
+  research_role:
+  - 方法论参考
+  secondary_tags:
+  - 科研方法论
+  - 分类体系构建与验证
+  measurement_target: 分类体系质量属性
+  evaluation_mechanism: 文献归纳质量属性及度量，比较六个分类体系的测量结果
+  ground_truth_type: N/A（非 Benchmark）
+  reproducibility: N/A
+  feasibility_reason: 方法论参考文献，未纳入独立实证审计对象。
+  open_source_status: 原版采用 CC BY-NC。转载用于非商业研究并保留署名，英文稿为逐页提取，图表为原页裁切，中文稿为节译。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://doi.org/10.1111/exsy.13098
+    accessible: 见出版商原文入口
+    downloaded: 本地保存随包 PDF
+    verified_run: N/A
+  evidence_location: 第 3 节研究方法、第 5 节质量属性与测量、第 6 节评估
+  verification_status: 核对书目、原文相关章节和随包译稿范围
+  reading_focus: 对照第 5 节七项质量属性与第 6 节评估，核对各测量所需输入。
+  limitations_note: 面向原研究场景，迁移到地学 Benchmark 需另行验证。
+  local_path: 论文翻译/T05_Taxonomy_Quality_Attributes
+  relevance_order: 23
+  checked_on: '2026-12-03'
+  chinese_materials:
+  - path: 论文翻译/T05_Taxonomy_Quality_Attributes/中文译稿_摘要与核心方法节译.md
+    scope: 摘要全译与重点章节节译
+  chinese_primary: 论文翻译/T05_Taxonomy_Quality_Attributes/中文译稿_摘要与核心方法节译.md
+  translation_scope: 摘要全译与重点章节节译
+  translation_scope_evidence: 随包译稿声明覆盖摘要及重点章节。
+  english_materials:
+  - 论文翻译/T05_Taxonomy_Quality_Attributes/英文原文_逐页全文.md
+  - 论文翻译/T05_Taxonomy_Quality_Attributes/英文原文_版面文本.txt
+  english_primary: 论文翻译/T05_Taxonomy_Quality_Attributes/英文原文_逐页全文.md
+  english_scope: 逐页英文提取稿
+  pdf_paths:
+  - 论文翻译/T05_Taxonomy_Quality_Attributes/原始论文.pdf
+  pdf_status: 原始 PDF，CC BY-NC
+  figure_paths:
+  - 论文翻译/T05_Taxonomy_Quality_Attributes/图表索引.md
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T05_Taxonomy_Quality_Attributes/README.md
+  legacy_links: []
+  original_source_file: 论文翻译/T05_Taxonomy_Quality_Attributes/英文原文_逐页全文.md
+  verification_source: 论文翻译/T05_Taxonomy_Quality_Attributes/英文原文_逐页全文.md
+  english_document_pages: 24
+  review_scope:
+  - 书目信息
+  - 评价与分类方法
+  - 图表与译稿范围
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T05_Taxonomy_Quality_Attributes.md
+  baseline_category: B
+  edition_note: 2022 年在线发表，按 2023 年卷期引用。作者姓名采用 2024 年勘误后的 Abdeen。
+  ingestion_batch: taxonomy_t01_t05_t08
+  resource_check_items:
+    任务集: N/A（方法论参考）
+    GT: N/A（方法论参考）
+    参考轨迹: N/A（方法论参考）
+    输出产物: N/A（方法论参考）
+    评价器源码: N/A（方法论参考）
+    执行环境: N/A（方法论参考）
+    API依赖: N/A（方法论参考）
+    固定轨迹重复评分: N/A（方法论参考）
+    对照样本构造: N/A（方法论参考）
+    独立人工核验: N/A（方法论参考）
+  publication_scope: cc_by_nc
+  publication_license: 原版采用 CC BY-NC。转载用于非商业研究并保留署名，英文稿为逐页提取，图表为原页裁切，中文稿为节译。
+- paper_id: T08
+  paper_title: A Taxonomy of Evaluation Methods for Information Systems Artifacts
+  paper_short_name: T08_IS_Artifact_Evaluation_Taxonomy
+  authors: Prat, Comyn-Wattiau & Akoka
+  benchmark_name: N/A（研究方法）
+  year: 2015
+  publication: Journal of Management Information Systems, 32(3), 229–267
+  source_url: https://doi.org/10.1080/07421222.2015.1099390
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 评价方法分类体系构建、内容分析与实证验证。
+  classification_reason: 文献内容分析与编码，分析评价维度关系及典型模式，可用于构建和验证地学 Benchmark 评价指标体系。
+  research_value: 评价方法分类体系构建、内容分析与实证验证。
+  research_role:
+  - 方法论参考
+  secondary_tags:
+  - 科研方法论
+  - 分类体系构建与验证
+  measurement_target: 信息系统人工制品的评价对象、标准和方法
+  evaluation_mechanism: 文献内容分析与编码，分析评价维度关系及典型模式
+  ground_truth_type: N/A（非 Benchmark）
+  reproducibility: N/A
+  feasibility_reason: 方法论参考文献，未纳入独立实证审计对象。
+  open_source_status: 随包版本标注 Taylor & Francis 版权，未确认可公开转载，PDF、英文提取稿、图表和中文节译仅本地归档。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://doi.org/10.1080/07421222.2015.1099390
+    accessible: 见出版商原文入口
+    downloaded: 本地保存随包 PDF
+    verified_run: N/A
+  evidence_location: 评价对象与标准、评价方法、内容分析与编码附录
+  verification_status: 核对书目、原文相关章节和随包译稿范围
+  reading_focus: 阅读分类维度、实证编码流程和评价模式，核对评价标准与方法的映射。
+  limitations_note: 面向原研究场景，迁移到地学 Benchmark 需另行验证。
+  local_path: 论文翻译/T08_IS_Artifact_Evaluation_Taxonomy
+  relevance_order: 24
+  checked_on: '2026-12-03'
+  chinese_materials: []
+  chinese_primary: ''
+  translation_scope: 摘要全译与重点章节节译
+  translation_scope_evidence: 随包译稿声明覆盖摘要及重点章节。
+  english_materials: []
+  english_primary: ''
+  english_scope: 随包逐页英文提取稿仅本地归档
+  pdf_paths: []
+  pdf_status: 原始 PDF 仅本地归档
+  figure_paths: []
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T08_IS_Artifact_Evaluation_Taxonomy/README.md
+  legacy_links: []
+  original_source_file: https://doi.org/10.1080/07421222.2015.1099390
+  verification_source: https://doi.org/10.1080/07421222.2015.1099390
+  english_document_pages: 40
+  review_scope:
+  - 书目信息
+  - 评价与分类方法
+  - 图表与译稿范围
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T08_IS_Artifact_Evaluation_Taxonomy.md
+  baseline_category: B
+  edition_note: 书目及随包 PDF 采用 2015 年卷期。
+  ingestion_batch: taxonomy_t01_t05_t08
+  resource_check_items:
+    任务集: N/A（方法论参考）
+    GT: N/A（方法论参考）
+    参考轨迹: N/A（方法论参考）
+    输出产物: N/A（方法论参考）
+    评价器源码: N/A（方法论参考）
+    执行环境: N/A（方法论参考）
+    API依赖: N/A（方法论参考）
+    固定轨迹重复评分: N/A（方法论参考）
+    对照样本构造: N/A（方法论参考）
+    独立人工核验: N/A（方法论参考）
+  publication_scope: metadata_only
+  publication_license: 随包版本标注 Taylor & Francis 版权，未确认可公开转载，PDF、英文提取稿、图表和中文节译仅本地归档。
 baseline_collection_size: 52
 ingestion_batches:
 - batch_id: 2026-11-24_九篇Agent评测
