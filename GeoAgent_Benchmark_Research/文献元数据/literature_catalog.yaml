@@ -6838,6 +6838,99 @@ papers:
   - Helene Joffe
   zotero_collections:
   - 文献归纳与指标验证
+- paper_id: Boateng_Scale_Development_Validation
+  paper_title: 'Best Practices for Developing and Validating Scales for Health, Social, and Behavioral Research:
+    A Primer'
+  paper_short_name: Best Practices for Developing and Validating Scales
+  benchmark_name: N/A
+  year: 2018
+  publication: Frontiers in Public Health 6:149
+  source_url: https://doi.org/10.3389/fpubh.2018.00149
+  primary_category: B
+  reading_priority: P1
+  priority_reason: 提供从定义测量构念到积累信度与效度证据的九步流程。
+  classification_reason: 量表开发与验证的方法综述，可为评价指标的条目设计、维度检验和效度论证提供依据。
+  research_value: 可借鉴独立样本复核维度，并结合多种效度证据验证新指标。
+  research_role:
+  - 方法借鉴
+  secondary_tags:
+  - 量表开发
+  - 构念效度
+  - 因子分析
+  - 测量不变性
+  measurement_target: 潜在构念及对应量表条目的测量属性。
+  evaluation_mechanism: 内容效度评审、预测试、条目缩减、因子分析、信度与多类效度检验。
+  ground_truth_type: 由各案例确定效标或独立验证样本。
+  reproducibility: N/A
+  feasibility_reason: 通用定性分析方法，未提出独立可运行的 Agent Benchmark。
+  open_source_status: 出版方标明 CC BY 开放许可。
+  resource_stages:
+    author_claim: N/A（方法论文）
+    link_provided: N/A（方法论文）
+    accessible: N/A（方法论文）
+    downloaded: N/A（方法论文）
+    verified_run: N/A（方法论文）
+  evidence_location: PDF 第 2 页图 1、第 3–5 页表 1、第 12 页表 2、第 13–14 页信度与效度。
+  verification_status: 原文核验
+  reading_focus: 比较构念界定、样本划分、维度复核和不同类型的效度证据。
+  limitations_note: 作者以经典测验理论为主，未详细讨论分数解释、临界值或新人群复测。
+  local_path: 论文翻译/Best Practices for Developing and Validating Scales/
+  relevance_order: 113
+  checked_on: '2026-12-03'
+  chinese_materials:
+  - path: 论文翻译/Best Practices for Developing and Validating Scales/中文译文.md
+    scope: 原始 PDF 18 页全文译稿
+  chinese_primary: 论文翻译/Best Practices for Developing and Validating Scales/中文译文.md
+  translation_scope: 原始 PDF 全文译稿
+  translation_scope_evidence: 18 页中译，含图表和 141 条参考文献题名译文及原引文。
+  english_materials:
+  - 论文翻译/Best Practices for Developing and Validating Scales/英文原文.md
+  english_primary: 论文翻译/Best Practices for Developing and Validating Scales/英文原文.md
+  english_scope: 18 页原文转写，配图和表的原版裁剪。
+  pdf_paths:
+  - 论文翻译/Best Practices for Developing and Validating Scales/原始论文.pdf
+  pdf_status: 本地原始PDF存在
+  figure_paths:
+  - 论文翻译/Best Practices for Developing and Validating Scales/images/figure-1.png
+  - 论文翻译/Best Practices for Developing and Validating Scales/images/table-1a.png
+  - 论文翻译/Best Practices for Developing and Validating Scales/images/table-1b.png
+  - 论文翻译/Best Practices for Developing and Validating Scales/images/table-1c.png
+  - 论文翻译/Best Practices for Developing and Validating Scales/images/table-2.png
+  qa_paths: []
+  reading_notes: []
+  legacy_links: []
+  original_source_file: 论文翻译/Best Practices for Developing and Validating Scales/原始论文.pdf
+  verification_source: 论文翻译/Best Practices for Developing and Validating Scales/原始论文.pdf
+  english_document_pages: 18
+  review_scope:
+  - 摘要
+  - 条目开发
+  - 量表构建
+  - 量表评价
+  - 结论
+  - 声明和参考文献
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/Best Practices for Developing and Validating Scales.md
+  baseline_category: B
+  resource_check_items:
+    任务集: N/A（方法论文）
+    GT: N/A（方法论文）
+    参考轨迹: N/A（方法论文）
+    输出产物: N/A（方法论文）
+    评价器源码: N/A（方法论文）
+    执行环境: N/A（方法论文）
+    API依赖: N/A（方法论文）
+    固定轨迹重复评分: N/A（方法论文）
+    对照样本构造: N/A（方法论文）
+    独立人工核验: N/A（方法论文）
+  edition_note: Zotero 分类：文献归纳与指标验证。原刊许可 CC BY。
+  authors:
+  - Godfred O. Boateng
+  - Torsten B. Neilands
+  - Edward A. Frongillo
+  - Hugo R. Melgar-Quiñonez
+  - Sera L. Young
+  zotero_collections:
+  - 文献归纳与指标验证
 baseline_collection_size: 52
 ingestion_batches:
 - batch_id: 2026-11-24_九篇Agent评测
