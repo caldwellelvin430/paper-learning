@@ -6931,6 +6931,95 @@ papers:
   - Sera L. Young
   zotero_collections:
   - 文献归纳与指标验证
+- paper_id: FEDS
+  paper_title: 'FEDS: a Framework for Evaluation in Design Science Research'
+  paper_short_name: FEDS
+  benchmark_name: N/A
+  year: 2016
+  publication: European Journal of Information Systems 25(1):77–89
+  source_url: https://doi.org/10.1057/ejis.2014.36
+  primary_category: B
+  reading_priority: P1
+  priority_reason: 为评价策略选择、评价属性确定和各次评价设计提供四步流程。
+  classification_reason: 设计科学研究评价方法，将功能目的与评价情境正交分类，并按风险选取评价策略。
+  research_value: 区分形成性与总结性评价，同时在人工情境控制混杂与自然情境验证成效之间作选择。
+  research_role:
+  - 方法借鉴
+  secondary_tags:
+  - 设计科学研究
+  - 形成性评价
+  - 总结性评价
+  - 评价策略
+  measurement_target: 设计制品的功效、实际成效与设计理论的知识贡献。
+  evaluation_mechanism: 阐明目标、选择评价策略、确定属性、设计单次评价活动。
+  ground_truth_type: N/A（不规定统一真值，评价证据依对象和活动确定）。
+  reproducibility: N/A
+  feasibility_reason: 通用定性分析方法，未提出独立可运行的 Agent Benchmark。
+  open_source_status: 出版方标示 CC BY 3.0 通用许可。
+  resource_stages:
+    author_claim: N/A（方法论文）
+    link_provided: N/A（方法论文）
+    accessible: N/A（方法论文）
+    downloaded: N/A（方法论文）
+    verified_run: N/A（方法论文）
+  evidence_location: PDF 第 5–9 页为框架与四步流程，第 10–12 页为应用案例及评价。
+  verification_status: 原文核验
+  reading_focus: 对照图 2 和表 1，理解两条评价维度、四种策略及风险适用条件。
+  limitations_note: 框架的实际评价限于少量研究，混合策略和不同制品上的适用性仍待检验。
+  local_path: 论文翻译/FEDS/
+  relevance_order: 114
+  checked_on: '2026-12-03'
+  chinese_materials:
+  - path: 论文翻译/FEDS/中文译文.md
+    scope: 原始 PDF 14 页全文译稿
+  chinese_primary: 论文翻译/FEDS/中文译文.md
+  translation_scope: 原始 PDF 全文译稿
+  translation_scope_evidence: 14 页中译，含两图两表及 33 条参考文献题名译文与原引文。
+  english_materials:
+  - 论文翻译/FEDS/英文原文.md
+  english_primary: 论文翻译/FEDS/英文原文.md
+  english_scope: 14 页英文转写及原图表。
+  pdf_paths:
+  - 论文翻译/FEDS/原始论文.pdf
+  pdf_status: 本地原始PDF存在
+  figure_paths:
+  - 论文翻译/FEDS/images/figure-1.png
+  - 论文翻译/FEDS/images/figure-2.png
+  - 论文翻译/FEDS/images/table-1.png
+  - 论文翻译/FEDS/images/table-2.png
+  qa_paths: []
+  reading_notes: []
+  legacy_links: []
+  original_source_file: 论文翻译/FEDS/原始论文.pdf
+  verification_source: 论文翻译/FEDS/原始论文.pdf
+  english_document_pages: 14
+  review_scope:
+  - 摘要
+  - 两维评价框架
+  - 四步评价设计
+  - 案例
+  - 讨论和结论
+  - 参考文献
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/FEDS.md
+  baseline_category: B
+  resource_check_items:
+    任务集: N/A（方法论文）
+    GT: N/A（方法论文）
+    参考轨迹: N/A（方法论文）
+    输出产物: N/A（方法论文）
+    评价器源码: N/A（方法论文）
+    执行环境: N/A（方法论文）
+    API依赖: N/A（方法论文）
+    固定轨迹重复评分: N/A（方法论文）
+    对照样本构造: N/A（方法论文）
+    独立人工核验: N/A（方法论文）
+  edition_note: Zotero 分类：分类体系构建与验证。原刊 CC BY 3.0。
+  authors:
+  - John Venable
+  - Jan Pries-Heje
+  - Richard Baskerville
+  zotero_collections:
+  - 分类体系构建与验证
 baseline_collection_size: 52
 ingestion_batches:
 - batch_id: 2026-11-24_九篇Agent评测
