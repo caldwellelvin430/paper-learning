@@ -57,7 +57,10 @@ methodology:
   - T05
   - T08
   - Kundisch_Taxonomy_Design
-  赋权与综合评价: []
+  赋权与综合评价:
+  - T34
+  - T35
+  - T36
   评价有效性与过程评测论文:
   - Benchmarking the Benchmarks
   - FEDS
@@ -8627,6 +8630,238 @@ papers:
     固定轨迹重复评分: N/A（方法论或能力体系参考）
     对照样本构造: N/A（方法论或能力体系参考）
     独立人工核验: N/A（方法论或能力体系参考）
+- paper_id: T34
+  paper_title: 'On the Methodological Framework of Composite Indices: A Review of the Issues of Weighting, Aggregation, and
+    Robustness'
+  paper_short_name: T34_Greco_Composite_Indices
+  authors: Salvatore Greco、Alessio Ishizaka、Menelaos Tasiou、Gianpiero Torrisi
+  benchmark_name: N/A（综合评价方法参考）
+  year: 2019
+  publication: Social Indicators Research, 141, 61–94（2018 年在线发表）
+  source_url: https://doi.org/10.1007/s11205-017-1832-9
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 比较综合指标的赋权、聚合和稳健性方法，识别不同方法对综合得分与排名的影响。
+  classification_reason: 综述赋权与聚合方法，并比较其可补偿性及不确定性与敏感性分析，可用于设计或审查地学 Agent 的多指标综合评价。
+  research_value: 比较综合指标的赋权、聚合和稳健性方法，识别不同方法对综合得分与排名的影响。
+  research_role:
+  - 方法论参考
+  secondary_tags:
+  - 科研方法论
+  - 赋权与综合评价
+  measurement_target: 综合指数的权重、聚合规则及排名稳健性
+  evaluation_mechanism: 综述赋权与聚合方法，并比较其可补偿性及不确定性与敏感性分析
+  ground_truth_type: N/A（非 Benchmark）
+  reproducibility: N/A
+  feasibility_reason: 综合评价方法参考，未纳入独立实证审计对象。
+  open_source_status: 随包出版版及 Springer 权利声明注明 CC BY 4.0。英文稿为文本提取，图表为原页裁切，中文稿为未完成的节译。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://doi.org/10.1007/s11205-017-1832-9
+    accessible: 见出版商原文入口
+    downloaded: 本地保存随包 PDF
+    verified_run: N/A
+  evidence_location: 赋权、聚合及稳健性分析各节和图 1
+  verification_status: 核对书目、原文方法、随包译稿范围及版权声明
+  reading_focus: 重点核对各类权重来源、聚合的可补偿性假设，以及结论对权重和模型设定的敏感程度。
+  limitations_note: 迁移到地学 Agent 排名时，需要检验赋权和聚合假设对结论的影响。
+  local_path: 论文翻译/T34_Greco_Composite_Indices
+  relevance_order: 132
+  checked_on: '2026-12-03'
+  chinese_materials:
+  - path: 论文翻译/T34_Greco_Composite_Indices/中文译稿_未完稿.md
+    scope: 摘要全译与重点方法节译（未完）
+  chinese_primary: 论文翻译/T34_Greco_Composite_Indices/中文译稿_未完稿.md
+  translation_scope: 摘要全译与重点方法节译（未完）
+  translation_scope_evidence: 随包译稿为摘要或前言及重点方法段落节译，尚未完成全文。
+  english_materials:
+  - 论文翻译/T34_Greco_Composite_Indices/英文原文_逐页全文.md
+  - 论文翻译/T34_Greco_Composite_Indices/英文原文_备用提取.md
+  english_primary: 论文翻译/T34_Greco_Composite_Indices/英文原文_逐页全文.md
+  english_scope: PDF 文本层逐页提取
+  pdf_paths:
+  - 论文翻译/T34_Greco_Composite_Indices/原始论文.pdf
+  pdf_status: 公开原始 PDF
+  figure_paths:
+  - 论文翻译/T34_Greco_Composite_Indices/图表索引.md
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T34_Greco_Composite_Indices/README.md
+  legacy_links:
+  - label: 参考文献及后续原文
+    path: 论文翻译/T34_Greco_Composite_Indices/参考文献及后续原文_页码定位.md
+  original_source_file: 论文翻译/T34_Greco_Composite_Indices/英文原文_逐页全文.md
+  verification_source: 论文翻译/T34_Greco_Composite_Indices/英文原文_逐页全文.md
+  english_document_pages: 34
+  review_scope:
+  - 书目
+  - 综合评价方法
+  - 译稿范围与许可
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T34_Greco_Composite_Indices.md
+  baseline_category: B
+  ingestion_batch: weighting_composite_evaluation_t34_t35_t36
+  publication_scope: cc_by
+  publication_license: 随包出版版及 Springer 权利声明注明 CC BY 4.0。英文稿为文本提取，图表为原页裁切，中文稿为未完成的节译。
+  resource_check_items:
+    任务集: N/A（综合评价方法参考）
+    GT: N/A（综合评价方法参考）
+    参考轨迹: N/A（综合评价方法参考）
+    输出产物: N/A（综合评价方法参考）
+    评价器源码: N/A（综合评价方法参考）
+    执行环境: N/A（综合评价方法参考）
+    API依赖: N/A（综合评价方法参考）
+    固定轨迹重复评分: N/A（综合评价方法参考）
+    对照样本构造: N/A（综合评价方法参考）
+    独立人工核验: N/A（综合评价方法参考）
+- paper_id: T35
+  paper_title: 'GIS-based multicriteria decision analysis: a survey of the literature'
+  paper_short_name: T35_Malczewski_GIS_MCDA
+  authors: Jacek Malczewski
+  benchmark_name: N/A（综合评价方法参考）
+  year: 2006
+  publication: International Journal of Geographical Information Science, 20(7), 703–726
+  source_url: https://doi.org/10.1080/13658810600661508
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 梳理 GIS 多准则决策分析的分类与应用，为空间准则、偏好和决策规则的组合提供参考。
+  classification_reason: 对 1990–2004 年 GIS-MCDA 研究按方法与应用分类，比较决策规则及使用场景，可用于设计或审查地学 Agent 的多指标综合评价。
+  research_value: 梳理 GIS 多准则决策分析的分类与应用，为空间准则、偏好和决策规则的组合提供参考。
+  research_role:
+  - 方法论参考
+  secondary_tags:
+  - 科研方法论
+  - 赋权与综合评价
+  measurement_target: 空间决策中的多项准则、备选方案与偏好
+  evaluation_mechanism: 对 1990–2004 年 GIS-MCDA 研究按方法与应用分类，比较决策规则及使用场景
+  ground_truth_type: N/A（非 Benchmark）
+  reproducibility: N/A
+  feasibility_reason: 综合评价方法参考，未纳入独立实证审计对象。
+  open_source_status: 随包出版版标注 Taylor & Francis 版权，未核实公开转载许可。PDF、英文提取稿、图表及中文节译仅本地归档。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://doi.org/10.1080/13658810600661508
+    accessible: 见出版商原文入口
+    downloaded: 本地保存随包 PDF
+    verified_run: N/A
+  evidence_location: 引言、GIS-MCDA 分类、综述结果及表 1–8
+  verification_status: 核对书目、原文方法、随包译稿范围及版权声明
+  reading_focus: 阅读 GIS-MCDA 分类与方法分布，检查空间约束、准则与利益相关方偏好如何进入决策规则。
+  limitations_note: 迁移到地学 Agent 排名时，需要检验赋权和聚合假设对结论的影响。
+  local_path: 论文翻译/T35_Malczewski_GIS_MCDA
+  relevance_order: 133
+  checked_on: '2026-12-03'
+  chinese_materials: []
+  chinese_primary: ''
+  translation_scope: 摘要全译与重点方法节译（未完）
+  translation_scope_evidence: 随包译稿为摘要或前言及重点方法段落节译，尚未完成全文。
+  english_materials: []
+  english_primary: ''
+  english_scope: 随包逐页英文提取稿仅本地归档
+  pdf_paths: []
+  pdf_status: 原始 PDF 仅本地归档
+  figure_paths: []
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T35_Malczewski_GIS_MCDA/README.md
+  legacy_links: []
+  original_source_file: https://doi.org/10.1080/13658810600661508
+  verification_source: https://doi.org/10.1080/13658810600661508
+  english_document_pages: 25
+  review_scope:
+  - 书目
+  - 综合评价方法
+  - 译稿范围与许可
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T35_Malczewski_GIS_MCDA.md
+  baseline_category: B
+  ingestion_batch: weighting_composite_evaluation_t34_t35_t36
+  publication_scope: metadata_only
+  publication_license: 随包出版版标注 Taylor & Francis 版权，未核实公开转载许可。PDF、英文提取稿、图表及中文节译仅本地归档。
+  resource_check_items:
+    任务集: N/A（综合评价方法参考）
+    GT: N/A（综合评价方法参考）
+    参考轨迹: N/A（综合评价方法参考）
+    输出产物: N/A（综合评价方法参考）
+    评价器源码: N/A（综合评价方法参考）
+    执行环境: N/A（综合评价方法参考）
+    API依赖: N/A（综合评价方法参考）
+    固定轨迹重复评分: N/A（综合评价方法参考）
+    对照样本构造: N/A（综合评价方法参考）
+    独立人工核验: N/A（综合评价方法参考）
+- paper_id: T36
+  paper_title: 'Handbook on Constructing Composite Indicators: Methodology and User Guide'
+  paper_short_name: T36_OECD_Composite_Indicators_Handbook
+  authors: OECD、European Union、European Commission Joint Research Centre
+  benchmark_name: N/A（综合评价方法参考）
+  year: 2008
+  publication: OECD Publishing, Paris, 162 页
+  source_url: https://doi.org/10.1787/9789264043466-en
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 提供构建综合指标的实操流程，涵盖指标遴选、标准化、赋权、聚合及敏感性分析。
+  classification_reason: 用十步流程组织指标构建，讨论数据处理、赋权与聚合及不确定性和敏感性分析，可用于设计或审查地学 Agent 的多指标综合评价。
+  research_value: 提供构建综合指标的实操流程，涵盖指标遴选、标准化、赋权、聚合及敏感性分析。
+  research_role:
+  - 方法论参考
+  secondary_tags:
+  - 科研方法论
+  - 赋权与综合评价
+  measurement_target: 多维综合指标的构建过程及结论稳定性
+  evaluation_mechanism: 用十步流程组织指标构建，讨论数据处理、赋权与聚合及不确定性和敏感性分析
+  ground_truth_type: N/A（非 Benchmark）
+  reproducibility: N/A
+  feasibility_reason: 综合评价方法参考，未纳入独立实证审计对象。
+  open_source_status: 2008 年版版权页要求公开使用与翻译权另行申请。随包 PDF、英文提取稿、图表及中文节译仅本地归档。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://doi.org/10.1787/9789264043466-en
+    accessible: 见出版商原文入口
+    downloaded: 本地保存随包 PDF
+    verified_run: N/A
+  evidence_location: 第一部分综合指标构建十步流程及第二部分技术指南
+  verification_status: 核对书目、原文方法、随包译稿范围及版权声明
+  reading_focus: 按手册检查指标构念、数据处理、聚合和敏感性分析，记录各步骤的选择及排序变化。
+  limitations_note: 迁移到地学 Agent 排名时，需要检验赋权和聚合假设对结论的影响。
+  local_path: 论文翻译/T36_OECD_Composite_Indicators_Handbook
+  relevance_order: 134
+  checked_on: '2026-12-03'
+  chinese_materials: []
+  chinese_primary: ''
+  translation_scope: 前言与重点方法节译（未完）
+  translation_scope_evidence: 随包译稿为摘要或前言及重点方法段落节译，尚未完成全文。
+  english_materials: []
+  english_primary: ''
+  english_scope: 随包逐页英文提取稿仅本地归档
+  pdf_paths: []
+  pdf_status: 原始 PDF 仅本地归档
+  figure_paths: []
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T36_OECD_Composite_Indicators_Handbook/README.md
+  legacy_links: []
+  original_source_file: https://doi.org/10.1787/9789264043466-en
+  verification_source: https://doi.org/10.1787/9789264043466-en
+  english_document_pages: 162
+  review_scope:
+  - 书目
+  - 综合评价方法
+  - 译稿范围与许可
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T36_OECD_Composite_Indicators_Handbook.md
+  baseline_category: B
+  ingestion_batch: weighting_composite_evaluation_t34_t35_t36
+  publication_scope: metadata_only
+  publication_license: 2008 年版版权页要求公开使用与翻译权另行申请。随包 PDF、英文提取稿、图表及中文节译仅本地归档。
+  resource_check_items:
+    任务集: N/A（综合评价方法参考）
+    GT: N/A（综合评价方法参考）
+    参考轨迹: N/A（综合评价方法参考）
+    输出产物: N/A（综合评价方法参考）
+    评价器源码: N/A（综合评价方法参考）
+    执行环境: N/A（综合评价方法参考）
+    API依赖: N/A（综合评价方法参考）
+    固定轨迹重复评分: N/A（综合评价方法参考）
+    对照样本构造: N/A（综合评价方法参考）
+    独立人工核验: N/A（综合评价方法参考）
+  official_pdf_url: https://www.oecd.org/content/dam/oecd/en/publications/reports/2008/08/handbook-on-constructing-composite-indicators-methodology-and-user-guide_g1gh9301/9789264043466-en.pdf
 baseline_collection_size: 52
 ingestion_batches:
 - batch_id: 2026-11-24_九篇Agent评测

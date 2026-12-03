@@ -8,13 +8,13 @@
 
 ## 文献库统计
 
-共 **86 篇论文**，对应 86 个论文目录；分类与优先级统计由统一 YAML 自动生成。最近核验：2026-12-03。
+共 **89 篇论文**，对应 89 个论文目录；分类与优先级统计由统一 YAML 自动生成。最近核验：2026-12-03。
 
 | 统计项 | 分布 |
 |---|---|
-| 主类别 | A：9；B：40；C：11；D：6；E：9；F：5；G：6 |
-| 阅读优先级 | P0：40；P1：22；P2：16；P3：8 |
-| 实证可行性（与阅读优先级独立） | R0：0；R1：3；R2：1；RU：35；N/A：47 |
+| 主类别 | A：9；B：43；C：11；D：6；E：9；F：5；G：6 |
+| 阅读优先级 | P0：43；P1：22；P2：16；P3：8 |
+| 实证可行性（与阅读优先级独立） | R0：0；R1：3；R2：1；RU：35；N/A：50 |
 
 原文核验指面向分类的摘要、方法、评价、实验及局限定向核验；不等于全部附录或源码已审计。中文入口注明译稿范围；文件名中的“全文”不作为全文覆盖证明。
 
@@ -23,7 +23,7 @@
 | 类别 | 论文数量 | 研究用途 | 分类入口 |
 |---|---|---|---|
 | A｜核心地学 Benchmark | 9 | 直接提取工具、参数、工作流、执行及空间结果指标，建立核心审计对象池 | [分类与精读记录](GeoAgent_Benchmark_Research/A_%E6%A0%B8%E5%BF%83%E5%9C%B0%E5%AD%A6%20Benchmark/README.md) |
-| B｜Benchmark 审计与方法论 | 40 | 借鉴构念效度、评价器审计、独立真值、故障注入与质量检查方法 | [分类与精读记录](GeoAgent_Benchmark_Research/B_Benchmark%20%E5%AE%A1%E8%AE%A1%E4%B8%8E%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95%E8%AE%BA/README.md) |
+| B｜Benchmark 审计与方法论 | 43 | 借鉴构念效度、评价器审计、独立真值、故障注入与质量检查方法 | [分类与精读记录](GeoAgent_Benchmark_Research/B_Benchmark%20%E5%AE%A1%E8%AE%A1%E4%B8%8E%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95%E8%AE%BA/README.md) |
 | C｜地学专项 Agent Benchmark | 11 | 补充灾害、地球观测、气候和天气任务，验证方法的领域适用范围 | [分类与精读记录](GeoAgent_Benchmark_Research/C_%E5%9C%B0%E5%AD%A6%E4%B8%93%E9%A1%B9%20Agent%20Benchmark/README.md) |
 | D｜地学知识、感知与代码评测 | 6 | 区分静态知识、感知和代码生成能力与动态Agent工作流能力 | [分类与精读记录](GeoAgent_Benchmark_Research/D_%E5%9C%B0%E5%AD%A6%E7%9F%A5%E8%AF%86%E3%80%81%E6%84%9F%E7%9F%A5%E4%B8%8E%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90%20Benchmark/README.md) |
 | E｜通用 Agent Benchmark 与评分机制 | 9 | 借鉴状态、里程碑、部分得分、功能测试与重复试验评分机制 | [分类与精读记录](GeoAgent_Benchmark_Research/E_%E9%80%9A%E7%94%A8%20Agent%20Benchmark%20%E4%B8%8E%E8%AF%84%E4%BB%B7%E6%9C%BA%E5%88%B6/README.md) |
@@ -46,7 +46,11 @@
 
 ### 赋权与综合评价
 
-待补充。
+| 编号 | 论文名称 | 年份 | 阅读优先级 | 研究价值 | 中文译稿 | 英文原文 | PDF |
+|---|---|---|---|---|---|---|---|
+| T34 | [On the Methodological Framework of Composite Indices: A Review of the Issues of Weighting, Aggregation, and Robustness](GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T34_Greco_Composite_Indices.md) | 2019 | P0 | 比较综合指标的赋权、聚合和稳健性方法，识别不同方法对综合得分与排名的影响。 | [摘要全译与重点方法节译（未完）](%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/T34_Greco_Composite_Indices/%E4%B8%AD%E6%96%87%E8%AF%91%E7%A8%BF_%E6%9C%AA%E5%AE%8C%E7%A8%BF.md) | [本地原文](%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/T34_Greco_Composite_Indices/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87_%E9%80%90%E9%A1%B5%E5%85%A8%E6%96%87.md) · [官方](https://doi.org/10.1007/s11205-017-1832-9) | [PDF](%E8%AE%BA%E6%96%87%E7%BF%BB%E8%AF%91/T34_Greco_Composite_Indices/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
+| T35 | [GIS-based multicriteria decision analysis: a survey of the literature](GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T35_Malczewski_GIS_MCDA.md) | 2006 | P0 | 梳理 GIS 多准则决策分析的分类与应用，为空间准则、偏好和决策规则的组合提供参考。 | 摘要全译与重点方法节译（未完）（仅本地） | [出版商原文](https://doi.org/10.1080/13658810600661508) | 仅本地（见出版商原文） |
+| T36 | [Handbook on Constructing Composite Indicators: Methodology and User Guide](GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T36_OECD_Composite_Indicators_Handbook.md) | 2008 | P0 | 提供构建综合指标的实操流程，涵盖指标遴选、标准化、赋权、聚合及敏感性分析。 | 前言与重点方法节译（未完）（仅本地） | [出版商原文](https://doi.org/10.1787/9789264043466-en) | [来源 PDF](https://www.oecd.org/content/dam/oecd/en/publications/reports/2008/08/handbook-on-constructing-composite-indicators-methodology-and-user-guide_g1gh9301/9789264043466-en.pdf) |
 
 ### 评价有效性与过程评测论文
 
@@ -193,7 +197,7 @@ A–G 类别内按 P0 → P1 → P2 → P3 排列；同一优先级内按当前�
 
 | 优先级 | 数量 | 阅读要求 | 清单 |
 |---|---|---|---|
-| P0 | 40 | 直接影响核心研究问题/审计对象/方法/创新性边界，精读 | [P0 阅读清单](GeoAgent_Benchmark_Research/%E9%98%85%E8%AF%BB%E4%BC%98%E5%85%88%E7%BA%A7/P0.md) |
+| P0 | 43 | 直接影响核心研究问题/审计对象/方法/创新性边界，精读 | [P0 阅读清单](GeoAgent_Benchmark_Research/%E9%98%85%E8%AF%BB%E4%BC%98%E5%85%88%E7%BA%A7/P0.md) |
 | P1 | 22 | 补充评价机制、方法、对象或跨基准验证，针对性精读 | [P1 阅读清单](GeoAgent_Benchmark_Research/%E9%98%85%E8%AF%BB%E4%BC%98%E5%85%88%E7%BA%A7/P1.md) |
 | P2 | 16 | 相关工作/边界/补充指标或专项背景，按需深读 | [P2 阅读清单](GeoAgent_Benchmark_Research/%E9%98%85%E8%AF%BB%E4%BC%98%E5%85%88%E7%BA%A7/P2.md) |
 | P3 | 8 | 基础背景或关联较弱，归档按需查阅 | [P3 阅读清单](GeoAgent_Benchmark_Research/%E9%98%85%E8%AF%BB%E4%BC%98%E5%85%88%E7%BA%A7/P3.md) |
