@@ -2,7 +2,7 @@
 
 # Benchmark 实证审计可行性矩阵
 
-核验日期：2026-12-03。包括全部 73 篇，N/A 明确表示当前非独立审计对象。作者的公开声明、链接可访问、文件已下载及实际运行分别记录。论文/PDF在本地不计实验资产下载。
+核验日期：2026-12-03。包括全部 81 篇，N/A 明确表示当前非独立审计对象。作者的公开声明、链接可访问、文件已下载及实际运行分别记录。论文/PDF在本地不计实验资产下载。
 
 | 等级 | 数量 | 判定条件 |
 |---|---|---|
@@ -10,7 +10,7 @@
 | R1 | 3 | 主要材料可获取，环境/依赖/轨迹或独立核验条件待补齐/实测 |
 | R2 | 1 | 部分核心材料不可获取，目前仅文献或有限实验 |
 | RU | 35 | 未核查或完整可用链不足以判断 |
-| N/A | 34 | 非本研究当前独立实证审计对象 |
+| N/A | 42 | 非本研究当前独立实证审计对象 |
 
 ## 逐篇判定
 
@@ -52,6 +52,14 @@
 | [T12_MacKenzie_Construct_Measurement](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T12_MacKenzie_Construct_Measurement.md) | B / P0 | N/A | 方法论参考文献，未纳入独立实证审计对象。 | 未核实随包版本的公开转载许可。PDF、英文提取稿、图表及中文节译仅本地归档。 |
 | [T14_Lambert_Construct_Validation](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T14_Lambert_Construct_Validation.md) | B / P0 | N/A | 方法论参考文献，未纳入独立实证审计对象。 | 随包出版版标注作者版权，SAGE 卷期页列为受限访问，未核实公开转载许可。PDF、英文提取稿、图表及中文节译仅本地归档。 |
 | [T16_Tricco_PRISMA_ScR](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T16_Tricco_PRISMA_ScR.md) | B / P0 | N/A | 方法论参考文献，未纳入独立实证审计对象。 | 随包版本标注 American College of Physicians 版权，未核实公开转载许可。PDF、英文提取稿、图表及中文节译仅本地归档。 |
+| [T17_LLM_Agent_Evaluation_Survey](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T17_LLM_Agent_Evaluation_Survey.md) | B / P0 | N/A | 专题方法参考，未纳入独立实证审计对象。 | 出版版第 1 页注明 CC BY 4.0。 |
+| [T18_Evaluation_of_LLM_Agents](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T18_Evaluation_of_LLM_Agents.md) | B / P0 | N/A | 专题方法参考，未纳入独立实证审计对象。 | ACL Anthology 许可政策将此 ACL 会议论文纳入 CC BY 4.0。 |
+| [T19_Evolutionary_Perspectives](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T19_Evolutionary_Perspectives.md) | B / P0 | N/A | 专题方法参考，未纳入独立实证审计对象。 | 随包出版版许可段落注明 CC BY 4.0。 |
+| [T20_Defining_AI_Agents](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T20_Defining_AI_Agents.md) | B / P0 | N/A | 专题方法参考，未纳入独立实证审计对象。 | arXiv v1 采用授予 arXiv 的非独占分发许可。随包 PDF、英文提取稿、图表及中文节译仅本地归档。 |
+| [T21_HELM](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T21_HELM.md) | B / P0 | N/A | 专题方法参考，未纳入独立实证审计对象。 | TMLR 作者指南将期刊发表版本纳入 CC BY 4.0。 |
+| [T22_Agent_Evaluation_Meta_taxonomy](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T22_Agent_Evaluation_Meta_taxonomy.md) | B / P0 | N/A | 专题方法参考，未纳入独立实证审计对象。 | CC BY-NC-ND 4.0 允许非商业分享原始 PDF。本目录的随包 PDF 未经修改。中文节译、英文提取稿及裁图仅本地归档。 |
+| [T23_Agent_Safety_Benchmark_Taxonomy](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T23_Agent_Safety_Benchmark_Taxonomy.md) | B / P0 | N/A | 专题方法参考，未纳入独立实证审计对象。 | arXiv v1 采用授予 arXiv 的非独占分发许可。随包 PDF、英文提取稿、图表及中文节译仅本地归档。 |
+| [T24_Benchmarks_to_Deployment](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T24_Benchmarks_to_Deployment.md) | B / P0 | N/A | 专题方法参考，未纳入独立实证审计对象。 | 随包出版版及 Springer 许可段落注明 CC BY 4.0。 |
 | [DORA](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/DORA.md) | C / P1 | RU | 尚未核查任务、GT、评价器与必要环境的完整可用链，不凭论文公开声明评级 | 代码、任务/数据、GT、评分器和环境的当前完整可用链尚未核查；RU或N/A不由论文链接自动升级；未运行。 |
 | [EarthVerse](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/EarthVerse.md) | C / P1 | RU | 尚未核查任务、GT、评价器与必要环境的完整可用链，不凭论文公开声明评级 | 代码、任务/数据、GT、评分器和环境的当前完整可用链尚未核查；RU或N/A不由论文链接自动升级；未运行。 |
 | [Earth-Agent](../%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Earth-Agent.md) | C / P1 | RU | 尚未核查任务、GT、评价器与必要环境的完整可用链，不凭论文公开声明评级 | 代码、任务/数据、GT、评分器和环境的当前完整可用链尚未核查；RU或N/A不由论文链接自动升级；未运行。 |

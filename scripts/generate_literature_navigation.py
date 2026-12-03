@@ -377,15 +377,20 @@ def validate(root, data):
     indexed = {Path(p["local_path"]).name for p in papers}
     if actual != indexed: errors.append(f"论文目录不一致：未纳入 {actual-indexed}，失效目录 {indexed-actual}")
     for p in papers:
-        public_metadata_only = p.get("publication_scope") == "metadata_only"
+        scope = p.get("publication_scope")
+        restricted_derivatives = scope in ("metadata_only", "unmodified_pdf")
         for k in REQUIRED:
-            if public_metadata_only and k in ("chinese_primary", "english_primary"):
+            if restricted_derivatives and k in ("chinese_primary", "english_primary"):
                 continue
             if k not in p or p[k] in (None, "", []): errors.append(f"{p['paper_id']} 缺失 {k}")
-        if public_metadata_only and any(p[k] for k in (
-            "chinese_primary", "english_primary", "chinese_materials", "english_materials", "pdf_paths", "figure_paths"
+        if restricted_derivatives and any(p[k] for k in (
+            "chinese_primary", "english_primary", "chinese_materials", "english_materials", "figure_paths"
         )):
+            errors.append(f"{p['paper_id']} 译稿、提取原文及图表仅可本地归档")
+        if scope == "metadata_only" and p["pdf_paths"]:
             errors.append(f"{p['paper_id']} 仅可发布书目与原文链接")
+        if scope == "unmodified_pdf" and not p["pdf_paths"]:
+            errors.append(f"{p['paper_id']} 缺少获准分享的原始 PDF")
         if p["primary_category"] not in categories: errors.append(f"{p['paper_id']} 主类别非法")
         if p["reading_priority"] not in data["priority_definitions"]: errors.append(f"{p['paper_id']} 优先级非法")
         if p["reproducibility"] not in data["feasibility_definitions"]: errors.append(f"{p['paper_id']} 可行性非法")
@@ -396,7 +401,7 @@ def validate(root, data):
         paths += [m["path"] for m in p["chinese_materials"]] + [a["path"] for a in p["legacy_links"]]
         for k in ("pdf_paths", "english_materials", "figure_paths", "qa_paths", "reading_notes"): paths += p[k]
         for path in paths:
-            if not path or (path == p["source_url"] and public_metadata_only):
+            if not path or (path == p["source_url"] and restricted_derivatives):
                 continue
             resolved = (root / path).resolve()
             if not resolved.is_relative_to(root): errors.append("资料路径越出仓库：" + path)

@@ -1,6 +1,6 @@
 {
   "result": "PASS",
-  "generator_sha256": "0406262e24e41f207b35285513f5bfea102ea2a5fe5ae6ddb6f61241580b34ec",
+  "generator_sha256": "42cd9b23528744eeefccf97437b39c3571bc3787f936d41376cada3bc382c650",
   "assertions": [
     "新增1篇合成文献：1→2条，三层导航、G类与P3统计同步；无52篇硬编码",
     "重复生成：0文件改变，全部生成文件SHA-256一致，--check通过",

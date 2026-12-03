@@ -71,6 +71,15 @@ methodology:
   - Jabareen_Conceptual_Framework
   - Intercoder_Reliability_Qualitative_Research
   - Boateng_Scale_Development_Validation
+  AI Agent 能力评价:
+  - T17
+  - T18
+  - T19
+  - T20
+  - T21
+  - T22
+  - T23
+  - T24
 papers:
 - paper_id: GeoAgentBench
   paper_title: 'GeoAgentBench: A Dynamic Execution Benchmark for Tool-Augmented Agents in Spatial Analysis'
@@ -7583,6 +7592,642 @@ papers:
   ingestion_batch: literature_synthesis_t12_t14_t16
   publication_scope: metadata_only
   publication_license: 随包版本标注 American College of Physicians 版权，未核实公开转载许可。PDF、英文提取稿、图表及中文节译仅本地归档。
+  resource_check_items:
+    任务集: N/A（方法论参考）
+    GT: N/A（方法论参考）
+    参考轨迹: N/A（方法论参考）
+    输出产物: N/A（方法论参考）
+    评价器源码: N/A（方法论参考）
+    执行环境: N/A（方法论参考）
+    API依赖: N/A（方法论参考）
+    固定轨迹重复评分: N/A（方法论参考）
+    对照样本构造: N/A（方法论参考）
+    独立人工核验: N/A（方法论参考）
+- paper_id: T17
+  paper_title: 'Evaluation and Benchmarking of LLM Agents: A Survey'
+  paper_short_name: T17_LLM_Agent_Evaluation_Survey
+  authors: Mahmoud Mohammadi、Yipeng Li、Jane Lo、Wendy Yip
+  benchmark_name: N/A（方法综述）
+  year: 2025
+  publication: KDD 2025, Vol. 2, 6129–6139
+  source_url: https://doi.org/10.1145/3711896.3736570
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 按评价目标与过程梳理智能体能力、可靠性和安全性，支持选择评测任务、指标及环境。
+  classification_reason: 按评价目标、交互方式、数据、指标、工具和环境组织基准文献，为比较评价指标和基准证据提供方法参照。
+  research_value: 按评价目标与过程梳理智能体能力、可靠性和安全性，支持选择评测任务、指标及环境。
+  research_role:
+  - 方法论参考
+  secondary_tags:
+  - 科研方法论
+  - AI Agent 能力评价
+  measurement_target: 智能体评价的目标与过程
+  evaluation_mechanism: 按评价目标、交互方式、数据、指标、工具和环境组织基准文献
+  ground_truth_type: N/A（方法综述）
+  reproducibility: N/A
+  feasibility_reason: 专题方法参考，未纳入独立实证审计对象。
+  open_source_status: 出版版第 1 页注明 CC BY 4.0。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://doi.org/10.1145/3711896.3736570
+    accessible: 见官方原文入口
+    downloaded: 本地保存随包 PDF
+    verified_run: N/A
+  evidence_location: 第 2 节分类体系及后续基准综述
+  verification_status: 核对书目、原文方法及随包译稿范围
+  reading_focus: 对照评价目标与评价过程，检查指标、交互方式和环境能否测到目标能力。
+  limitations_note: 文中覆盖与结论受检索范围、评测场景及指标定义约束。
+  local_path: 论文翻译/T17_LLM_Agent_Evaluation_Survey
+  relevance_order: 119
+  checked_on: '2026-12-03'
+  chinese_materials:
+  - path: 论文翻译/T17_LLM_Agent_Evaluation_Survey/中文译稿_摘要全译与核心章节节译.md
+    scope: 摘要全译与核心章节节译
+  chinese_primary: 论文翻译/T17_LLM_Agent_Evaluation_Survey/中文译稿_摘要全译与核心章节节译.md
+  translation_scope: 摘要全译与核心章节节译
+  translation_scope_evidence: 随包稿件标明覆盖摘要和核心选段，其余正文、附录等未完成全文翻译。
+  english_materials:
+  - 论文翻译/T17_LLM_Agent_Evaluation_Survey/英文原文_逐页全文.md
+  - 论文翻译/T17_LLM_Agent_Evaluation_Survey/英文原文_版面提取.txt
+  english_primary: 论文翻译/T17_LLM_Agent_Evaluation_Survey/英文原文_逐页全文.md
+  english_scope: PDF 文本层逐页提取
+  pdf_paths:
+  - 论文翻译/T17_LLM_Agent_Evaluation_Survey/原始论文.pdf
+  pdf_status: 公开原始 PDF
+  figure_paths:
+  - 论文翻译/T17_LLM_Agent_Evaluation_Survey/图表索引.md
+  - 论文翻译/T17_LLM_Agent_Evaluation_Survey/原版页面索引.md
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T17_LLM_Agent_Evaluation_Survey/README.md
+  legacy_links: []
+  original_source_file: 论文翻译/T17_LLM_Agent_Evaluation_Survey/英文原文_逐页全文.md
+  verification_source: 论文翻译/T17_LLM_Agent_Evaluation_Survey/英文原文_逐页全文.md
+  english_document_pages: 11
+  review_scope:
+  - 书目信息
+  - 评价方法
+  - 译稿范围
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T17_LLM_Agent_Evaluation_Survey.md
+  baseline_category: B
+  ingestion_batch: agent_capability_evaluation_t17_t24
+  publication_scope: cc_by
+  publication_license: 出版版第 1 页注明 CC BY 4.0。
+  resource_check_items:
+    任务集: N/A（方法论参考）
+    GT: N/A（方法论参考）
+    参考轨迹: N/A（方法论参考）
+    输出产物: N/A（方法论参考）
+    评价器源码: N/A（方法论参考）
+    执行环境: N/A（方法论参考）
+    API依赖: N/A（方法论参考）
+    固定轨迹重复评分: N/A（方法论参考）
+    对照样本构造: N/A（方法论参考）
+    独立人工核验: N/A（方法论参考）
+- paper_id: T18
+  paper_title: A Survey on Evaluation of LLM-based Agents
+  paper_short_name: T18_Evaluation_of_LLM_Agents
+  authors: Asaf Yehudai、Lilach Eden、Alan Li、Guy Uziel、Yilun Zhao、Roy Bar-Haim、Arman Cohan、Michal Shmueli-Scheuer
+  benchmark_name: N/A（方法综述）
+  year: 2026
+  publication: Findings of ACL 2026, 26690–26714
+  source_url: https://aclanthology.org/2026.findings-acl.1330/
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 对比基础能力、专项与通用智能体基准，以及基准维度和开发者评测工具。
+  classification_reason: 按单项能力、专项应用、通用智能体、评测维度和评测框架组织综述，为比较评价指标和基准证据提供方法参照。
+  research_value: 对比基础能力、专项与通用智能体基准，以及基准维度和开发者评测工具。
+  research_role:
+  - 方法论参考
+  secondary_tags:
+  - 科研方法论
+  - AI Agent 能力评价
+  measurement_target: 智能体基础能力、应用场景与通用任务
+  evaluation_mechanism: 按单项能力、专项应用、通用智能体、评测维度和评测框架组织综述
+  ground_truth_type: N/A（方法综述）
+  reproducibility: N/A
+  feasibility_reason: 专题方法参考，未纳入独立实证审计对象。
+  open_source_status: ACL Anthology 许可政策将此 ACL 会议论文纳入 CC BY 4.0。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://aclanthology.org/2026.findings-acl.1330/
+    accessible: 见官方原文入口
+    downloaded: 本地保存随包 PDF
+    verified_run: N/A
+  evidence_location: 摘要、基准维度分析及评测框架章节
+  verification_status: 核对书目、原文方法及随包译稿范围
+  reading_focus: 对照五个综述视角，分别记录规划、工具使用、任务结果和评测工程的证据。
+  limitations_note: 文中覆盖与结论受检索范围、评测场景及指标定义约束。
+  local_path: 论文翻译/T18_Evaluation_of_LLM_Agents
+  relevance_order: 120
+  checked_on: '2026-12-03'
+  chinese_materials:
+  - path: 论文翻译/T18_Evaluation_of_LLM_Agents/中文译稿_摘要全译与核心章节节译.md
+    scope: 摘要全译与核心章节节译
+  chinese_primary: 论文翻译/T18_Evaluation_of_LLM_Agents/中文译稿_摘要全译与核心章节节译.md
+  translation_scope: 摘要全译与核心章节节译
+  translation_scope_evidence: 随包稿件标明覆盖摘要和核心选段，其余正文、附录等未完成全文翻译。
+  english_materials:
+  - 论文翻译/T18_Evaluation_of_LLM_Agents/英文原文_逐页全文.md
+  - 论文翻译/T18_Evaluation_of_LLM_Agents/英文原文_版面提取.txt
+  english_primary: 论文翻译/T18_Evaluation_of_LLM_Agents/英文原文_逐页全文.md
+  english_scope: PDF 文本层逐页提取
+  pdf_paths:
+  - 论文翻译/T18_Evaluation_of_LLM_Agents/原始论文.pdf
+  pdf_status: 公开原始 PDF
+  figure_paths:
+  - 论文翻译/T18_Evaluation_of_LLM_Agents/图表索引.md
+  - 论文翻译/T18_Evaluation_of_LLM_Agents/原版页面索引.md
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T18_Evaluation_of_LLM_Agents/README.md
+  legacy_links: []
+  original_source_file: 论文翻译/T18_Evaluation_of_LLM_Agents/英文原文_逐页全文.md
+  verification_source: 论文翻译/T18_Evaluation_of_LLM_Agents/英文原文_逐页全文.md
+  english_document_pages: 25
+  review_scope:
+  - 书目信息
+  - 评价方法
+  - 译稿范围
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T18_Evaluation_of_LLM_Agents.md
+  baseline_category: B
+  ingestion_batch: agent_capability_evaluation_t17_t24
+  publication_scope: cc_by
+  publication_license: ACL Anthology 许可政策将此 ACL 会议论文纳入 CC BY 4.0。
+  resource_check_items:
+    任务集: N/A（方法论参考）
+    GT: N/A（方法论参考）
+    参考轨迹: N/A（方法论参考）
+    输出产物: N/A（方法论参考）
+    评价器源码: N/A（方法论参考）
+    执行环境: N/A（方法论参考）
+    API依赖: N/A（方法论参考）
+    固定轨迹重复评分: N/A（方法论参考）
+    对照样本构造: N/A（方法论参考）
+    独立人工核验: N/A（方法论参考）
+- paper_id: T19
+  paper_title: 'Evolutionary perspectives on the evaluation of LLM-based AI agents: a comprehensive survey'
+  paper_short_name: T19_Evolutionary_Perspectives
+  authors: Jiachen Zhu、Menghui Zhu、Renting Rui、Rong Shan、Congmin Zheng、Bo Chen、Yunjia Xi、Jianghao Lin、Weiwen Liu、Ruiming Tang、Yong
+    Yu、Weinan Zhang
+  benchmark_name: N/A（方法综述）
+  year: 2027
+  publication: Frontiers of Computer Science, 21(1), 2101341（2026 年在线发表）
+  source_url: https://doi.org/10.1007/s11704-026-51590-2
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 按智能体能力和评测演进梳理基准，辅助比较不同阶段任务设计所覆盖的能力。
+  classification_reason: 以演进视角归纳评价目标、方法和代表性基准，为比较评价指标和基准证据提供方法参照。
+  research_value: 按智能体能力和评测演进梳理基准，辅助比较不同阶段任务设计所覆盖的能力。
+  research_role:
+  - 方法论参考
+  secondary_tags:
+  - 科研方法论
+  - AI Agent 能力评价
+  measurement_target: 从模型能力到交互系统评价的演进
+  evaluation_mechanism: 以演进视角归纳评价目标、方法和代表性基准
+  ground_truth_type: N/A（方法综述）
+  reproducibility: N/A
+  feasibility_reason: 专题方法参考，未纳入独立实证审计对象。
+  open_source_status: 随包出版版许可段落注明 CC BY 4.0。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://doi.org/10.1007/s11704-026-51590-2
+    accessible: 见官方原文入口
+    downloaded: 本地保存随包 PDF
+    verified_run: N/A
+  evidence_location: 引言、评价演进框架及各阶段基准表
+  verification_status: 核对书目、原文方法及随包译稿范围
+  reading_focus: 比较各阶段能力需求、真实环境设计及所用指标，定位从模型到系统的评价边界。
+  limitations_note: 文中覆盖与结论受检索范围、评测场景及指标定义约束。
+  local_path: 论文翻译/T19_Evolutionary_Perspectives
+  relevance_order: 121
+  checked_on: '2026-12-03'
+  chinese_materials:
+  - path: 论文翻译/T19_Evolutionary_Perspectives/中文译稿_摘要全译与核心章节节译.md
+    scope: 摘要全译与核心章节节译
+  chinese_primary: 论文翻译/T19_Evolutionary_Perspectives/中文译稿_摘要全译与核心章节节译.md
+  translation_scope: 摘要全译与核心章节节译
+  translation_scope_evidence: 随包稿件标明覆盖摘要和核心选段，其余正文、附录等未完成全文翻译。
+  english_materials:
+  - 论文翻译/T19_Evolutionary_Perspectives/英文原文_逐页全文.md
+  - 论文翻译/T19_Evolutionary_Perspectives/英文原文_版面提取.txt
+  english_primary: 论文翻译/T19_Evolutionary_Perspectives/英文原文_逐页全文.md
+  english_scope: PDF 文本层逐页提取
+  pdf_paths:
+  - 论文翻译/T19_Evolutionary_Perspectives/原始论文.pdf
+  pdf_status: 公开原始 PDF
+  figure_paths:
+  - 论文翻译/T19_Evolutionary_Perspectives/图表索引.md
+  - 论文翻译/T19_Evolutionary_Perspectives/原版页面索引.md
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T19_Evolutionary_Perspectives/README.md
+  legacy_links: []
+  original_source_file: 论文翻译/T19_Evolutionary_Perspectives/英文原文_逐页全文.md
+  verification_source: 论文翻译/T19_Evolutionary_Perspectives/英文原文_逐页全文.md
+  english_document_pages: 36
+  review_scope:
+  - 书目信息
+  - 评价方法
+  - 译稿范围
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T19_Evolutionary_Perspectives.md
+  baseline_category: B
+  ingestion_batch: agent_capability_evaluation_t17_t24
+  publication_scope: cc_by
+  publication_license: 随包出版版许可段落注明 CC BY 4.0。
+  resource_check_items:
+    任务集: N/A（方法论参考）
+    GT: N/A（方法论参考）
+    参考轨迹: N/A（方法论参考）
+    输出产物: N/A（方法论参考）
+    评价器源码: N/A（方法论参考）
+    执行环境: N/A（方法论参考）
+    API依赖: N/A（方法论参考）
+    固定轨迹重复评分: N/A（方法论参考）
+    对照样本构造: N/A（方法论参考）
+    独立人工核验: N/A（方法论参考）
+- paper_id: T20
+  paper_title: 'Defining AI Agents: A Compendium of Criteria, Metrics, and Benchmarks'
+  paper_short_name: T20_Defining_AI_Agents
+  authors: Mia Lassiter、Brinnae Bent
+  benchmark_name: N/A（方法综述）
+  year: 2026
+  publication: arXiv 预印本 2609.11018v1
+  source_url: https://arxiv.org/abs/2609.11018v1
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 用环境交互、学习适应、自主性、目标导向和时间连贯性五个维度组织能力指标。
+  classification_reason: 归纳既有能力准则、测量指标、基准和评估框架，为比较评价指标和基准证据提供方法参照。
+  research_value: 用环境交互、学习适应、自主性、目标导向和时间连贯性五个维度组织能力指标。
+  research_role:
+  - 方法论参考
+  secondary_tags:
+  - 科研方法论
+  - AI Agent 能力评价
+  measurement_target: 智能体主体性的五个维度
+  evaluation_mechanism: 归纳既有能力准则、测量指标、基准和评估框架
+  ground_truth_type: N/A（方法综述）
+  reproducibility: N/A
+  feasibility_reason: 专题方法参考，未纳入独立实证审计对象。
+  open_source_status: arXiv v1 采用授予 arXiv 的非独占分发许可。随包 PDF、英文提取稿、图表及中文节译仅本地归档。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://arxiv.org/abs/2609.11018v1
+    accessible: 见官方原文入口
+    downloaded: 本地保存随包 PDF
+    verified_run: N/A
+  evidence_location: 摘要和五个能力维度章节
+  verification_status: 核对书目、原文方法及随包译稿范围
+  reading_focus: 对照五个能力维度，检查各指标的操作化定义及适用场景。
+  limitations_note: 文中覆盖与结论受检索范围、评测场景及指标定义约束。
+  local_path: 论文翻译/T20_Defining_AI_Agents
+  relevance_order: 122
+  checked_on: '2026-12-03'
+  chinese_materials: []
+  chinese_primary: ''
+  translation_scope: 摘要全译与核心章节节译
+  translation_scope_evidence: 随包稿件标明覆盖摘要和核心选段，其余正文、附录等未完成全文翻译。
+  english_materials: []
+  english_primary: ''
+  english_scope: 随包逐页英文提取稿仅本地归档
+  pdf_paths: []
+  pdf_status: 原始 PDF 仅本地归档
+  figure_paths: []
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T20_Defining_AI_Agents/README.md
+  legacy_links: []
+  original_source_file: https://arxiv.org/abs/2609.11018v1
+  verification_source: https://arxiv.org/abs/2609.11018v1
+  english_document_pages: 29
+  review_scope:
+  - 书目信息
+  - 评价方法
+  - 译稿范围
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T20_Defining_AI_Agents.md
+  baseline_category: B
+  ingestion_batch: agent_capability_evaluation_t17_t24
+  publication_scope: metadata_only
+  publication_license: arXiv v1 采用授予 arXiv 的非独占分发许可。随包 PDF、英文提取稿、图表及中文节译仅本地归档。
+  resource_check_items:
+    任务集: N/A（方法论参考）
+    GT: N/A（方法论参考）
+    参考轨迹: N/A（方法论参考）
+    输出产物: N/A（方法论参考）
+    评价器源码: N/A（方法论参考）
+    执行环境: N/A（方法论参考）
+    API依赖: N/A（方法论参考）
+    固定轨迹重复评分: N/A（方法论参考）
+    对照样本构造: N/A（方法论参考）
+    独立人工核验: N/A（方法论参考）
+- paper_id: T21
+  paper_title: Holistic Evaluation of Language Models
+  paper_short_name: T21_HELM
+  authors: Percy Liang、Rishi Bommasani、Tony Lee、Dimitris Tsipras、Dilara Soylu、Michihiro Yasunaga、Yian Zhang、Deepak Narayanan、Yuhuai
+    Wu、Ananya Kumar、Benjamin Newman、Binhang Yuan、Bobby Yan、Ce Zhang、Christian Cosgrove、Christopher D. Manning、Christopher
+    Ré、Diana Acosta-Navas、Drew A. Hudson、Eric Zelikman、Esin Durmus、Faisal Ladhak、Frieda Rong、Hongyu Ren、Huaxiu Yao、Jue Wang、Keshav
+    Santhanam、Laurel Orr、Lucia Zheng、Mert Yuksekgonul、Mirac Suzgun、Nathan Kim、Neel Guha、Niladri Chatterji、Omar Khattab、Peter
+    Henderson、Qian Huang、Ryan Chi、Sang Michael Xie、Shibani Santurkar、Surya Ganguli、Tatsunori Hashimoto、Thomas Icard、Tianyi
+    Zhang、Vishrav Chaudhary、William Wang、Xuechen Li、Yifan Mai、Yuhui Zhang、Yuta Koreeda
+  benchmark_name: HELM
+  year: 2023
+  publication: Transactions on Machine Learning Research, 2023 年 8 月
+  source_url: https://openreview.net/forum?id=iO4LZibEqW
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 借鉴 HELM 的场景与多指标矩阵、标准化评测及透明报告，作为模型层评价参照。
+  classification_reason: 在统一规程下按场景报告准确性、校准、稳健性、公平性和效率等指标，为比较评价指标和基准证据提供方法参照。
+  research_value: 借鉴 HELM 的场景与多指标矩阵、标准化评测及透明报告，作为模型层评价参照。
+  research_role:
+  - 方法论参考
+  secondary_tags:
+  - 科研方法论
+  - AI Agent 能力评价
+  measurement_target: 语言模型跨场景表现
+  evaluation_mechanism: 在统一规程下按场景报告准确性、校准、稳健性、公平性和效率等指标
+  ground_truth_type: 因 HELM 场景而异，依各任务的公开标注与参考答案
+  reproducibility: N/A
+  feasibility_reason: 专题方法参考，未纳入独立实证审计对象。
+  open_source_status: TMLR 作者指南将期刊发表版本纳入 CC BY 4.0。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://openreview.net/forum?id=iO4LZibEqW
+    accessible: 见官方原文入口
+    downloaded: 本地保存随包 PDF
+    verified_run: N/A
+  evidence_location: 摘要、场景与指标定义、核心评价和覆盖讨论
+  verification_status: 核对书目、原文方法及随包译稿范围
+  reading_focus: 核对场景与指标矩阵、适配方式和覆盖缺口，区分模型评价与开放环境中的智能体评价。
+  limitations_note: 语言模型评价方法用于智能体任务时，需要重新验证指标在交互过程中的适用性。
+  local_path: 论文翻译/T21_HELM
+  relevance_order: 123
+  checked_on: '2026-12-03'
+  chinese_materials:
+  - path: 论文翻译/T21_HELM/中文译稿_摘要全译与核心章节节译.md
+    scope: 摘要全译与核心章节节译
+  chinese_primary: 论文翻译/T21_HELM/中文译稿_摘要全译与核心章节节译.md
+  translation_scope: 摘要全译与核心章节节译
+  translation_scope_evidence: 随包稿件标明覆盖摘要和核心选段，其余正文、附录等未完成全文翻译。
+  english_materials:
+  - 论文翻译/T21_HELM/英文原文_逐页全文.md
+  - 论文翻译/T21_HELM/英文原文_版面提取.txt
+  english_primary: 论文翻译/T21_HELM/英文原文_逐页全文.md
+  english_scope: PDF 文本层逐页提取
+  pdf_paths:
+  - 论文翻译/T21_HELM/原始论文.pdf
+  pdf_status: 公开原始 PDF
+  figure_paths:
+  - 论文翻译/T21_HELM/图表索引.md
+  - 论文翻译/T21_HELM/原版页面索引.md
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T21_HELM/README.md
+  legacy_links: []
+  original_source_file: 论文翻译/T21_HELM/英文原文_逐页全文.md
+  verification_source: 论文翻译/T21_HELM/英文原文_逐页全文.md
+  english_document_pages: 162
+  review_scope:
+  - 书目信息
+  - 评价方法
+  - 译稿范围
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T21_HELM.md
+  baseline_category: B
+  ingestion_batch: agent_capability_evaluation_t17_t24
+  publication_scope: cc_by
+  publication_license: TMLR 作者指南将期刊发表版本纳入 CC BY 4.0。
+  resource_check_items:
+    任务集: N/A（方法论参考）
+    GT: N/A（方法论参考）
+    参考轨迹: N/A（方法论参考）
+    输出产物: N/A（方法论参考）
+    评价器源码: N/A（方法论参考）
+    执行环境: N/A（方法论参考）
+    API依赖: N/A（方法论参考）
+    固定轨迹重复评分: N/A（方法论参考）
+    对照样本构造: N/A（方法论参考）
+    独立人工核验: N/A（方法论参考）
+- paper_id: T22
+  paper_title: 'Large language model agent evaluation and benchmarking: a systematic survey, meta-taxonomy, and critical research
+    roadmap'
+  paper_short_name: T22_Agent_Evaluation_Meta_taxonomy
+  authors: Vinoth Nageshwaran、Soundararajan Ezekiel、Tin T. Tran、V. Lakshmi Narasimhan
+  benchmark_name: N/A（方法综述）
+  year: 2026
+  publication: Artificial Intelligence Review（随包 PDF 为 Article in Press）
+  source_url: https://doi.org/10.1007/s10462-026-11678-4
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 用系统综述与元分类体系整理评测能力、环境和方法，并追踪证据覆盖缺口。
+  classification_reason: 将系统文献筛选、覆盖验证和多维元分类用于基准对照，为比较评价指标和基准证据提供方法参照。
+  research_value: 用系统综述与元分类体系整理评测能力、环境和方法，并追踪证据覆盖缺口。
+  research_role:
+  - 方法论参考
+  secondary_tags:
+  - 科研方法论
+  - AI Agent 能力评价
+  measurement_target: 智能体评测的分类、证据覆盖与研究缺口
+  evaluation_mechanism: 将系统文献筛选、覆盖验证和多维元分类用于基准对照
+  ground_truth_type: N/A（方法综述）
+  reproducibility: N/A
+  feasibility_reason: 专题方法参考，未纳入独立实证审计对象。
+  open_source_status: CC BY-NC-ND 4.0 允许非商业分享原始 PDF。本目录的随包 PDF 未经修改。中文节译、英文提取稿及裁图仅本地归档。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://doi.org/10.1007/s10462-026-11678-4
+    accessible: 见官方原文入口
+    downloaded: 本地保存随包 PDF
+    verified_run: N/A
+  evidence_location: 第 2 节综述方法、元分类体系及研究路线图
+  verification_status: 核对书目、原文方法及随包译稿范围
+  reading_focus: 核对文献筛选标准、覆盖验证和分类编码，复用其透明报告做法。
+  limitations_note: 文中覆盖与结论受检索范围、评测场景及指标定义约束。
+  local_path: 论文翻译/T22_Agent_Evaluation_Meta_taxonomy
+  relevance_order: 124
+  checked_on: '2026-12-03'
+  chinese_materials: []
+  chinese_primary: ''
+  translation_scope: 摘要全译与核心章节节译
+  translation_scope_evidence: 随包稿件标明覆盖摘要和核心选段，其余正文、附录等未完成全文翻译。
+  english_materials: []
+  english_primary: ''
+  english_scope: 随包逐页英文提取稿仅本地归档
+  pdf_paths:
+  - 论文翻译/T22_Agent_Evaluation_Meta_taxonomy/原始论文.pdf
+  pdf_status: 公开原始 PDF
+  figure_paths: []
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T22_Agent_Evaluation_Meta_taxonomy/README.md
+  legacy_links: []
+  original_source_file: https://doi.org/10.1007/s10462-026-11678-4
+  verification_source: https://doi.org/10.1007/s10462-026-11678-4
+  english_document_pages: 45
+  review_scope:
+  - 书目信息
+  - 评价方法
+  - 译稿范围
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T22_Agent_Evaluation_Meta_taxonomy.md
+  baseline_category: B
+  ingestion_batch: agent_capability_evaluation_t17_t24
+  publication_scope: unmodified_pdf
+  publication_license: CC BY-NC-ND 4.0 允许非商业分享原始 PDF。本目录的随包 PDF 未经修改。中文节译、英文提取稿及裁图仅本地归档。
+  resource_check_items:
+    任务集: N/A（方法论参考）
+    GT: N/A（方法论参考）
+    参考轨迹: N/A（方法论参考）
+    输出产物: N/A（方法论参考）
+    评价器源码: N/A（方法论参考）
+    执行环境: N/A（方法论参考）
+    API依赖: N/A（方法论参考）
+    固定轨迹重复评分: N/A（方法论参考）
+    对照样本构造: N/A（方法论参考）
+    独立人工核验: N/A（方法论参考）
+- paper_id: T23
+  paper_title: Taxonomy and Consistency Analysis of Safety Benchmarks for AI Agents
+  paper_short_name: T23_Agent_Safety_Benchmark_Taxonomy
+  authors: Miles Q. Li、Benjamin C. M. Fung、Boyang Li、Heba Ismail、Farkhund Iqbal
+  benchmark_name: N/A（方法综述）
+  year: 2026
+  publication: arXiv 预印本 2605.16282v1
+  source_url: https://arxiv.org/abs/2605.16282v1
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 用安全评测分类与跨基准一致性分析对照风险覆盖、环境保真度和指标可比性。
+  classification_reason: 用六轴分类和跨基准排序一致性分析比较测量工具，为比较评价指标和基准证据提供方法参照。
+  research_value: 用安全评测分类与跨基准一致性分析对照风险覆盖、环境保真度和指标可比性。
+  research_role:
+  - 方法论参考
+  secondary_tags:
+  - 科研方法论
+  - AI Agent 能力评价
+  measurement_target: 安全评测基准的方法差异及结果一致性
+  evaluation_mechanism: 用六轴分类和跨基准排序一致性分析比较测量工具
+  ground_truth_type: N/A（方法综述）
+  reproducibility: N/A
+  feasibility_reason: 专题方法参考，未纳入独立实证审计对象。
+  open_source_status: arXiv v1 采用授予 arXiv 的非独占分发许可。随包 PDF、英文提取稿、图表及中文节译仅本地归档。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://arxiv.org/abs/2605.16282v1
+    accessible: 见官方原文入口
+    downloaded: 本地保存随包 PDF
+    verified_run: N/A
+  evidence_location: 摘要、评测分类与跨基准一致性分析
+  verification_status: 核对书目、原文方法及随包译稿范围
+  reading_focus: 聚焦评测覆盖、比较前提及排序一致性，检查相同能力在不同基准间的可比性。
+  limitations_note: 文中覆盖与结论受检索范围、评测场景及指标定义约束。
+  local_path: 论文翻译/T23_Agent_Safety_Benchmark_Taxonomy
+  relevance_order: 125
+  checked_on: '2026-12-03'
+  chinese_materials: []
+  chinese_primary: ''
+  translation_scope: 摘要全译与核心章节节译
+  translation_scope_evidence: 随包稿件标明覆盖摘要和核心选段，其余正文、附录等未完成全文翻译。
+  english_materials: []
+  english_primary: ''
+  english_scope: 随包逐页英文提取稿仅本地归档
+  pdf_paths: []
+  pdf_status: 原始 PDF 仅本地归档
+  figure_paths: []
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T23_Agent_Safety_Benchmark_Taxonomy/README.md
+  legacy_links: []
+  original_source_file: https://arxiv.org/abs/2605.16282v1
+  verification_source: https://arxiv.org/abs/2605.16282v1
+  english_document_pages: 35
+  review_scope:
+  - 书目信息
+  - 评价方法
+  - 译稿范围
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T23_Agent_Safety_Benchmark_Taxonomy.md
+  baseline_category: B
+  ingestion_batch: agent_capability_evaluation_t17_t24
+  publication_scope: metadata_only
+  publication_license: arXiv v1 采用授予 arXiv 的非独占分发许可。随包 PDF、英文提取稿、图表及中文节译仅本地归档。
+  resource_check_items:
+    任务集: N/A（方法论参考）
+    GT: N/A（方法论参考）
+    参考轨迹: N/A（方法论参考）
+    输出产物: N/A（方法论参考）
+    评价器源码: N/A（方法论参考）
+    执行环境: N/A（方法论参考）
+    API依赖: N/A（方法论参考）
+    固定轨迹重复评分: N/A（方法论参考）
+    对照样本构造: N/A（方法论参考）
+    独立人工核验: N/A（方法论参考）
+- paper_id: T24
+  paper_title: 'From benchmarks to deployment: a comprehensive review of agentic AI evaluation'
+  paper_short_name: T24_Benchmarks_to_Deployment
+  authors: Tanzila Kehkashan、Muhammad Abdullah、Ahmad Sami Al-Shamayleh、Nikola Ivković、Nor Azman Ismail、Sharifah Sakinah Syed
+    Ahmad、Abdul Rehman、Adnan Akhunzada
+  benchmark_name: N/A（方法综述）
+  year: 2026
+  publication: Artificial Intelligence Review, 59, 167
+  source_url: https://doi.org/10.1007/s10462-026-11571-0
+  primary_category: B
+  reading_priority: P0
+  priority_reason: 连接基准得分、过程轨迹与部署评价，梳理多步推理、工具使用和可靠性指标。
+  classification_reason: 跨任务归纳结果型评价、轨迹评价与部署评测框架，为比较评价指标和基准证据提供方法参照。
+  research_value: 连接基准得分、过程轨迹与部署评价，梳理多步推理、工具使用和可靠性指标。
+  research_role:
+  - 方法论参考
+  secondary_tags:
+  - 科研方法论
+  - AI Agent 能力评价
+  measurement_target: 智能体在基准、交互过程和部署中的表现
+  evaluation_mechanism: 跨任务归纳结果型评价、轨迹评价与部署评测框架
+  ground_truth_type: N/A（方法综述）
+  reproducibility: N/A
+  feasibility_reason: 专题方法参考，未纳入独立实证审计对象。
+  open_source_status: 随包出版版及 Springer 许可段落注明 CC BY 4.0。
+  resource_stages:
+    author_claim: N/A
+    link_provided: https://doi.org/10.1007/s10462-026-11571-0
+    accessible: 见官方原文入口
+    downloaded: 本地保存随包 PDF
+    verified_run: N/A
+  evidence_location: 评测框架、轨迹评价和部署相关章节
+  verification_status: 核对书目、原文方法及随包译稿范围
+  reading_focus: 对比静态基准、过程轨迹和线上监测各自支持的结论。
+  limitations_note: 文中覆盖与结论受检索范围、评测场景及指标定义约束。
+  local_path: 论文翻译/T24_Benchmarks_to_Deployment
+  relevance_order: 126
+  checked_on: '2026-12-03'
+  chinese_materials:
+  - path: 论文翻译/T24_Benchmarks_to_Deployment/中文译稿_摘要全译与核心章节节译.md
+    scope: 摘要全译与核心章节节译
+  chinese_primary: 论文翻译/T24_Benchmarks_to_Deployment/中文译稿_摘要全译与核心章节节译.md
+  translation_scope: 摘要全译与核心章节节译
+  translation_scope_evidence: 随包稿件标明覆盖摘要和核心选段，其余正文、附录等未完成全文翻译。
+  english_materials:
+  - 论文翻译/T24_Benchmarks_to_Deployment/英文原文_逐页全文.md
+  - 论文翻译/T24_Benchmarks_to_Deployment/英文原文_版面提取.txt
+  english_primary: 论文翻译/T24_Benchmarks_to_Deployment/英文原文_逐页全文.md
+  english_scope: PDF 文本层逐页提取
+  pdf_paths:
+  - 论文翻译/T24_Benchmarks_to_Deployment/原始论文.pdf
+  pdf_status: 公开原始 PDF
+  figure_paths:
+  - 论文翻译/T24_Benchmarks_to_Deployment/图表索引.md
+  - 论文翻译/T24_Benchmarks_to_Deployment/原版页面索引.md
+  qa_paths: []
+  reading_notes:
+  - 论文翻译/T24_Benchmarks_to_Deployment/README.md
+  legacy_links: []
+  original_source_file: 论文翻译/T24_Benchmarks_to_Deployment/英文原文_逐页全文.md
+  verification_source: 论文翻译/T24_Benchmarks_to_Deployment/英文原文_逐页全文.md
+  english_document_pages: 61
+  review_scope:
+  - 书目信息
+  - 评价方法
+  - 译稿范围
+  record_path: GeoAgent_Benchmark_Research/文献元数据/逐篇/T24_Benchmarks_to_Deployment.md
+  baseline_category: B
+  ingestion_batch: agent_capability_evaluation_t17_t24
+  publication_scope: cc_by
+  publication_license: 随包出版版及 Springer 许可段落注明 CC BY 4.0。
   resource_check_items:
     任务集: N/A（方法论参考）
     GT: N/A（方法论参考）

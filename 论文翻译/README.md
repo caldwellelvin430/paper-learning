@@ -2,13 +2,13 @@
 
 # 论文阅读导航
 
-共 **73 篇论文**，对应 73 个论文目录；分类与优先级统计由统一 YAML 自动生成。最近核验：2026-12-03。
+共 **81 篇论文**，对应 81 个论文目录；分类与优先级统计由统一 YAML 自动生成。最近核验：2026-12-03。
 
 | 统计项 | 分布 |
 |---|---|
-| 主类别 | A：9；B：27；C：11；D：6；E：9；F：5；G：6 |
-| 阅读优先级 | P0：27；P1：22；P2：16；P3：8 |
-| 实证可行性（与阅读优先级独立） | R0：0；R1：3；R2：1；RU：35；N/A：34 |
+| 主类别 | A：9；B：35；C：11；D：6；E：9；F：5；G：6 |
+| 阅读优先级 | P0：35；P1：22；P2：16；P3：8 |
+| 实证可行性（与阅读优先级独立） | R0：0；R1：3；R2：1；RU：35；N/A：42 |
 
 原文核验指面向分类的摘要、方法、评价、实验及局限定向核验；不等于全部附录或源码已审计。中文入口注明译稿范围；文件名中的“全文”不作为全文覆盖证明。
 
@@ -47,6 +47,19 @@
 | T16 | [PRISMA Extension for Scoping Reviews (PRISMA-ScR): Checklist and Explanation](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T16_Tricco_PRISMA_ScR.md) | 2018 | P0 | 规范范围综述的检索、筛选、数据提取和证据综合报告。 | 主文与清单节译（未完）（仅本地） | [出版商原文](https://doi.org/10.7326/M18-0850) | 仅本地（见出版商原文） |
 
 [Gale Framework Method（B 类）](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Gale%20Framework%20Method.md) · [Building a Conceptual Framework（B 类）](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Building%20a%20Conceptual%20Framework.md) · [Intercoder Reliability in Qualitative Research（B 类）](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Intercoder%20Reliability%20in%20Qualitative%20Research.md) · [Best Practices for Developing and Validating Scales（B 类）](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/Best%20Practices%20for%20Developing%20and%20Validating%20Scales.md)
+
+### AI Agent 能力评价
+
+| 编号 | 论文名称 | 年份 | 阅读优先级 | 研究价值 | 中文译稿 | 英文原文 | PDF |
+|---|---|---|---|---|---|---|---|
+| T17 | [Evaluation and Benchmarking of LLM Agents: A Survey](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T17_LLM_Agent_Evaluation_Survey.md) | 2025 | P0 | 按评价目标与过程梳理智能体能力、可靠性和安全性，支持选择评测任务、指标及环境。 | [摘要全译与核心章节节译](T17_LLM_Agent_Evaluation_Survey/%E4%B8%AD%E6%96%87%E8%AF%91%E7%A8%BF_%E6%91%98%E8%A6%81%E5%85%A8%E8%AF%91%E4%B8%8E%E6%A0%B8%E5%BF%83%E7%AB%A0%E8%8A%82%E8%8A%82%E8%AF%91.md) | [本地原文](T17_LLM_Agent_Evaluation_Survey/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87_%E9%80%90%E9%A1%B5%E5%85%A8%E6%96%87.md) · [官方](https://doi.org/10.1145/3711896.3736570) | [PDF](T17_LLM_Agent_Evaluation_Survey/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
+| T18 | [A Survey on Evaluation of LLM-based Agents](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T18_Evaluation_of_LLM_Agents.md) | 2026 | P0 | 对比基础能力、专项与通用智能体基准，以及基准维度和开发者评测工具。 | [摘要全译与核心章节节译](T18_Evaluation_of_LLM_Agents/%E4%B8%AD%E6%96%87%E8%AF%91%E7%A8%BF_%E6%91%98%E8%A6%81%E5%85%A8%E8%AF%91%E4%B8%8E%E6%A0%B8%E5%BF%83%E7%AB%A0%E8%8A%82%E8%8A%82%E8%AF%91.md) | [本地原文](T18_Evaluation_of_LLM_Agents/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87_%E9%80%90%E9%A1%B5%E5%85%A8%E6%96%87.md) · [官方](https://aclanthology.org/2026.findings-acl.1330/) | [PDF](T18_Evaluation_of_LLM_Agents/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
+| T19 | [Evolutionary perspectives on the evaluation of LLM-based AI agents: a comprehensive survey](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T19_Evolutionary_Perspectives.md) | 2027 | P0 | 按智能体能力和评测演进梳理基准，辅助比较不同阶段任务设计所覆盖的能力。 | [摘要全译与核心章节节译](T19_Evolutionary_Perspectives/%E4%B8%AD%E6%96%87%E8%AF%91%E7%A8%BF_%E6%91%98%E8%A6%81%E5%85%A8%E8%AF%91%E4%B8%8E%E6%A0%B8%E5%BF%83%E7%AB%A0%E8%8A%82%E8%8A%82%E8%AF%91.md) | [本地原文](T19_Evolutionary_Perspectives/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87_%E9%80%90%E9%A1%B5%E5%85%A8%E6%96%87.md) · [官方](https://doi.org/10.1007/s11704-026-51590-2) | [PDF](T19_Evolutionary_Perspectives/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
+| T20 | [Defining AI Agents: A Compendium of Criteria, Metrics, and Benchmarks](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T20_Defining_AI_Agents.md) | 2026 | P0 | 用环境交互、学习适应、自主性、目标导向和时间连贯性五个维度组织能力指标。 | 摘要全译与核心章节节译（仅本地） | [出版商原文](https://arxiv.org/abs/2609.11018v1) | 仅本地（见出版商原文） |
+| T21 | [Holistic Evaluation of Language Models](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T21_HELM.md) | 2023 | P0 | 借鉴 HELM 的场景与多指标矩阵、标准化评测及透明报告，作为模型层评价参照。 | [摘要全译与核心章节节译](T21_HELM/%E4%B8%AD%E6%96%87%E8%AF%91%E7%A8%BF_%E6%91%98%E8%A6%81%E5%85%A8%E8%AF%91%E4%B8%8E%E6%A0%B8%E5%BF%83%E7%AB%A0%E8%8A%82%E8%8A%82%E8%AF%91.md) | [本地原文](T21_HELM/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87_%E9%80%90%E9%A1%B5%E5%85%A8%E6%96%87.md) · [官方](https://openreview.net/forum?id=iO4LZibEqW) | [PDF](T21_HELM/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
+| T22 | [Large language model agent evaluation and benchmarking: a systematic survey, meta-taxonomy, and critical research roadmap](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T22_Agent_Evaluation_Meta_taxonomy.md) | 2026 | P0 | 用系统综述与元分类体系整理评测能力、环境和方法，并追踪证据覆盖缺口。 | 摘要全译与核心章节节译（仅本地） | [出版商原文](https://doi.org/10.1007/s10462-026-11678-4) | [PDF](T22_Agent_Evaluation_Meta_taxonomy/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
+| T23 | [Taxonomy and Consistency Analysis of Safety Benchmarks for AI Agents](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T23_Agent_Safety_Benchmark_Taxonomy.md) | 2026 | P0 | 用安全评测分类与跨基准一致性分析对照风险覆盖、环境保真度和指标可比性。 | 摘要全译与核心章节节译（仅本地） | [出版商原文](https://arxiv.org/abs/2605.16282v1) | 仅本地（见出版商原文） |
+| T24 | [From benchmarks to deployment: a comprehensive review of agentic AI evaluation](../GeoAgent_Benchmark_Research/%E6%96%87%E7%8C%AE%E5%85%83%E6%95%B0%E6%8D%AE/%E9%80%90%E7%AF%87/T24_Benchmarks_to_Deployment.md) | 2026 | P0 | 连接基准得分、过程轨迹与部署评价，梳理多步推理、工具使用和可靠性指标。 | [摘要全译与核心章节节译](T24_Benchmarks_to_Deployment/%E4%B8%AD%E6%96%87%E8%AF%91%E7%A8%BF_%E6%91%98%E8%A6%81%E5%85%A8%E8%AF%91%E4%B8%8E%E6%A0%B8%E5%BF%83%E7%AB%A0%E8%8A%82%E8%8A%82%E8%AF%91.md) | [本地原文](T24_Benchmarks_to_Deployment/%E8%8B%B1%E6%96%87%E5%8E%9F%E6%96%87_%E9%80%90%E9%A1%B5%E5%85%A8%E6%96%87.md) · [官方](https://doi.org/10.1007/s10462-026-11571-0) | [PDF](T24_Benchmarks_to_Deployment/%E5%8E%9F%E5%A7%8B%E8%AE%BA%E6%96%87.pdf) |
 
 ## A｜核心地学 Benchmark
 
